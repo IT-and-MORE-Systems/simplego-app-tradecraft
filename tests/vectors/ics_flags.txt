@@ -1,0 +1,111 @@
+# International Code of Signals single-letter flags: typed by hand from the
+# well known flag charts (not generated from our tables).
+# F <letter> <keyword the English meaning must contain>
+# P <letter> <x%> <y%> <colour>   the colour of the flag at that point (hoist left, y down)
+F A diver
+F B dangerous
+F C Yes
+F D manoeuvring
+F E starboard
+F F disabled
+F G pilot
+F H pilot
+F I port
+F J fire
+F K communicate
+F L stop
+F M stopped
+F N No
+F O overboard
+F P harbour
+F Q healthy
+F S astern
+F T pair trawling
+F U danger
+F V assistance
+F W medical
+F X intentions
+F Y anchor
+F Z tug
+# A: white hoist, blue fly, swallow-tailed
+P A 10 50 white
+P A 75 20 blue
+P A 98 50 none
+# B: red, swallow-tailed
+P B 30 50 red
+P B 98 50 none
+# C: blue, white, red, white, blue (horizontal)
+P C 50 8 blue
+P C 50 30 white
+P C 50 50 red
+P C 50 70 white
+P C 50 92 blue
+# D: yellow, blue, yellow
+P D 50 10 yellow
+P D 50 50 blue
+P D 50 90 yellow
+# E: blue over red
+P E 50 25 blue
+P E 50 75 red
+# F: white with a red diamond
+P F 3 3 white
+P F 50 50 red
+# H: white hoist, red fly
+P H 25 50 white
+P H 75 50 red
+# I: yellow with a black disc
+P I 4 4 yellow
+P I 50 50 black
+# J: blue, white, blue
+P J 50 10 blue
+P J 50 50 white
+P J 50 90 blue
+# K: yellow hoist, blue fly
+P K 25 50 yellow
+P K 75 50 blue
+# L: yellow and black quarters
+P L 25 25 yellow
+P L 75 25 black
+P L 25 75 black
+P L 75 75 yellow
+# M: blue with a white saltire
+P M 3 50 blue
+P M 50 50 white
+P M 50 5 blue
+# P: blue with a white square in the middle
+P P 4 4 blue
+P P 50 50 white
+# Q: all yellow
+P Q 5 5 yellow
+P Q 95 95 yellow
+# R: red with a yellow cross
+P R 5 5 red
+P R 50 50 yellow
+P R 5 50 yellow
+# S: white with a blue square in the middle
+P S 4 4 white
+P S 50 50 blue
+# T: red, white, blue vertical bands from the hoist
+P T 15 50 red
+P T 50 50 white
+P T 85 50 blue
+# U: red and white quarters
+P U 25 25 red
+P U 75 25 white
+P U 25 75 white
+P U 75 75 red
+# V: white with a red saltire
+P V 3 50 white
+P V 50 50 red
+# W: blue, white, red from the edge to the middle
+P W 3 50 blue
+P W 50 50 red
+# X: white with a blue cross
+P X 5 5 white
+P X 50 50 blue
+P X 5 50 blue
+# Z: four triangles, yellow top, blue fly, red bottom, black hoist
+P Z 50 8 yellow
+P Z 92 50 blue
+P Z 50 92 red
+P Z 8 50 black

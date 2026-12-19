@@ -218,10 +218,109 @@ static void phrases(void)
     ROW_INT("Chinese has a romanisation for every phrase", 15, rom);
 }
 
+void test_flags(void);
 void test_tables(void)
 {
     spelling();
     radio_words();
     ground();
     phrases();
+    test_flags();
+}
+
+/* ---- flags and semaphore ---------------------------------------------------------- */
+#include "tc_flags.h"
+
+static const char *col_name(int c)
+{
+    static const char *n[] = { "red", "blue", "yellow", "white", "black" };
+    return c == TC_COL_NONE ? "none" : (c >= 0 && c < 5 ? n[c] : "?");
+}
+
+void test_flags(void)
+{
+    test_group("signal flags");
+    ROW_INT("26 flags", 26, tc_flag_count);
+    FILE *f = fopen(TC_VECTOR_DIR "/ics_flags.txt", "r");
+    CHECK(f != NULL);
+    char line[200];
+    int nf = 0, np = 0;
+    while (f && fgets(line, sizeof line, f)) {
+        if (line[0] == '#' || line[0] == '\n' || line[0] == '\r') continue;
+        char kind, letter, kw[64];
+        int x, y;
+        char col[16];
+        char name[128];
+        if (line[0] == 'F' && sscanf(line, "%c %c %63[^\n\r]", &kind, &letter, kw) == 3) {
+            const tc_flag_t *fl = tc_flag_find(letter);
+            snprintf(name, sizeof name, "flag %c: meaning contains \"%s\"", letter, kw);
+            ROW_BOOL(name, true, fl && fl->en && strstr(fl->en, kw) != NULL);
+            nf++;
+        } else if (line[0] == 'P' && sscanf(line, "%c %c %d %d %15s", &kind, &letter, &x, &y, col) == 5) {
+            const tc_flag_t *fl = tc_flag_find(letter);
+            int c = fl ? tc_flag_colour_at(fl, x * 3 - (x * 3 > 299), y * 2 - (y * 2 > 199)) : -2;
+            snprintf(name, sizeof name, "flag %c at %d%%,%d%%", letter, x, y);
+            ROW_STR(name, col, col_name(c));
+            np++;
+        } else CHECK(0);
+    }
+    if (f) fclose(f);
+    ROW_INT("meaning checks typed by hand", 25, nf);
+    ROW_GE("colour samples typed by hand", 60, np);
+    const tc_flag_t *R = tc_flag_find('R');
+    ROW_BOOL("R has no meaning in the current code", true, R && R->en == NULL && R->de == NULL);
+    int bad = 0, de_missing = 0, alt = 0;
+    for (size_t i = 0; i < tc_flag_count; i++) {
+        const tc_flag_t *fl = &tc_flags[i];
+        if (fl->letter != 'A' + (int)i) bad++;
+        if (fl->letter != 'R' && (!fl->en || !fl->de)) de_missing++;
+        if ((fl->en != NULL) != (fl->de != NULL)) bad++;
+        if ((fl->alt_en != NULL) != (fl->alt_de != NULL)) bad++;
+        if (fl->alt_en) alt++;
+        if (fl->sources < 2) bad++;
+        if ((fl->letter == 'A' || fl->letter == 'B') != (fl->swallowtail != 0)) bad++;
+        if (fl->n_prims < 1 || fl->prims[0].kind != TC_PRIM_RECT) bad++;
+        for (int k = 0; k < 600; k++) {              /* every point of the box has a colour, except the notch */
+            int c = tc_flag_colour_at(fl, (k * 7) % 300, (k * 13) % 200);
+            if (c == TC_COL_NONE && !fl->swallowtail) bad++;
+        }
+    }
+    ROW_INT("order A..Z, texts in both languages, two sources for every design", 0, bad + de_missing);
+    ROW_INT("flags with a second meaning (G, P, Z)", 3, alt);
+    ROW_INT("a point outside the box has no colour", TC_COL_NONE, tc_flag_colour_at(tc_flag_find('Q'), 300, 10));
+
+    test_group("semaphore");
+    ROW_INT("26 letters", 26, tc_sema_count);
+    int dirs = 0, same = 0;
+    for (size_t i = 0; i < tc_sema_count; i++) {
+        const tc_sema_t *s = &tc_sema[i];
+        if (s->arm_l % 45 || s->arm_r % 45 || s->arm_l < 0 || s->arm_l > 315 || s->arm_r < 0 || s->arm_r > 315) dirs++;
+        for (size_t j = i + 1; j < tc_sema_count; j++) {
+            const tc_sema_t *t = &tc_sema[j];
+            if ((s->arm_l == t->arm_l && s->arm_r == t->arm_r) || (s->arm_l == t->arm_r && s->arm_r == t->arm_l)) same++;
+        }
+    }
+    ROW_INT("all arms in the 8 directions", 0, dirs);
+    ROW_INT("no two letters have the same pair of arms", 0, same);
+    /* the classic structure, derived by hand: A-G one arm down and the other turning round,
+     * H-N one arm low (picture left diagonal) and the other turning, O-S one arm horizontal, T-U one arm diagonal up */
+    static const struct { char l; int a, b; } want[] = {
+        {'A', 180, 225}, {'B', 180, 270}, {'C', 180, 315}, {'D', 180, 0}, {'E', 180, 45}, {'F', 180, 90}, {'G', 180, 135},
+        {'H', 225, 270}, {'I', 225, 315}, {'K', 225, 0}, {'L', 225, 45}, {'M', 225, 90}, {'N', 225, 135},
+        {'O', 270, 315}, {'P', 270, 0}, {'Q', 270, 45}, {'R', 270, 90}, {'S', 270, 135},
+        {'T', 315, 0}, {'U', 315, 45}, {'Y', 315, 90}, {'V', 0, 135}, {'W', 45, 90}, {'X', 45, 135}, {'Z', 90, 135},
+        {'J', 0, 90},
+    };
+    for (size_t i = 0; i < sizeof want / sizeof want[0]; i++) {
+        const tc_sema_t *s = tc_sema_find(want[i].l);
+        char name[64];
+        snprintf(name, sizeof name, "semaphore %c: the pair of arms", want[i].l);
+        ROW_BOOL(name, true, s && ((s->arm_l == want[i].a && s->arm_r == want[i].b) || (s->arm_l == want[i].b && s->arm_r == want[i].a)));
+    }
+    ROW_INT("digits: A is 1", '1', tc_sema_find('A')->digit);
+    ROW_INT("digits: I is 9", '9', tc_sema_find('I')->digit);
+    ROW_INT("digits: K is 0", '0', tc_sema_find('K')->digit);
+    ROW_INT("J is not a digit (it is the letters sign)", 0, tc_sema_find('J')->digit);
+    ROW_INT("four special signs", 4, tc_sema_special_count);
+    ROW_STR("first special", "rest_space", tc_sema_specials[0].id);
 }
