@@ -343,3 +343,196 @@ const tc_aircraft_reply_t tc_aircraft_replies[] = {
 };
 const size_t tc_aircraft_reply_count = 3;
 
+const tc_sema_t tc_sema[] = {
+    {'A', 225, 180, '1'},
+    {'B', 270, 180, '2'},
+    {'C', 315, 180, '3'},
+    {'D', 0, 180, '4'},
+    {'E', 180, 45, '5'},
+    {'F', 180, 90, '6'},
+    {'G', 180, 135, '7'},
+    {'H', 270, 225, '8'},
+    {'I', 315, 225, '9'},
+    {'J', 0, 90, '\0'},
+    {'K', 225, 0, '0'},
+    {'L', 225, 45, '\0'},
+    {'M', 225, 90, '\0'},
+    {'N', 225, 135, '\0'},
+    {'O', 270, 315, '\0'},
+    {'P', 270, 0, '\0'},
+    {'Q', 270, 45, '\0'},
+    {'R', 270, 90, '\0'},
+    {'S', 270, 135, '\0'},
+    {'T', 315, 0, '\0'},
+    {'U', 315, 45, '\0'},
+    {'V', 0, 135, '\0'},
+    {'W', 45, 90, '\0'},
+    {'X', 45, 135, '\0'},
+    {'Y', 315, 90, '\0'},
+    {'Z', 135, 90, '\0'},
+};
+const size_t tc_sema_count = 26;
+const tc_sema_special_t tc_sema_specials[] = {
+    {"rest_space", 180, 180},
+    {"letters_shift", 0, 90},
+    {"numerals_shift", 0, 45},
+    {"annul", 315, 135},
+};
+const size_t tc_sema_special_count = 4;
+
+static const tc_prim_t flag_prims_A[] = {
+    {TC_PRIM_RECT, TC_COL_WHITE, 4, {0, 0, 300, 200}},
+    {TC_PRIM_RECT, TC_COL_BLUE, 4, {100, 0, 200, 200}},
+};
+static const tc_prim_t flag_prims_B[] = {
+    {TC_PRIM_RECT, TC_COL_RED, 4, {0, 0, 300, 200}},
+};
+static const tc_prim_t flag_prims_C[] = {
+    {TC_PRIM_RECT, TC_COL_BLUE, 4, {0, 0, 300, 200}},
+    {TC_PRIM_RECT, TC_COL_WHITE, 4, {0, 40, 300, 120}},
+    {TC_PRIM_RECT, TC_COL_RED, 4, {0, 80, 300, 40}},
+};
+static const tc_prim_t flag_prims_D[] = {
+    {TC_PRIM_RECT, TC_COL_YELLOW, 4, {0, 0, 300, 200}},
+    {TC_PRIM_RECT, TC_COL_BLUE, 4, {0, 50, 300, 100}},
+};
+static const tc_prim_t flag_prims_E[] = {
+    {TC_PRIM_RECT, TC_COL_BLUE, 4, {0, 0, 300, 200}},
+    {TC_PRIM_RECT, TC_COL_RED, 4, {0, 100, 300, 100}},
+};
+static const tc_prim_t flag_prims_F[] = {
+    {TC_PRIM_RECT, TC_COL_WHITE, 4, {0, 0, 300, 200}},
+    {TC_PRIM_POLY, TC_COL_RED, 8, {150, 0, 300, 100, 150, 200, 0, 100}},
+};
+static const tc_prim_t flag_prims_G[] = {
+    {TC_PRIM_RECT, TC_COL_YELLOW, 4, {0, 0, 300, 200}},
+    {TC_PRIM_RECT, TC_COL_BLUE, 4, {50, 0, 50, 200}},
+    {TC_PRIM_RECT, TC_COL_BLUE, 4, {150, 0, 50, 200}},
+    {TC_PRIM_RECT, TC_COL_BLUE, 4, {250, 0, 50, 200}},
+};
+static const tc_prim_t flag_prims_H[] = {
+    {TC_PRIM_RECT, TC_COL_WHITE, 4, {0, 0, 300, 200}},
+    {TC_PRIM_RECT, TC_COL_RED, 4, {150, 0, 150, 200}},
+};
+static const tc_prim_t flag_prims_I[] = {
+    {TC_PRIM_RECT, TC_COL_YELLOW, 4, {0, 0, 300, 200}},
+    {TC_PRIM_CIRCLE, TC_COL_BLACK, 3, {150, 100, 55}},
+};
+static const tc_prim_t flag_prims_J[] = {
+    {TC_PRIM_RECT, TC_COL_BLUE, 4, {0, 0, 300, 200}},
+    {TC_PRIM_RECT, TC_COL_WHITE, 4, {0, 67, 300, 66}},
+};
+static const tc_prim_t flag_prims_K[] = {
+    {TC_PRIM_RECT, TC_COL_YELLOW, 4, {0, 0, 300, 200}},
+    {TC_PRIM_RECT, TC_COL_BLUE, 4, {150, 0, 150, 200}},
+};
+static const tc_prim_t flag_prims_L[] = {
+    {TC_PRIM_RECT, TC_COL_YELLOW, 4, {0, 0, 300, 200}},
+    {TC_PRIM_RECT, TC_COL_BLACK, 4, {150, 0, 150, 100}},
+    {TC_PRIM_RECT, TC_COL_BLACK, 4, {0, 100, 150, 100}},
+};
+static const tc_prim_t flag_prims_M[] = {
+    {TC_PRIM_RECT, TC_COL_BLUE, 4, {0, 0, 300, 200}},
+    {TC_PRIM_POLY, TC_COL_WHITE, 12, {0, 0, 72, 0, 300, 152, 300, 200, 228, 200, 0, 48}},
+    {TC_PRIM_POLY, TC_COL_WHITE, 12, {300, 0, 228, 0, 0, 152, 0, 200, 72, 200, 300, 48}},
+};
+static const tc_prim_t flag_prims_N[] = {
+    {TC_PRIM_RECT, TC_COL_WHITE, 4, {0, 0, 300, 200}},
+    {TC_PRIM_RECT, TC_COL_BLUE, 4, {0, 0, 75, 50}},
+    {TC_PRIM_RECT, TC_COL_BLUE, 4, {150, 0, 75, 50}},
+    {TC_PRIM_RECT, TC_COL_BLUE, 4, {75, 50, 75, 50}},
+    {TC_PRIM_RECT, TC_COL_BLUE, 4, {225, 50, 75, 50}},
+    {TC_PRIM_RECT, TC_COL_BLUE, 4, {0, 100, 75, 50}},
+    {TC_PRIM_RECT, TC_COL_BLUE, 4, {150, 100, 75, 50}},
+    {TC_PRIM_RECT, TC_COL_BLUE, 4, {75, 150, 75, 50}},
+    {TC_PRIM_RECT, TC_COL_BLUE, 4, {225, 150, 75, 50}},
+};
+static const tc_prim_t flag_prims_O[] = {
+    {TC_PRIM_RECT, TC_COL_YELLOW, 4, {0, 0, 300, 200}},
+    {TC_PRIM_TRI, TC_COL_RED, 6, {0, 0, 300, 0, 300, 200}},
+};
+static const tc_prim_t flag_prims_P[] = {
+    {TC_PRIM_RECT, TC_COL_BLUE, 4, {0, 0, 300, 200}},
+    {TC_PRIM_RECT, TC_COL_WHITE, 4, {66, 57, 168, 86}},
+};
+static const tc_prim_t flag_prims_Q[] = {
+    {TC_PRIM_RECT, TC_COL_YELLOW, 4, {0, 0, 300, 200}},
+};
+static const tc_prim_t flag_prims_R[] = {
+    {TC_PRIM_RECT, TC_COL_RED, 4, {0, 0, 300, 200}},
+    {TC_PRIM_RECT, TC_COL_YELLOW, 4, {120, 0, 60, 200}},
+    {TC_PRIM_RECT, TC_COL_YELLOW, 4, {0, 80, 300, 40}},
+};
+static const tc_prim_t flag_prims_S[] = {
+    {TC_PRIM_RECT, TC_COL_WHITE, 4, {0, 0, 300, 200}},
+    {TC_PRIM_RECT, TC_COL_BLUE, 4, {66, 57, 168, 86}},
+};
+static const tc_prim_t flag_prims_T[] = {
+    {TC_PRIM_RECT, TC_COL_RED, 4, {0, 0, 300, 200}},
+    {TC_PRIM_RECT, TC_COL_WHITE, 4, {100, 0, 100, 200}},
+    {TC_PRIM_RECT, TC_COL_BLUE, 4, {200, 0, 100, 200}},
+};
+static const tc_prim_t flag_prims_U[] = {
+    {TC_PRIM_RECT, TC_COL_WHITE, 4, {0, 0, 300, 200}},
+    {TC_PRIM_RECT, TC_COL_RED, 4, {0, 0, 150, 100}},
+    {TC_PRIM_RECT, TC_COL_RED, 4, {150, 100, 150, 100}},
+};
+static const tc_prim_t flag_prims_V[] = {
+    {TC_PRIM_RECT, TC_COL_WHITE, 4, {0, 0, 300, 200}},
+    {TC_PRIM_POLY, TC_COL_RED, 12, {0, 0, 72, 0, 300, 152, 300, 200, 228, 200, 0, 48}},
+    {TC_PRIM_POLY, TC_COL_RED, 12, {300, 0, 228, 0, 0, 152, 0, 200, 72, 200, 300, 48}},
+};
+static const tc_prim_t flag_prims_W[] = {
+    {TC_PRIM_RECT, TC_COL_BLUE, 4, {0, 0, 300, 200}},
+    {TC_PRIM_RECT, TC_COL_WHITE, 4, {50, 33, 200, 134}},
+    {TC_PRIM_RECT, TC_COL_RED, 4, {100, 67, 100, 66}},
+};
+static const tc_prim_t flag_prims_X[] = {
+    {TC_PRIM_RECT, TC_COL_WHITE, 4, {0, 0, 300, 200}},
+    {TC_PRIM_RECT, TC_COL_BLUE, 4, {110, 0, 80, 200}},
+    {TC_PRIM_RECT, TC_COL_BLUE, 4, {0, 70, 300, 60}},
+};
+static const tc_prim_t flag_prims_Y[] = {
+    {TC_PRIM_RECT, TC_COL_YELLOW, 4, {0, 0, 300, 200}},
+    {TC_PRIM_POLY, TC_COL_RED, 8, {50, 0, 100, 0, 0, 100, 0, 50}},
+    {TC_PRIM_POLY, TC_COL_RED, 8, {150, 0, 200, 0, 0, 200, 0, 150}},
+    {TC_PRIM_POLY, TC_COL_RED, 8, {250, 0, 300, 0, 100, 200, 50, 200}},
+    {TC_PRIM_POLY, TC_COL_RED, 8, {300, 50, 300, 100, 200, 200, 150, 200}},
+    {TC_PRIM_POLY, TC_COL_RED, 6, {300, 150, 300, 200, 250, 200}},
+};
+static const tc_prim_t flag_prims_Z[] = {
+    {TC_PRIM_RECT, TC_COL_YELLOW, 4, {0, 0, 300, 200}},
+    {TC_PRIM_TRI, TC_COL_BLACK, 6, {0, 0, 150, 100, 0, 200}},
+    {TC_PRIM_TRI, TC_COL_BLUE, 6, {300, 0, 300, 200, 150, 100}},
+    {TC_PRIM_TRI, TC_COL_RED, 6, {0, 200, 150, 100, 300, 200}},
+};
+const tc_flag_t tc_flags[] = {
+    {'A', "Alfa", "I have a diver down; keep well clear and pass at slow speed.", "Ich habe einen Taucher im Wasser; halten Sie gut Abstand und fahren Sie langsam.", NULL, NULL, 1, 2, flag_prims_A, 3},
+    {'B', "Bravo", "I am loading, unloading or carrying dangerous goods.", "Ich lade, l\303\266sche oder f\303\274hre gef\303\244hrliche G\303\274ter.", NULL, NULL, 1, 1, flag_prims_B, 3},
+    {'C', "Charlie", "Yes (affirmative); the previous group is to be read as a yes.", "Ja (bejahend); die vorige Gruppe ist als Ja zu lesen.", NULL, NULL, 0, 3, flag_prims_C, 3},
+    {'D', "Delta", "Keep clear of me; I am manoeuvring with difficulty.", "Halten Sie Abstand von mir; ich man\303\266vriere mit Schwierigkeiten.", NULL, NULL, 0, 2, flag_prims_D, 3},
+    {'E', "Echo", "I am altering my course to starboard.", "Ich \303\244ndere meinen Kurs nach Steuerbord.", NULL, NULL, 0, 2, flag_prims_E, 3},
+    {'F', "Foxtrot", "I am disabled; communicate with me.", "Ich bin man\303\266vrierunf\303\244hig; nehmen Sie Verbindung mit mir auf.", NULL, NULL, 0, 2, flag_prims_F, 3},
+    {'G', "Golf", "I require a pilot.", "Ich brauche einen Lotsen.", "Fishing vessels working close together on the fishing grounds: I am hauling nets.", "Fischereifahrzeuge dicht beieinander auf dem Fangplatz: Ich hole die Netze ein.", 0, 4, flag_prims_G, 3},
+    {'H', "Hotel", "I have a pilot on board.", "Ich habe einen Lotsen an Bord.", NULL, NULL, 0, 2, flag_prims_H, 3},
+    {'I', "India", "I am altering my course to port.", "Ich \303\244ndere meinen Kurs nach Backbord.", NULL, NULL, 0, 2, flag_prims_I, 3},
+    {'J', "Juliett", "I am on fire and carry dangerous cargo, so keep well clear; or I am leaking dangerous cargo.", "Ich habe Feuer an Bord und gef\303\244hrliche Ladung, halten Sie gut Abstand; oder: gef\303\244hrliche Ladung tritt aus.", NULL, NULL, 0, 2, flag_prims_J, 3},
+    {'K', "Kilo", "I wish to communicate with you.", "Ich m\303\266chte mit Ihnen Verbindung aufnehmen.", NULL, NULL, 0, 2, flag_prims_K, 3},
+    {'L', "Lima", "You should stop your vessel at once.", "Stoppen Sie Ihr Schiff sofort.", NULL, NULL, 0, 3, flag_prims_L, 3},
+    {'M', "Mike", "My vessel is stopped and is making no way through the water.", "Mein Schiff ist gestoppt und macht keine Fahrt durchs Wasser.", NULL, NULL, 0, 3, flag_prims_M, 3},
+    {'N', "November", "No (negative); the previous group is to be read as a no. Visual or sound only; by voice or radio say NO.", "Nein (verneinend); die vorige Gruppe ist als Nein zu lesen. Nur als Sicht- oder Schallzeichen; im Sprechfunk NO sagen.", NULL, NULL, 0, 9, flag_prims_N, 3},
+    {'O', "Oscar", "Man overboard.", "Mann \303\274ber Bord.", NULL, NULL, 0, 2, flag_prims_O, 3},
+    {'P', "Papa", "In harbour: all persons should report on board, the vessel is about to put to sea.", "Im Hafen: Alle Personen sollen an Bord kommen, das Schiff l\303\244uft aus.", "At sea, fishing vessels: my nets have caught on an obstruction. By sound only: I require a pilot.", "Auf See, Fischereifahrzeuge: Meine Netze haben sich an einem Hindernis festgehakt. Als Schallzeichen: Ich brauche einen Lotsen.", 0, 2, flag_prims_P, 3},
+    {'Q', "Quebec", "My vessel is healthy and I request free pratique.", "Mein Schiff ist gesund; ich bitte um freie Einreise (Pratique).", NULL, NULL, 0, 1, flag_prims_Q, 3},
+    {'R', "Romeo", NULL, NULL, NULL, NULL, 0, 3, flag_prims_R, 3},
+    {'S', "Sierra", "I am operating astern propulsion.", "Ich fahre mit R\303\274ckw\303\244rtsantrieb.", NULL, NULL, 0, 2, flag_prims_S, 3},
+    {'T', "Tango", "Keep clear of me; I am engaged in pair trawling.", "Halten Sie Abstand von mir; ich fische mit dem Paartrawl.", NULL, NULL, 0, 3, flag_prims_T, 3},
+    {'U', "Uniform", "You are running into danger.", "Sie laufen in Gefahr.", NULL, NULL, 0, 3, flag_prims_U, 3},
+    {'V', "Victor", "I require assistance.", "Ich brauche Hilfe.", NULL, NULL, 0, 3, flag_prims_V, 3},
+    {'W', "Whiskey", "I require medical assistance.", "Ich brauche \303\244rztliche Hilfe.", NULL, NULL, 0, 3, flag_prims_W, 3},
+    {'X', "X-ray", "Stop carrying out your intentions and watch for my signals.", "Beenden Sie Ihr Vorhaben und achten Sie auf meine Zeichen.", NULL, NULL, 0, 3, flag_prims_X, 3},
+    {'Y', "Yankee", "I am dragging my anchor.", "Mein Anker slippt, ich treibe mit dem Anker.", NULL, NULL, 0, 6, flag_prims_Y, 3},
+    {'Z', "Zulu", "I require a tug.", "Ich brauche einen Schlepper.", "Fishing vessels working close together on the fishing grounds: I am shooting nets.", "Fischereifahrzeuge dicht beieinander auf dem Fangplatz: Ich setze die Netze aus.", 0, 4, flag_prims_Z, 3},
+};
+const size_t tc_flag_count = 26;
+

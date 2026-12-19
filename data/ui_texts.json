@@ -765,6 +765,66 @@
    "key": "src_note",
    "en": "Sources: see docs/SOURCES.md",
    "de": "Quellen: siehe docs/SOURCES.md"
+  },
+  {
+   "key": "fl_no_meaning",
+   "en": "This flag has no meaning in the current code.",
+   "de": "Diese Flagge hat im heutigen Signalbuch keine Bedeutung."
+  },
+  {
+   "key": "fl_digit",
+   "en": "After the numerals sign: %s",
+   "de": "Nach dem Zahlzeichen: %s"
+  },
+  {
+   "key": "fl_letters_sign",
+   "en": "Also the letters sign (back to letters).",
+   "de": "Auch das Buchstabenzeichen (zurück zu Buchstaben)."
+  },
+  {
+   "key": "fl_numerals",
+   "en": "Numerals",
+   "de": "Zahlzeichen"
+  },
+  {
+   "key": "fl_annul",
+   "en": "Annul",
+   "de": "Aufheben"
+  },
+  {
+   "key": "fl_rest",
+   "en": "Rest",
+   "de": "Ruhe"
+  },
+  {
+   "key": "fl_numerals_text",
+   "en": "The numerals sign: the signs that follow are digits until the letters sign.",
+   "de": "Das Zahlzeichen: die folgenden Zeichen sind Ziffern, bis das Buchstabenzeichen kommt."
+  },
+  {
+   "key": "fl_annul_text",
+   "en": "Disregard the previous signal.",
+   "de": "Das vorige Zeichen gilt nicht."
+  },
+  {
+   "key": "fl_rest_text",
+   "en": "Both arms down: rest, also the space between words.",
+   "de": "Beide Arme unten: Ruhe, auch der Wortabstand."
+  },
+  {
+   "key": "fl_flag_of",
+   "en": "Flag %s",
+   "de": "Flagge %s"
+  },
+  {
+   "key": "fl_alt_note",
+   "en": "Second meaning",
+   "de": "Zweite Bedeutung"
+  },
+  {
+   "key": "fl_close",
+   "en": "Close",
+   "de": "Schließen"
   }
  ]
 }

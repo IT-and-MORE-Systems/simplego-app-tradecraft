@@ -161,6 +161,46 @@ def gen():
         w('    {%s, %s, %s},' % (cstr(k), cstr(uc['body'][k]['en']), cstr(uc['body'][k]['de'])))
     w('};')
     w('const size_t tc_aircraft_reply_count = %d;\n' % len(rep))
+    sm = load('semaphore.json')
+    w('const tc_sema_t tc_sema[] = {')
+    for k in 'ABCDEFGHIJKLMNOPQRSTUVWXYZ':
+        e = sm['letters'][k]
+        w("    {'%s', %d, %d, '%s'}," % (k, e['arms'][0], e['arms'][1], e.get('digit', '\\0') if e.get('digit') else '\\0'))
+    w('};')
+    w('const size_t tc_sema_count = 26;')
+    sp = sm['specials']
+    w('const tc_sema_special_t tc_sema_specials[] = {')
+    for k in ('rest_space', 'letters_shift', 'numerals_shift', 'annul'):
+        w('    {%s, %d, %d},' % (cstr(k), sp[k]['arms'][0], sp[k]['arms'][1]))
+    w('};')
+    w('const size_t tc_sema_special_count = 4;\n')
+
+    fl = load('ics_flags.json')
+    ics_de = uc['ics']
+    colours = {'red': 'TC_COL_RED', 'blue': 'TC_COL_BLUE', 'yellow': 'TC_COL_YELLOW', 'white': 'TC_COL_WHITE', 'black': 'TC_COL_BLACK'}
+    for f in fl['flags']:
+        w('static const tc_prim_t flag_prims_%s[] = {' % f['letter'])
+        for p in f['design']:
+            if p['t'] == 'rect':
+                v, k = [p['x'], p['y'], p['w'], p['h']], 'TC_PRIM_RECT'
+            elif p['t'] == 'tri':
+                v, k = p['p'], 'TC_PRIM_TRI'
+            elif p['t'] == 'circle':
+                v, k = [p['cx'], p['cy'], p['r']], 'TC_PRIM_CIRCLE'
+            else:
+                v, k = p['p'], 'TC_PRIM_POLY'
+                assert len(v) <= 12
+            w('    {%s, %s, %d, {%s}},' % (k, colours[p['c']], len(v), ', '.join(str(int(x)) for x in v)))
+        w('};')
+    w('const tc_flag_t tc_flags[] = {')
+    for f in fl['flags']:
+        d = ics_de[f['letter']]
+        nul = lambda s: cstr(s) if s else 'NULL'
+        w('    {\'%s\', %s, %s, %s, %s, %s, %d, %d, flag_prims_%s, %d},' % (
+            f['letter'], cstr(f['name']), nul(f['meaning']), nul(d.get('de')), nul(f['meaning_alt']), nul(d.get('alt_de')),
+            1 if f['shape'] == 'swallowtail' else 0, len(f['design']), f['letter'], len(f['verified_by_design'])))
+    w('};')
+    w('const size_t tc_flag_count = 26;\n')
     return '\n'.join(L) + '\n'
 
 

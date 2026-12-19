@@ -157,6 +157,18 @@ typedef enum {
     TC_T_MO_UNIT,
     TC_T_MO_FLASH_NOTE,
     TC_T_SRC_NOTE,
+    TC_T_FL_NO_MEANING,
+    TC_T_FL_DIGIT,
+    TC_T_FL_LETTERS_SIGN,
+    TC_T_FL_NUMERALS,
+    TC_T_FL_ANNUL,
+    TC_T_FL_REST,
+    TC_T_FL_NUMERALS_TEXT,
+    TC_T_FL_ANNUL_TEXT,
+    TC_T_FL_REST_TEXT,
+    TC_T_FL_FLAG_OF,
+    TC_T_FL_ALT_NOTE,
+    TC_T_FL_CLOSE,
     TC_T_COUNT
 } tc_text_id_t;
 

@@ -61,6 +61,33 @@ typedef struct { const char *id; const char *en, *de; } tc_aircraft_reply_t;
 extern const tc_aircraft_reply_t tc_aircraft_replies[];
 extern const size_t tc_aircraft_reply_count;
 
+/* ---- flag semaphore (angles as in the body signals: clockwise from up, as the
+ * receiver sees the signaller; arm_l is the arm on the left of the picture) ---- */
+typedef struct { char letter; int16_t arm_l, arm_r; char digit; /* 0: none */ } tc_sema_t;
+extern const tc_sema_t tc_sema[];            /* A..Z in order */
+extern const size_t tc_sema_count;
+typedef struct { const char *id; int16_t arm_l, arm_r; } tc_sema_special_t;
+extern const tc_sema_special_t tc_sema_specials[];     /* rest, letters shift, numerals shift, annul */
+extern const size_t tc_sema_special_count;
+
+/* ---- International Code of Signals, single-letter flags ------------------------
+ * design: primitives in a box 300 x 200 (y down, hoist left); the first one is the background.
+ * A swallow-tailed flag (A, B) has its notch cut out at the fly end. */
+typedef enum { TC_PRIM_RECT = 0, TC_PRIM_TRI, TC_PRIM_CIRCLE, TC_PRIM_POLY } tc_prim_kind_t;
+typedef enum { TC_COL_RED = 0, TC_COL_BLUE, TC_COL_YELLOW, TC_COL_WHITE, TC_COL_BLACK } tc_flag_col_t;
+typedef struct { uint8_t kind, colour, n; int16_t v[12]; } tc_prim_t;   /* n values used in v */
+typedef struct {
+    char letter;
+    const char *name;
+    const char *en, *de, *alt_en, *alt_de;   /* meaning; NULL where there is none */
+    uint8_t swallowtail;
+    uint8_t n_prims;
+    const tc_prim_t *prims;
+    uint8_t sources;                         /* sources that confirm the design */
+} tc_flag_t;
+extern const tc_flag_t tc_flags[];           /* A..Z */
+extern const size_t tc_flag_count;
+
 #ifdef __cplusplus
 }
 #endif
