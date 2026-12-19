@@ -169,6 +169,7 @@ typedef enum {
     TC_T_FL_FLAG_OF,
     TC_T_FL_ALT_NOTE,
     TC_T_FL_CLOSE,
+    TC_T_GND_DRAWN_NOTE,
     TC_T_COUNT
 } tc_text_id_t;
 

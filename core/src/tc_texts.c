@@ -169,4 +169,5 @@ const tc_text_row_t tc_text_rows[TC_T_COUNT] = {
     [TC_T_FL_FLAG_OF] = {"fl_flag_of", "Flag %s", "Flagge %s"},
     [TC_T_FL_ALT_NOTE] = {"fl_alt_note", "Second meaning", "Zweite Bedeutung"},
     [TC_T_FL_CLOSE] = {"fl_close", "Close", "Schlie\303\237en"},
+    [TC_T_GND_DRAWN_NOTE] = {"gnd_drawn_note", "Our own drawing. The arm positions are approximate.", "Eigene Zeichnung. Die Armhaltungen sind ungef\303\244hr."},
 };

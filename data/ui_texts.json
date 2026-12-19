@@ -825,6 +825,11 @@
    "key": "fl_close",
    "en": "Close",
    "de": "Schließen"
+  },
+  {
+   "key": "gnd_drawn_note",
+   "en": "Our own drawing. The arm positions are approximate.",
+   "de": "Eigene Zeichnung. Die Armhaltungen sind ungefähr."
   }
  ]
 }

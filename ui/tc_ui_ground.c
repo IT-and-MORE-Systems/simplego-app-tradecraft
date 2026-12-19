@@ -49,7 +49,7 @@ static void detail_open_body(const tc_body_t *b)
     lv_label_set_text(d_title, lang_str(b->label_en, b->label_de));
     lv_label_set_text(d_text, lang_str(b->en, b->de));
     lv_label_set_text(d_lay, "");
-    lv_label_set_text(d_conf, "");
+    lv_label_set_text(d_conf, tr(TC_T_GND_DRAWN_NOTE));
     show(d_lay_h, false);
     const char *m = lang_str(b->motion_en, b->motion_de);
     char buf[200];
