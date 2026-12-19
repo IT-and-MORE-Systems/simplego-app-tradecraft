@@ -1,0 +1,6 @@
+{
+  "title": "Tap code (Polybius square, 5x5, C and K in one cell)",
+  "note": "The classic prisoner tap code: 25 letters, K is sent as C. Row first, then column. The square is the well known Polybius square without K.",
+  "rows": ["ABCDE", "FGHIJ", "LMNOP", "QRSTU", "VWXYZ"],
+  "shared": ["C", "K"]
+}
