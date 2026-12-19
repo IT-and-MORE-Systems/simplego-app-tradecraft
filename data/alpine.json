@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "title": "International Alpine Distress Signal",
+  "research_date": "2026-12-19",
+  "summary": "Distress call: six signals within one minute, evenly spaced (one every 10 seconds), then one minute of pause, then repeat. Answer: three signals per minute (one every 20 seconds), then one minute of pause, then repeat.",
+  "distress": {
+    "signals_per_cycle": 6,
+    "interval_s": 10,
+    "signal_window_s": 60,
+    "pause_s": 60,
+    "cycle_s": 120,
+    "signal_times_in_cycle_s": [0, 10, 20, 30, 40, 50],
+    "pause_from_to_s": [60, 120],
+    "repeat": "Start the next cycle at 120 s, and keep repeating.",
+    "verified_by": ["DAV Erste Hilfe fuer Bergsportler (2012)", "Univ. Freiburg Bergrettung leaflet", "Soccorso Alpino Valdostano brochure", "Vie Normali / Italian alpine rescue call document (2010)", "SAC J+S Notfallblatt (2022)", "Austrian Federal Ministry of the Interior page (2026)", "Bergwelten (2017)", "Wikipedia en (secondary)"]
+  },
+  "answer": {
+    "signals_per_cycle": 3,
+    "interval_s": 20,
+    "signal_window_s": 60,
+    "pause_s": 60,
+    "cycle_s": 120,
+    "signal_times_in_cycle_s": [0, 20, 40],
+    "pause_from_to_s": [60, 120],
+    "repeat": "Repeat after the pause, as the distress call does.",
+    "meaning": "The answer tells the person in distress that the signal was seen or heard and that help is coming. The person who gives the answer should then alert mountain rescue.",
+    "verified_by": ["DAV Erste Hilfe fuer Bergsportler (2012)", "Univ. Freiburg Bergrettung leaflet", "SAC J+S Notfallblatt (2022)", "Bergwelten (2017)", "Wikipedia en (secondary)", "Wikibooks de (secondary)"]
+  },
+  "derivation": "The sources give the rates as 'six signals per minute' and 'three signals per minute', and the DAV booklet and the Freiburg leaflet state the spacing: 6 signals evenly spaced means one every 10 seconds (60 / 6), the answer one every 20 seconds (60 / 3). The DAV booklet lays out the minutes: minute 1 signals every 10 s, minute 2 pause, minute 3 signals again. So one cycle is a 60 s signalling minute plus a 60 s pause, 120 s in total. The first signal of the distress call is at 0 s and the last at 50 s (50 s first to last), with the 10 s after it counting as the end of the minute, so the pause is one full minute and the next cycle starts at 120 s. The answer is built the same way: signals at 0, 20 and 40 s, pause to 60 s of silence in the second minute, cycle 120 s. The one-minute pause is stated in words by the DAV, SAC, Austrian ministry, Bergwelten, Italian and Aosta sources; the 120 s figure is our arithmetic from that, not a number printed in a source.",
+  "signal_types": {
+    "acoustic": ["calling out (shouting)", "whistle (the traditional tool, a trill whistle carries well)", "air horn is mentioned by one secondary source"],
+    "optical": ["torch or head torch flashing (a short flash each time)", "mirror flash", "camera or phone flash", "flares and flames are listed by one secondary source"],
+    "other": "Waving or swinging a bright cloth, clothing or a bivouac sack is listed by Bergwelten (2017) and by Wikipedia as a visible sign. The DAV booklet, SAC sheet, Aosta brochure and Austrian ministry page name light signals (flashing) and sound only. The app should offer flash and sound as the main forms and waving a bright cloth as a possible alternative from secondary sources.",
+    "any_means_ok": "Any signal that attracts attention counts as long as it follows the rhythm (Bergwelten, secondary)."
+  },
+  "pause": {
+    "meaning": "One full minute with no signal. It is a listening and watching pause so that a reply can be heard or seen, and so that rescuers can get a bearing between signal groups.",
+    "verified_by": ["DAV 2012 (minute 2: pause)", "SAC 2022 (wait one minute, then repeat)", "Austrian ministry page (1 minute pause, repeat)", "Wikibooks de (pause one minute to watch for a reply, secondary)"]
+  },
+  "when_to_stop": {
+    "stated_by_sources": "The DAV booklet, SAC sheet, Aosta brochure and Austrian ministry page do not say when to stop. The Freiburg leaflet says the signal is repeated until an answer arrives. The Italian Vie Normali document says to repeat until you are sure you have been picked up. Wikibooks de and a UK/US consumer article say to continue until help arrives or a response is received.",
+    "app_text_suggestion": "Keep repeating until you clearly hear or see an answer or rescuers reach you. Sources do not agree whether to stop at the first answer or to continue until help arrives. uncertain."
+  },
+  "differences_between_sources": [
+    {
+      "topic": "Spacing of the six distress signals",
+      "sources": {
+        "DAV 2012, Freiburg leaflet, Aosta brochure, Italian Vie Normali doc": "evenly spaced, one every 10 seconds",
+        "Bergwelten (2017), SAC J+S sheet, Austrian ministry": "six per minute, spacing not stated in seconds",
+        "Advnture (Future US, 2022)": "six blasts in quick succession, repeated once per minute",
+        "Wikibooks de (2025)": "6 times per minute, each 5 seconds of signal then 5 seconds of pause"
+      },
+      "resolution": "Use evenly spaced signals, one every 10 seconds. The Wikibooks form is the same 10 s period with a 5 s long signal. The 'six in quick succession' form of the consumer article is not used.",
+      "reason": "Four alpine and rescue sources state 10 seconds explicitly. The consumer article is a general hiking article, not an alpine club or rescue publication."
+    },
+    {
+      "topic": "Whether the answer repeats after a pause",
+      "sources": {
+        "SAC 2022, DAV 2012, Bergwelten, Wikipedia": "yes, wait one minute and repeat",
+        "Austrian ministry page and Freiburg leaflet": "answer timing stated (Freiburg: three per minute, every 20 s); repeat not stated",
+        "Advnture 2022": "three in quick succession, once per minute"
+      },
+      "resolution": "Answer repeats after a one-minute pause, as the distress call does.",
+      "reason": "SAC and DAV say so explicitly."
+    },
+    {
+      "topic": "Visual signal: flash or waving",
+      "sources": {
+        "DAV, SAC, Aosta, Austrian ministry": "light signals, flashing",
+        "Bergwelten, Wikipedia (secondary)": "also waving or swinging clothing, a mirror, flares"
+      },
+      "resolution": "Main form is a flash of light. Waving a bright cloth is allowed as an extra, flagged as secondary.",
+      "reason": "Club and ministry texts only name light and sound."
+    },
+    {
+      "topic": "When to stop",
+      "sources": {"Freiburg leaflet": "until an answer arrives", "Italian Vie Normali doc": "until sure of being noticed", "Wikibooks de and Advnture": "until help arrives or a response comes"},
+      "resolution": "Not settled, see when_to_stop.",
+      "reason": "No club source defines it."
+    }
+  ],
+  "other_notes": [
+    "The Swiss SAC J+S sheet also names the Rega rescue radio on 161.300 MHz and the Swiss phone numbers 1414 and 144. These are Swiss national facts, not part of the international signal. uncertain whether they stay valid.",
+    "The Austrian ministry page and the Wikipedia article say the signal may be light or sound. Wikipedia says it was introduced in 1894 on a suggestion of Clinton Thomas Dent. That date is from a secondary, lightly sourced article and is not verified here.",
+    "Alpine helicopter body signals Y and N are in body_signals.json."
+  ],
+  "sources": [
+    {"title": "Erste Hilfe fuer Bergsportler (booklet)", "publisher": "Deutscher Alpenverein e.V. (DAV)", "edition": "June 2012", "url": "https://www.forststeig.sachsen.de/download/Erste_Hilfe_2012_DAV.pdf", "access_date": "2026-12-19", "note": "Third-party hosted copy. Page 5: Alpines Notsignal, minute 1 signal every 10 s (6 times), minute 2 pause, minute 3 again, answer every 20 s (3 times per minute), 1 minute pause."},
+    {"title": "J+S Notfallblatt (Verhalten in Notfallsituationen, Erste Hilfe BLS)", "publisher": "Swiss Alpine Club SAC with Jugend und Sport", "edition": "PDF dated 20 February 2022", "url": "https://sac-cas.ch/fileadmin/user_upload/J_S-Notfallblatt.pdf", "access_date": "2026-12-19", "note": "Italian version (Come comportarsi in situazioni d'emergenza, pfadi.swiss) has the same text."},
+    {"title": "Verhalten bei Lawinenunfaellen und Bergunfaellen", "publisher": "Bundesministerium fuer Inneres (Austria), oesterreich.gv.at", "edition": "page updated 16.02.2026", "url": "https://www.oesterreich.gv.at/de/themen/notfaelle_unfaelle_und_kriminalitaet/katastrophenfaelle/1/Seite.29500327", "access_date": "2026-12-19", "note": "Six light or sound signals per minute, 1 minute pause, repeat. Answer timing not on the page."},
+    {"title": "Alpine rescue brochure (Soccorso Alpino Valdostano)", "publisher": "Regione Autonoma Valle d'Aosta, Protezione Civile, Soccorso Alpino Valdostano", "edition": "undated", "url": "https://gestionewww.regione.vda.it/allegato.aspx?pk=38053", "access_date": "2026-12-19", "note": "Optical-acoustic call for help: one signal every ten seconds for one minute."},
+    {"title": "Bergrettung (leaflet)", "publisher": "University of Freiburg (nuf.uni-freiburg.de)", "edition": "undated", "url": "https://www.nuf.uni-freiburg.de/downloads/Bergrettung", "access_date": "2026-12-19", "note": "6 times within a minute at regular intervals (every 10 s), repeated with 1 minute break until an answer arrives. Answer: 3 times per minute (every 20 s)."},
+    {"title": "Modalita di allertamento del soccorso alpino", "publisher": "vienormali.it (Italian alpine route site)", "edition": "document metadata 23 January 2010", "url": "https://www.vienormali.it/montagna/articoli/Modalita_chiamata_soccorso_alpino.pdf", "access_date": "2026-12-19", "note": "Visual intermittent signalling: 6 times per minute, once every 10 s, then a 1 minute pause, repeat until sure of being intercepted."},
+    {"title": "Alpines Notsignal: Wenn das Handy versagt", "publisher": "Bergwelten (media)", "edition": "26 September 2017", "url": "https://www.bergwelten.com/a/alpines-notsignal-wenn-das-handy-versagt", "access_date": "2026-12-19", "note": "Secondary. Gives the rhythm, the answer and the signal types."},
+    {"title": "Alpine distress signal", "publisher": "Wikipedia (English)", "edition": "accessed 2026-12-19", "url": "https://en.wikipedia.org/wiki/Alpine_distress_signal", "access_date": "2026-12-19", "note": "Secondary, lightly sourced."},
+    {"title": "Erste Hilfe/ alpines Notsignal", "publisher": "Wikibooks (German)", "edition": "revision of 7 May 2025", "url": "https://de.wikibooks.org/wiki/Erste_Hilfe/_alpines_Notsignal", "access_date": "2026-12-19", "note": "Secondary; gives the 5 s on, 5 s off variant."},
+    {"title": "Hiking whistles: why you should have one and how to signal for help", "publisher": "Advnture (Future US, Inc.), author Alex Foxfield", "edition": "13 January 2022", "url": "https://www.advnture.com/features/hiking-whistles", "access_date": "2026-12-19", "note": "Consumer article; differs on spacing."}
+  ],
+  "not_found_or_not_accessible": [
+    "UIAA and IKAR-CISA publications on the signal: searched, none found. uncertain whether they publish a standard text.",
+    "OeAV (Austrian Alpine Club) own text: not opened. The Austrian Federal Ministry of the Interior page was used instead.",
+    "CAI (Italian Alpine Club) 'Pocket health information' PDF: opened, contains no distress signal text.",
+    "Mountain Rescue England and Wales safety page: opened, contains no signal description. UKClimbing, Great Outdoors and Walkhighlands pages could not be opened (HTTP 402/403)."
+  ],
+  "uncertain": [
+    "cycle_s 120 is derived arithmetic, not a printed number.",
+    "No club source says when to stop.",
+    "No primary UIAA or IKAR-CISA text was found."
+  ]
+}

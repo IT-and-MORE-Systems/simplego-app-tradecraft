@@ -1,0 +1,1470 @@
+{
+ "title": "Emergency phrases",
+ "phrase_ids": [
+  "help",
+  "doctor",
+  "ambulance",
+  "police",
+  "fire",
+  "hospital",
+  "lost",
+  "hurt",
+  "allergic",
+  "medicine",
+  "water",
+  "danger",
+  "someone",
+  "understand",
+  "thanks"
+ ],
+ "base_language": "en",
+ "note": "Every language is marked native_speaker_checked=false until a native speaker has checked it. The App shows that status and never presents an unchecked translation as verified.",
+ "languages": [
+  {
+   "code": "en",
+   "name_en": "English",
+   "name_native": "English",
+   "script": "Latin",
+   "dir": "ltr",
+   "variant_note": "",
+   "phrases": {
+    "help": "Help!",
+    "doctor": "I need a doctor.",
+    "ambulance": "Call an ambulance.",
+    "police": "Call the police.",
+    "fire": "Fire!",
+    "hospital": "Where is the hospital?",
+    "lost": "I am lost.",
+    "hurt": "I am hurt.",
+    "allergic": "I am allergic to ...",
+    "medicine": "I need medicine.",
+    "water": "I need water.",
+    "danger": "I am in danger.",
+    "someone": "Please call someone for me.",
+    "understand": "I do not understand.",
+    "thanks": "Thank you."
+   },
+   "phrase_notes": {},
+   "cross_checked_with": [],
+   "confidence": "high",
+   "native_speaker_checked": false,
+   "doubts": [],
+   "note": "The wording of the base phrases; every other language is a translation of these.",
+   "name_de": "Englisch"
+  },
+  {
+   "code": "es",
+   "name_en": "Spanish",
+   "name_native": "Español",
+   "script": "Latin",
+   "dir": "ltr",
+   "variant_note": "Neutral international Spanish, formal usted (Llame). Understood in Spain and Latin America.",
+   "phrases": {
+    "help": "¡Ayuda!",
+    "doctor": "Necesito un médico.",
+    "ambulance": "Llame a una ambulancia.",
+    "police": "Llame a la policía.",
+    "fire": "¡Fuego!",
+    "hospital": "¿Dónde está el hospital?",
+    "lost": "Estoy perdido/a.",
+    "hurt": "Estoy herido/a.",
+    "allergic": "Soy alérgico/a a ...",
+    "medicine": "Necesito medicinas.",
+    "water": "Necesito agua.",
+    "danger": "Estoy en peligro.",
+    "someone": "Por favor, llame a alguien por mí.",
+    "understand": "No entiendo.",
+    "thanks": "Gracias."
+   },
+   "phrase_notes": {
+    "help": "¡Socorro! is the other common shout; ¡Ayuda! is clearest for a stranger.",
+    "fire": "¡Incendio! is also used for a building fire; ¡Fuego! is the classic shout.",
+    "lost": "Gender: perdido (male speaker) / perdida (female speaker).",
+    "hurt": "Gender: herido (male) / herida (female).",
+    "allergic": "Gender: alérgico (male) / alérgica (female). The gap follows the preposition a.",
+    "medicine": "medicamentos is the more formal word; medicinas is understood everywhere."
+   },
+   "cross_checked_with": [
+    "Wikivoyage Spanish phrasebook https://en.wikivoyage.org/wiki/Spanish_phrasebook",
+    "Lingoda, health emergency in Spanish https://www.lingoda.com/blog/en/how-to-talk-about-a-health-emergency-in-spanish/"
+   ],
+   "confidence": "high",
+   "native_speaker_checked": false,
+   "doubts": [
+    "Necesito medicinas / Por favor, llame a alguien por mí were composed from standard patterns; no source gave them verbatim."
+   ],
+   "name_de": "Spanisch"
+  },
+  {
+   "code": "fr",
+   "name_en": "French",
+   "name_native": "Français",
+   "script": "Latin",
+   "dir": "ltr",
+   "variant_note": "Standard French, formal vous. A no-break space (U+00A0) is placed before ! and ? as French typography requires; check that the device font has that glyph.",
+   "phrases": {
+    "help": "Au secours !",
+    "doctor": "J'ai besoin d'un médecin.",
+    "ambulance": "Appelez une ambulance.",
+    "police": "Appelez la police.",
+    "fire": "Au feu !",
+    "hospital": "Où est l'hôpital ?",
+    "lost": "Je suis perdu(e).",
+    "hurt": "Je suis blessé(e).",
+    "allergic": "Je suis allergique à ...",
+    "medicine": "J'ai besoin de médicaments.",
+    "water": "J'ai besoin d'eau.",
+    "danger": "Je suis en danger.",
+    "someone": "Appelez quelqu'un pour moi, s'il vous plaît.",
+    "understand": "Je ne comprends pas.",
+    "thanks": "Merci."
+   },
+   "phrase_notes": {
+    "help": "Au secours ! is the standard cry for help; À l'aide ! is also used.",
+    "fire": "Au feu ! is the traditional shout; Il y a le feu ! also works.",
+    "lost": "Gender: perdu (male) / perdue (female); the written (e) is silent when spoken.",
+    "hurt": "Gender: blessé (male) / blessée (female); same pronunciation.",
+    "allergic": "The gap follows à; with plural allergens French uses aux (je suis allergique aux arachides), so the user may have to say the article."
+   },
+   "cross_checked_with": [
+    "Wikivoyage French phrasebook https://en.wikivoyage.org/wiki/French_phrasebook",
+    "Cursa, requesting help or emergency assistance in French https://cursa.app/en/page/emergency-and-health-situations-in-french-speaking-regions-how-to-request-help-or-emergency-assistance"
+   ],
+   "confidence": "high",
+   "native_speaker_checked": false,
+   "doubts": [
+    "Appelez quelqu'un pour moi, s'il vous plaît was composed from standard patterns; not found verbatim.",
+    "Allergic with a plural allergen needs aux, which cannot be pre-written with a gap."
+   ],
+   "name_de": "Französisch"
+  },
+  {
+   "code": "de",
+   "name_en": "German",
+   "name_native": "Deutsch",
+   "script": "Latin",
+   "dir": "ltr",
+   "variant_note": "Standard German (Germany, Austria, Switzerland), formal Sie.",
+   "phrases": {
+    "help": "Hilfe!",
+    "doctor": "Ich brauche einen Arzt.",
+    "ambulance": "Rufen Sie einen Krankenwagen.",
+    "police": "Rufen Sie die Polizei.",
+    "fire": "Feuer!",
+    "hospital": "Wo ist das Krankenhaus?",
+    "lost": "Ich habe mich verirrt.",
+    "hurt": "Ich bin verletzt.",
+    "allergic": "Ich bin allergisch gegen ...",
+    "medicine": "Ich brauche Medikamente.",
+    "water": "Ich brauche Wasser.",
+    "danger": "Ich bin in Gefahr.",
+    "someone": "Bitte rufen Sie jemanden für mich an.",
+    "understand": "Ich verstehe nicht.",
+    "thanks": "Danke."
+   },
+   "phrase_notes": {
+    "ambulance": "Krankenwagen is standard; Rettungswagen is the official term and also understood. In Austria and Switzerland the same phrase works.",
+    "lost": "Ich habe mich verlaufen is used for being lost on foot; verirrt is fine for any situation.",
+    "allergic": "gegen takes the accusative; the user shows or says the allergen, so no case problem."
+   },
+   "cross_checked_with": [
+    "Wikivoyage German phrasebook https://en.wikivoyage.org/wiki/German_phrasebook",
+    "Lingoda, health emergency in German https://blog.lingoda.com/?p=60226",
+    "Rocket Languages, German emergency words https://www.rocketlanguages.com/german/words/german-emergency-words"
+   ],
+   "confidence": "high",
+   "native_speaker_checked": false,
+   "doubts": [
+    "Bitte rufen Sie jemanden für mich an is correct but sounds slightly stiff; no source gave it verbatim."
+   ],
+   "name_de": "Deutsch"
+  },
+  {
+   "code": "it",
+   "name_en": "Italian",
+   "name_native": "Italiano",
+   "script": "Latin",
+   "dir": "ltr",
+   "variant_note": "Standard Italian, formal Lei (Chiami).",
+   "phrases": {
+    "help": "Aiuto!",
+    "doctor": "Ho bisogno di un medico.",
+    "ambulance": "Chiami un'ambulanza.",
+    "police": "Chiami la polizia.",
+    "fire": "Al fuoco!",
+    "hospital": "Dov'è l'ospedale?",
+    "lost": "Mi sono perso/a.",
+    "hurt": "Sono ferito/a.",
+    "allergic": "Sono allergico/a a ...",
+    "medicine": "Ho bisogno di medicine.",
+    "water": "Ho bisogno di acqua.",
+    "danger": "Sono in pericolo.",
+    "someone": "Per favore, chiami qualcuno per me.",
+    "understand": "Non capisco.",
+    "thanks": "Grazie."
+   },
+   "phrase_notes": {
+    "doctor": "dottore is also common; medico is neutral and correct.",
+    "fire": "Al fuoco! is the shout given in phrasebooks; C'è un incendio! (There is a fire!) is the more modern spoken form.",
+    "lost": "Gender: perso (male) / persa (female).",
+    "hurt": "Gender: ferito (male) / ferita (female).",
+    "allergic": "Gender: allergico (male) / allergica (female). Plural allergens need the article (a + le = alle)."
+   },
+   "cross_checked_with": [
+    "Wikivoyage Italian phrasebook https://en.wikivoyage.org/wiki/Italian_phrasebook",
+    "Dummies, getting help for emergencies in Italian https://www.dummies.com/article/academics-the-arts/language-language-arts/learning-languages/italian/getting-help-for-emergencies-in-italian-187177",
+    "Talkpal, Italian phrases for healthcare and emergencies https://talkpal.ai/?p=220972"
+   ],
+   "confidence": "high",
+   "native_speaker_checked": false,
+   "doubts": [
+    "Al fuoco! is correct but a bit dated; a native speaker may prefer C'è un incendio! or simply Fuoco!.",
+    "Per favore, chiami qualcuno per me was composed from standard patterns."
+   ],
+   "name_de": "Italienisch"
+  },
+  {
+   "code": "pt",
+   "name_en": "Portuguese",
+   "name_native": "Português",
+   "script": "Latin",
+   "dir": "ltr",
+   "variant_note": "European Portuguese wording chosen so that it is also understood in Brazil (formal 3rd-person command, Chame). Two choices lean Brazilian but are fine in Portugal: Onde fica (instead of Onde é/Onde está) and Não entendo (instead of Não percebo).",
+   "phrases": {
+    "help": "Socorro!",
+    "doctor": "Preciso de um médico.",
+    "ambulance": "Chame uma ambulância.",
+    "police": "Chame a polícia.",
+    "fire": "Fogo!",
+    "hospital": "Onde fica o hospital?",
+    "lost": "Estou perdido/a.",
+    "hurt": "Estou ferido/a.",
+    "allergic": "Sou alérgico/a a ...",
+    "medicine": "Preciso de medicamentos.",
+    "water": "Preciso de água.",
+    "danger": "Estou em perigo.",
+    "someone": "Por favor, chame alguém por mim.",
+    "understand": "Não entendo.",
+    "thanks": "Obrigado/a."
+   },
+   "phrase_notes": {
+    "fire": "Fogo! is the shout in both countries; Incêndio! is the word for a building or forest fire.",
+    "hospital": "European alternative: Onde é o hospital? Brazilian and also understood in Portugal: Onde fica o hospital?",
+    "lost": "Gender: perdido (male) / perdida (female).",
+    "hurt": "Gender: ferido (male) / ferida (female).",
+    "allergic": "Gender: alérgico (male) / alérgica (female).",
+    "medicine": "Brazil often says remédio; medicamentos is understood in both.",
+    "understand": "European Portuguese speakers often say Não percebo; Não entendo is understood in both.",
+    "thanks": "Obrigado (male speaker) / Obrigada (female speaker)."
+   },
+   "cross_checked_with": [
+    "Wikivoyage Portuguese phrasebook https://en.wikivoyage.org/wiki/Portuguese_phrasebook",
+    "Omniglot useful Portuguese phrases https://omniglot.com/language/phrases/portuguese.php",
+    "Sygic/Wikivoyage Portuguese phrasebook https://guides.travel.sygic.com/production/en/Portuguese_phrasebook"
+   ],
+   "confidence": "medium",
+   "native_speaker_checked": false,
+   "doubts": [
+    "No source confirmed Sou alérgico a, Preciso de medicamentos, Estou em perigo or Por favor, chame alguém por mim verbatim; all are standard patterns.",
+    "Variant mix (European base, a few Brazilian-leaning choices) should be reviewed by a Portuguese and a Brazilian speaker."
+   ],
+   "name_de": "Portugiesisch"
+  },
+  {
+   "code": "tr",
+   "name_en": "Turkish",
+   "name_native": "Türkçe",
+   "script": "Latin",
+   "dir": "ltr",
+   "variant_note": "Polite plural imperative (-in/-ın) used for requests to strangers.",
+   "phrases": {
+    "help": "Yardım edin!",
+    "doctor": "Doktora ihtiyacım var.",
+    "ambulance": "Ambulans çağırın.",
+    "police": "Polisi arayın.",
+    "fire": "Yangın!",
+    "hospital": "Hastane nerede?",
+    "lost": "Kayboldum.",
+    "hurt": "Yaralandım.",
+    "allergic": "Alerjim var: ...",
+    "medicine": "İlaca ihtiyacım var.",
+    "water": "Suya ihtiyacım var.",
+    "danger": "Tehlikedeyim.",
+    "someone": "Lütfen benim için birini arayın.",
+    "understand": "Anlamıyorum.",
+    "thanks": "Teşekkür ederim."
+   },
+   "phrase_notes": {
+    "allergic": "Turkish puts the allergen first with a dative suffix (penisiline alerjim var). A fixed gap cannot take the suffix, so the form 'Alerjim var: ...' (I have an allergy: ...) is used. It is understood and grammatical.",
+    "help": "'İmdat!' is the classic shout and is also understood."
+   },
+   "cross_checked_with": [
+    "Wikivoyage Turkish phrasebook, https://en.wikivoyage.org/wiki/Turkish_phrasebook",
+    "Ling Turkish emergency phrases, https://ling-app.com/tr/turkish-phrases-for-emergency/",
+    "TurkishClass101 emergency lesson, https://www.turkishclass101.com/lesson/absolute-beginner-turkish-for-every-day-43-10-phrases-to-help-you-in-an-emergency"
+   ],
+   "confidence": "high",
+   "native_speaker_checked": false,
+   "doubts": [
+    "'Alerjim var: ...' is a deliberate workaround for the dative; a native speaker may prefer 'Şuna alerjim var: ...'.",
+    "'Benim için birini arayın' (call someone for me) was not found verbatim in a source."
+   ],
+   "name_de": "Türkisch"
+  },
+  {
+   "code": "ru",
+   "name_en": "Russian",
+   "name_native": "Русский",
+   "script": "Cyrillic",
+   "dir": "ltr",
+   "variant_note": "Formal 'вы' imperative (-ите) used for requests to strangers.",
+   "phrases": {
+    "help": "Помогите!",
+    "doctor": "Мне нужен врач.",
+    "ambulance": "Вызовите скорую помощь.",
+    "police": "Вызовите полицию.",
+    "fire": "Пожар!",
+    "hospital": "Где больница?",
+    "lost": "Я заблудился / заблудилась.",
+    "hurt": "Я ранен / ранена.",
+    "allergic": "У меня аллергия на ...",
+    "medicine": "Мне нужно лекарство.",
+    "water": "Мне нужна вода.",
+    "danger": "Я в опасности.",
+    "someone": "Пожалуйста, позвоните кому-нибудь за меня.",
+    "understand": "Я не понимаю.",
+    "thanks": "Спасибо."
+   },
+   "phrase_notes": {
+    "lost": "Masculine / feminine shown together because the verb is gendered.",
+    "hurt": "Masculine / feminine shown together. 'Ранен' suggests a wound; 'Я получил(а) травму' is the alternative for an injury.",
+    "allergic": "The allergen follows 'на' in the accusative case."
+   },
+   "cross_checked_with": [
+    "Wikivoyage Russian phrasebook, https://en.wikivoyage.org/wiki/Russian_phrasebook",
+    "RussianPod101 medical assistance lesson, https://www.russianpod101.com/lesson/survival-phrases-39-medical-assistance-2",
+    "Dummies, how to ask for medical help in Russian, https://www.dummies.com/article/how-to-ask-for-medical-help-in-russian-195701"
+   ],
+   "confidence": "high",
+   "native_speaker_checked": false,
+   "doubts": [
+    "'Я ранен / ранена' sounds like a wound; a native speaker may prefer 'Я получил(а) травму' for a fall or fracture.",
+    "'Позвоните кому-нибудь за меня' is natural but was not found verbatim."
+   ],
+   "name_de": "Russisch"
+  },
+  {
+   "code": "ar",
+   "name_en": "Arabic",
+   "name_native": "العربية",
+   "script": "Arabic",
+   "dir": "rtl",
+   "variant_note": "Modern Standard Arabic, kept simple. Requests use the masculine singular imperative 'اتصل', which is the unmarked form for addressing any stranger. First-person phrases are worded so they do not change with the speaker's gender.",
+   "phrases": {
+    "help": "ساعدوني!",
+    "doctor": "أحتاج إلى طبيب.",
+    "ambulance": "اتصل بالإسعاف من فضلك.",
+    "police": "اتصل بالشرطة من فضلك.",
+    "fire": "حريق!",
+    "hospital": "أين المستشفى؟",
+    "lost": "ضللت الطريق.",
+    "hurt": "تعرضت لإصابة.",
+    "allergic": "لدي حساسية من ...",
+    "medicine": "أحتاج إلى دواء.",
+    "water": "أحتاج إلى ماء.",
+    "danger": "أنا في خطر.",
+    "someone": "من فضلك اتصل بأحد من أجلي.",
+    "understand": "لا أفهم.",
+    "thanks": "شكرا."
+   },
+   "romanisation": {
+    "help": "sa'iduni!",
+    "doctor": "ahtaj ila tabib.",
+    "ambulance": "ittasil bil-is'af min fadlak.",
+    "police": "ittasil bish-shurta min fadlak.",
+    "fire": "hariq!",
+    "hospital": "ayna al-mustashfa?",
+    "lost": "dalaltu at-tariq.",
+    "hurt": "ta'arradtu li-isaba.",
+    "allergic": "ladayya hassasiya min ...",
+    "medicine": "ahtaj ila dawa'.",
+    "water": "ahtaj ila ma'.",
+    "danger": "ana fi khatar.",
+    "someone": "min fadlak ittasil bi-ahad min ajli.",
+    "understand": "la afham.",
+    "thanks": "shukran."
+   },
+   "phrase_notes": {
+    "allergic": "The allergen goes at the end, after 'من'. Logical order, so on screen the dots appear at the left end of the line.",
+    "lost": "Literally 'I lost the way'. Chosen because 'أنا تائه / تائهة' changes with the speaker's gender.",
+    "hurt": "Literally 'I was exposed to an injury'. Chosen to avoid the gendered 'مصاب / مصابة'.",
+    "help": "'النجدة!' is an equally common alternative shout, used especially to call for the police or rescue."
+   },
+   "cross_checked_with": [
+    "KSA Expats Arabic phrases (ساعدوني، اتصل بالإسعاف، اتصل بالشرطة، شكرا): https://ksaexpats.com/arabic-phrases/",
+    "Talkpal healthcare and medical phrases in Arabic (لدي حساسية من, أين أقرب مستشفى): https://talkpal.ai/?p=221195",
+    "ArabicPod101 10 phrases to help you in an emergency (search result only): https://www.arabicpod101.com/lesson/absolute-beginner-arabic-for-every-day-43-10-phrases-to-help-you-in-an-emergency"
+   ],
+   "confidence": "medium",
+   "native_speaker_checked": false,
+   "doubts": [
+    "MSA in an emergency may sound formal; many speakers would say it in a dialect (for example 'وين المستشفى؟' in Gulf Arabic). MSA is understood everywhere.",
+    "The sources showed colloquial forms; 'ضللت الطريق' and 'تعرضت لإصابة' are MSA built to be gender-neutral and were not found verbatim in any source.",
+    "'من فضلك' was added to the ambulance, police and someone phrases for politeness. It adds length on the screen; it can be dropped.",
+    "'شكرا' is written without hamza and tanwin marks (plain, common spelling)."
+   ],
+   "name_de": "Arabisch"
+  },
+  {
+   "code": "zh",
+   "name_en": "Chinese (Simplified)",
+   "name_native": "中文（简体）",
+   "script": "Han",
+   "dir": "ltr",
+   "variant_note": "Mandarin, Simplified characters, mainland usage. Mainland emergency numbers are 120 (ambulance), 110 (police), 119 (fire).",
+   "phrases": {
+    "help": "救命！",
+    "doctor": "我需要医生。",
+    "ambulance": "请叫救护车。",
+    "police": "请帮我报警。",
+    "fire": "着火了！",
+    "hospital": "医院在哪里？",
+    "lost": "我迷路了。",
+    "hurt": "我受伤了。",
+    "allergic": "我对...过敏。",
+    "medicine": "我需要药。",
+    "water": "我需要水。",
+    "danger": "我遇到危险了。",
+    "someone": "请帮我打个电话。",
+    "understand": "我听不懂。",
+    "thanks": "谢谢。"
+   },
+   "romanisation": {
+    "help": "jiù mìng!",
+    "doctor": "wǒ xūyào yīshēng.",
+    "ambulance": "qǐng jiào jiùhùchē.",
+    "police": "qǐng bāng wǒ bàojǐng.",
+    "fire": "zháohuǒ le!",
+    "hospital": "yīyuàn zài nǎlǐ?",
+    "lost": "wǒ mílù le.",
+    "hurt": "wǒ shòushāng le.",
+    "allergic": "wǒ duì ... guòmǐn.",
+    "medicine": "wǒ xūyào yào.",
+    "water": "wǒ xūyào shuǐ.",
+    "danger": "wǒ yùdào wēixiǎn le.",
+    "someone": "qǐng bāng wǒ dǎ ge diànhuà.",
+    "understand": "wǒ tīng bù dǒng.",
+    "thanks": "xièxie."
+   },
+   "phrase_notes": {
+    "allergic": "Chinese puts the allergen between 对 and 过敏. The gap is written with three ASCII dots.",
+    "someone": "Literally 'please help me make a phone call'. 'Someone' is left implicit because Chinese would not say 'call someone'; the user shows the number or contact. The wording is a deliberate adaptation.",
+    "help": "救命 means 'save my life' and is the real shout. Calm alternative: 请帮帮我.",
+    "understand": "听不懂 means 'cannot understand what is said'. 我不懂 is a general alternative."
+   },
+   "cross_checked_with": [
+    "LingoAce emergencies in Chinese (请帮我报警, 着火了, 我需要医生, 我迷路了): https://www.lingoace.com/blog/emergencies-in-chinese/",
+    "italki Chinese travel phrases (我对[食物]过敏, 我迷路了, 请叫救护车, 请叫警察, 谢谢): https://www.italki.com/en/blog/chinese-travel-phrases",
+    "Dummies, Chinese phrases for emergencies (jiù mìng, zháohuǒ, jiào jiùhùchē): https://www.dummies.com/article/academics-the-arts/language-language-arts/learning-languages/chinese-phrases-for-emergencies-169982"
+   ],
+   "confidence": "high",
+   "native_speaker_checked": false,
+   "doubts": [
+    "'请帮我打个电话' drops the word 'someone' on purpose (natural Chinese). If a literal 'call someone' is wanted, a native speaker should choose the wording.",
+    "'我遇到危险了' and '医院在哪里？' were not found verbatim in sources but are standard patterns ('…在哪里？' was confirmed as the template).",
+    "Uses mainland '救护车'; sources also show '急救车'."
+   ],
+   "name_de": "Chinesisch"
+  },
+  {
+   "code": "ja",
+   "name_en": "Japanese",
+   "name_native": "日本語",
+   "script": "Japanese",
+   "dir": "ltr",
+   "variant_note": "Polite desu/masu form, standard Japanese, kanji and kana as normally written. In Japan 119 is the number for both ambulance and fire, 110 for the police.",
+   "phrases": {
+    "help": "助けてください！",
+    "doctor": "医者が必要です。",
+    "ambulance": "救急車を呼んでください。",
+    "police": "警察を呼んでください。",
+    "fire": "火事です！",
+    "hospital": "病院はどこですか？",
+    "lost": "道に迷いました。",
+    "hurt": "怪我をしています。",
+    "allergic": "...アレルギーがあります。",
+    "medicine": "薬が必要です。",
+    "water": "水が必要です。",
+    "danger": "危険な状況にいます。",
+    "someone": "私の代わりに誰かに電話してください。",
+    "understand": "わかりません。",
+    "thanks": "ありがとうございます。"
+   },
+   "romanisation": {
+    "help": "tasukete kudasai!",
+    "doctor": "isha ga hitsuyō desu.",
+    "ambulance": "kyūkyūsha o yonde kudasai.",
+    "police": "keisatsu o yonde kudasai.",
+    "fire": "kaji desu!",
+    "hospital": "byōin wa doko desu ka?",
+    "lost": "michi ni mayoimashita.",
+    "hurt": "kega o shite imasu.",
+    "allergic": "... arerugī ga arimasu.",
+    "medicine": "kusuri ga hitsuyō desu.",
+    "water": "mizu ga hitsuyō desu.",
+    "danger": "kiken na jōkyō ni imasu.",
+    "someone": "watashi no kawari ni dareka ni denwa shite kudasai.",
+    "understand": "wakarimasen.",
+    "thanks": "arigatō gozaimasu."
+   },
+   "phrase_notes": {
+    "allergic": "Japanese puts the allergen directly before 'アレルギー' as a compound (for example 'egg allergy'), so the gap sits before the noun. No particle is needed. Alternative with a marker: '...にアレルギーがあります。'",
+    "doctor": "A very natural alternative is '医者を呼んでください。' (please call a doctor).",
+    "help": "'助けて！' is the shorter, more urgent shout."
+   },
+   "cross_checked_with": [
+    "Gyanmirai Japanese emergency phrases cheat sheet (助けてください、救急車を呼んでください、警察を呼んでください、火事です、病院はどこですか、道に迷いました、アレルギーです): https://www.gyanmirai.com/tools/japanese-emergency-phrases",
+    "Fire and Disaster Management Agency, ambulance guide for visitors (official, content not readable by the fetch tool; used for the 119 note only): https://www.fdma.go.jp/publication/portal/post1.html",
+    "Tokyo Metropolitan Government emergency call page (search result only): https://www.hokeniryo.metro.tokyo.lg.jp/iryo/iryo_hoken/medical_info/emergency_call"
+   ],
+   "confidence": "high",
+   "native_speaker_checked": false,
+   "doubts": [
+    "'危険な状況にいます' is correct but a little stiff; no source gave a direct match for 'I am in danger'.",
+    "'医者が必要です' is understood but a native speaker would more often say '医者を呼んでください'.",
+    "'私の代わりに誰かに電話してください' was not found in sources; it is the literal reading of the English."
+   ],
+   "name_de": "Japanisch"
+  },
+  {
+   "code": "ko",
+   "name_en": "Korean",
+   "name_native": "한국어",
+   "script": "Hangul",
+   "dir": "ltr",
+   "variant_note": "Polite 해요 style (-요) used throughout, standard Seoul Korean. In Korea 119 is the number for ambulance and fire, 112 for the police.",
+   "phrases": {
+    "help": "도와주세요!",
+    "doctor": "의사가 필요해요.",
+    "ambulance": "구급차를 불러 주세요.",
+    "police": "경찰을 불러 주세요.",
+    "fire": "불이야!",
+    "hospital": "병원이 어디예요?",
+    "lost": "길을 잃었어요.",
+    "hurt": "다쳤어요.",
+    "allergic": "저는 ...에 알레르기가 있어요.",
+    "medicine": "약이 필요해요.",
+    "water": "물이 필요해요.",
+    "danger": "위험한 상황이에요.",
+    "someone": "저 대신 누군가에게 전화해 주세요.",
+    "understand": "이해 못 해요.",
+    "thanks": "감사합니다."
+   },
+   "romanisation": {
+    "help": "dowajuseyo!",
+    "doctor": "uisaga piryohaeyo.",
+    "ambulance": "gugeupcha-reul bulleo juseyo.",
+    "police": "gyeongchal-eul bulleo juseyo.",
+    "fire": "buriya!",
+    "hospital": "byeongwon-i eodiyeyo?",
+    "lost": "gil-eul ireosseoyo.",
+    "hurt": "dachyeosseoyo.",
+    "allergic": "jeoneun ...e allereugiga isseoyo.",
+    "medicine": "yagi piryohaeyo.",
+    "water": "muri piryohaeyo.",
+    "danger": "wiheomhan sanghwang-ieyo.",
+    "someone": "jeo daesin nugun-gage-ge jeonhwahae juseyo.",
+    "understand": "ihae mot haeyo.",
+    "thanks": "gamsahamnida."
+   },
+   "phrase_notes": {
+    "allergic": "The allergen goes before the particle 에 (which follows the noun). After a vowel-ending noun 에 is written directly after the dots in the gap.",
+    "fire": "'불이야!' is the exact shout Koreans use. '불이 났어요!' is a calmer polite alternative.",
+    "understand": "Alternative: '못 알아들어요.' (I cannot catch it)."
+   },
+   "cross_checked_with": [
+    "KoreanClass101 10 phrases to help you in an emergency (구급차 불러 주세요, 경찰을 불러 주세요, 의사가 필요해요, 길을 잃었어요): https://www.koreanclass101.com/lesson/absolute-beginner-korean-for-every-day-63-10-phrases-to-help-you-in-an-emergency",
+    "Ling Korean emergency vocabulary (도와주세요, 불이야, 병원이 어디예요, 이해 못 해요): https://ling-app.com/blog/korean-emergency-vocabulary/",
+    "Korean Valley emergency phrases for travel in Korea (search result only): https://www.koreanvalley.com/speaking_korean/emergency-phrases-needed-during-travel-in-korea"
+   ],
+   "confidence": "high",
+   "native_speaker_checked": false,
+   "doubts": [
+    "No source gave the allergy sentence, 'I am hurt', or 'I am in danger'; these are standard constructions from own knowledge.",
+    "'이해 못 해요' (source-confirmed) can sound a little blunt; '잘 모르겠어요' is softer but means 'I am not sure'.",
+    "'저 대신 누군가에게 전화해 주세요' is the literal reading and may be improved by a native speaker."
+   ],
+   "name_de": "Koreanisch"
+  },
+  {
+   "code": "hi",
+   "name_en": "Hindi",
+   "name_native": "हिन्दी",
+   "script": "Devanagari",
+   "dir": "ltr",
+   "variant_note": "Standard Hindi, polite 'aap' form. Written with the danda (।) as sentence end for statements. Wording avoids the gender-marked verb forms (such as 'खो गया / गई') where possible. English loanwords (डॉक्टर, एम्बुलेंस, पुलिस) are what people actually say. In India 112 is the unified emergency number, 102 or 108 for ambulances.",
+   "phrases": {
+    "help": "मदद कीजिए!",
+    "doctor": "मुझे डॉक्टर चाहिए।",
+    "ambulance": "कृपया एम्बुलेंस बुलाइए।",
+    "police": "कृपया पुलिस को बुलाइए।",
+    "fire": "आग लगी है!",
+    "hospital": "अस्पताल कहाँ है?",
+    "lost": "मुझे रास्ता नहीं मिल रहा है।",
+    "hurt": "मुझे चोट लगी है।",
+    "allergic": "मुझे ... से एलर्जी है।",
+    "medicine": "मुझे दवा चाहिए।",
+    "water": "मुझे पानी चाहिए।",
+    "danger": "मैं खतरे में हूँ।",
+    "someone": "कृपया मेरे लिए किसी को फ़ोन कीजिए।",
+    "understand": "मुझे समझ नहीं आ रहा है।",
+    "thanks": "धन्यवाद।"
+   },
+   "romanisation": {
+    "help": "madad kijiye!",
+    "doctor": "mujhe doctor chahiye.",
+    "ambulance": "kripaya ambulance bulaiye.",
+    "police": "kripaya police ko bulaiye.",
+    "fire": "aag lagi hai!",
+    "hospital": "aspatal kahan hai?",
+    "lost": "mujhe rasta nahin mil raha hai.",
+    "hurt": "mujhe chot lagi hai.",
+    "allergic": "mujhe ... se allergy hai.",
+    "medicine": "mujhe dawa chahiye.",
+    "water": "mujhe pani chahiye.",
+    "danger": "main khatre mein hoon.",
+    "someone": "kripaya mere liye kisi ko phone kijiye.",
+    "understand": "mujhe samajh nahin aa raha hai.",
+    "thanks": "dhanyavad."
+   },
+   "phrase_notes": {
+    "allergic": "The allergen goes in the gap before 'से'. Hindi word order puts the object before the verb. Logical order.",
+    "lost": "Literally 'I am not finding the way'. Chosen over 'मैं खो गया / गई हूँ', which changes with the speaker's gender.",
+    "help": "'बचाओ!' is the stronger shout meaning 'save me'; 'मदद!' is the short form."
+   },
+   "cross_checked_with": [
+    "Preply Hindi medical terminology (एम्बुलेंस बुलाइए, अस्पताल कहाँ है, मदद चाहिए): https://preply.com/en/blog/hindi-medical-terminology",
+    "HindiPod101 10 phrases to help you in an emergency (मुझे डॉक्टर की ज़रूरत है, मुझे चोट लग गई है, पुलिस को बुलाओ): https://www.hindipod101.com/lesson/absolute-beginner-hindi-for-every-day-43-10-phrases-to-help-you-in-an-emergency",
+    "HindiPod101 survival phrases, allergies (pattern 'mujhe ... se elarjii hai'): https://www.hindipod101.com/lesson/survival-phrases-51-learn-to-say-your-allergies-in-hindi"
+   ],
+   "confidence": "medium",
+   "native_speaker_checked": false,
+   "doubts": [
+    "'मुझे रास्ता नहीं मिल रहा है' is a gender-neutral choice; sources use the gendered 'मैं खो गया/गई हूँ'. A native speaker should confirm it reads as 'I am lost'.",
+    "'मदद कीजिए' (polite) vs the sourced 'मदद चाहिए'; the shout 'बचाओ' may be more natural for danger.",
+    "No source gave 'आग लगी है', 'मुझे पानी चाहिए', 'मैं खतरे में हूँ' or the phone request in writing; they are standard constructions from own knowledge.",
+    "'एलर्जी' is the standard Devanagari spelling of the loanword; the Latin romanisation uses 'allergy' as people write it."
+   ],
+   "name_de": "Hindi"
+  },
+  {
+   "code": "th",
+   "name_en": "Thai",
+   "name_native": "ไทย",
+   "script": "Thai",
+   "dir": "ltr",
+   "variant_note": "Standard Thai. The polite particle ครับ (krap, men) / ค่ะ or คะ (kha, women) is deliberately omitted everywhere, so that the text is gender-neutral and the same for any speaker; subjects like ฉัน/ผม are also left out, as is normal in Thai. The phrases are still understood and polite enough, because 'ช่วย...ด้วย' is already a request. A speaker can add ครับ or ค่ะ aloud.",
+   "phrases": {
+    "help": "ช่วยด้วย!",
+    "doctor": "ต้องการพบหมอ",
+    "ambulance": "ช่วยเรียกรถพยาบาลด้วย",
+    "police": "ช่วยเรียกตำรวจด้วย",
+    "fire": "ไฟไหม้!",
+    "hospital": "โรงพยาบาลอยู่ที่ไหน",
+    "lost": "หลงทาง",
+    "hurt": "บาดเจ็บ",
+    "allergic": "แพ้ ...",
+    "medicine": "ต้องการยา",
+    "water": "ต้องการน้ำ",
+    "danger": "อยู่ในอันตราย",
+    "someone": "ช่วยโทรหาใครสักคนให้หน่อย",
+    "understand": "ไม่เข้าใจ",
+    "thanks": "ขอบคุณ"
+   },
+   "romanisation": {
+    "help": "chuai duai!",
+    "doctor": "tongkan phop mo",
+    "ambulance": "chuai riak rot phayaban duai",
+    "police": "chuai riak tamruat duai",
+    "fire": "fai mai!",
+    "hospital": "rong phayaban yu thi nai",
+    "lost": "long thang",
+    "hurt": "bat chep",
+    "allergic": "phae ...",
+    "medicine": "tongkan ya",
+    "water": "tongkan nam",
+    "danger": "yu nai antarai",
+    "someone": "chuai tho ha khrai sakkhon hai noi",
+    "understand": "mai khaochai",
+    "thanks": "khop khun"
+   },
+   "phrase_notes": {
+    "allergic": "Thai 'แพ้' (be allergic or intolerant to) is followed directly by the allergen. No sentence-end punctuation, as Thai does not use full stops.",
+    "doctor": "No ครับ/ค่ะ is added on purpose (gender-neutral). With it: ต้องการพบหมอครับ (m) / ต้องการพบหมอค่ะ (f).",
+    "hospital": "Question particle and ครับ/ค่ะ omitted on purpose; the question word 'ที่ไหน' is enough. Written without spaces except where noted, as normal in Thai.",
+    "danger": "Literally 'am in danger'. The subject pronoun is omitted as in normal Thai."
+   },
+   "cross_checked_with": [
+    "ThaiPod101 survival phrases, medical assistance (romanised 'chuai riak rot phayaban duai' with ครับ/ค่ะ forms): https://www.thaipod101.com/lesson/survival-phrases-47-medical-assistance",
+    "Clozemaster Thai sentences about emergencies (เรียกตำรวจ, โรงพยาบาล, อันตราย): https://www.clozemaster.com/l/tha-eng/thai-sentence-lists/emergencies",
+    "Mondly Thai phrasebook, please call an ambulance (search result only): https://mondly.com/phrasebook/thai-phrases/category/health/please-call-an-ambulance",
+    "Talkpal Thai emergency phrases (search result only: ฉันหลงทาง, ช่วยด้วย, ช่วยโทรหาหมอ): https://talkpal.ai/?p=308372"
+   ],
+   "confidence": "medium",
+   "native_speaker_checked": false,
+   "doubts": [
+    "Without ครับ/ค่ะ the questions and requests are slightly blunt in Thai but still polite enough in an emergency because of 'ช่วย...ด้วย'.",
+    "Subject-less sentences ('หลงทาง', 'บาดเจ็บ', 'แพ้ ...') are normal Thai but a native speaker should confirm they read clearly on a large screen.",
+    "'ต้องการพบหมอ' (want to see a doctor) was chosen over a bare 'ต้องการหมอ'; neither was found verbatim in sources.",
+    "Sources confirmed the ambulance pattern only in romanisation (the Thai script was written from own knowledge), and no source gave 'ไฟไหม้', 'แพ้ ...' or the phone request in Thai script."
+   ],
+   "name_de": "Thailändisch"
+  },
+  {
+   "code": "vi",
+   "name_en": "Vietnamese",
+   "name_native": "Tiếng Việt",
+   "script": "Latin",
+   "dir": "ltr",
+   "variant_note": "Neutral register with 'làm ơn' (please); pronoun 'tôi' for I.",
+   "phrases": {
+    "help": "Cứu tôi với!",
+    "doctor": "Tôi cần bác sĩ.",
+    "ambulance": "Làm ơn gọi xe cứu thương.",
+    "police": "Làm ơn gọi cảnh sát.",
+    "fire": "Cháy!",
+    "hospital": "Bệnh viện ở đâu?",
+    "lost": "Tôi bị lạc.",
+    "hurt": "Tôi bị thương.",
+    "allergic": "Tôi bị dị ứng với ...",
+    "medicine": "Tôi cần thuốc.",
+    "water": "Tôi cần nước.",
+    "danger": "Tôi đang gặp nguy hiểm.",
+    "someone": "Làm ơn gọi điện cho ai đó giúp tôi.",
+    "understand": "Tôi không hiểu.",
+    "thanks": "Cảm ơn."
+   },
+   "phrase_notes": {
+    "ambulance": "'Xe cấp cứu' is a common alternative to 'xe cứu thương'.",
+    "someone": "Literally: please phone somebody to help me."
+   },
+   "cross_checked_with": [
+    "Wikivoyage Vietnamese phrasebook, https://en.wikivoyage.org/wiki/Vietnamese_phrasebook",
+    "Ling Vietnamese emergency phrases, https://ling-app.com/blog/emergency-phrases-in-vietnamese/",
+    "Preply Vietnamese travel phrases, https://preply.com/en/blog/vietnamese-travel-phrases"
+   ],
+   "confidence": "high",
+   "native_speaker_checked": false,
+   "doubts": [
+    "'Tôi cần bác sĩ' appears in sources as 'Tôi cần một bác sĩ' or 'Tôi cần gặp bác sĩ'; the shorter form is standard.",
+    "'Làm ơn gọi điện cho ai đó giúp tôi' was not found verbatim."
+   ],
+   "name_de": "Vietnamesisch"
+  },
+  {
+   "code": "id",
+   "name_en": "Indonesian",
+   "name_native": "Bahasa Indonesia",
+   "script": "Latin",
+   "dir": "ltr",
+   "variant_note": "Standard polite Indonesian with 'tolong' for requests.",
+   "phrases": {
+    "help": "Tolong!",
+    "doctor": "Saya butuh dokter.",
+    "ambulance": "Tolong panggilkan ambulans.",
+    "police": "Tolong panggilkan polisi.",
+    "fire": "Kebakaran!",
+    "hospital": "Di mana rumah sakit?",
+    "lost": "Saya tersesat.",
+    "hurt": "Saya terluka.",
+    "allergic": "Saya alergi terhadap ...",
+    "medicine": "Saya butuh obat.",
+    "water": "Saya butuh air.",
+    "danger": "Saya dalam bahaya.",
+    "someone": "Tolong hubungi seseorang untuk saya.",
+    "understand": "Saya tidak mengerti.",
+    "thanks": "Terima kasih."
+   },
+   "phrase_notes": {
+    "allergic": "'Saya alergi ...' directly followed by the allergen (for example 'Saya alergi kacang') is also common."
+   },
+   "cross_checked_with": [
+    "Wikivoyage Indonesian phrasebook, https://en.wikivoyage.org/wiki/Indonesian_phrasebook",
+    "Expat Den Indonesian health and medical emergency, https://www.expatden.com/learn-bahasa-indonesia/indonesian-health-and-medical-emergency/",
+    "IndonesianPod101 medical assistance, https://www.indonesianpod101.com/lesson/survival-phrases-47-medical-assistance"
+   ],
+   "confidence": "high",
+   "native_speaker_checked": false,
+   "doubts": [
+    "'terhadap' is the formal link word; sources show 'akan' or no link word. All are understood."
+   ],
+   "name_de": "Indonesisch"
+  },
+  {
+   "code": "el",
+   "name_en": "Greek",
+   "name_native": "Ελληνικά",
+   "script": "Greek",
+   "dir": "ltr",
+   "variant_note": "Formal plural imperative (-ετε) used for requests to strangers. The Greek question mark is the semicolon.",
+   "phrases": {
+    "help": "Βοήθεια!",
+    "doctor": "Χρειάζομαι γιατρό.",
+    "ambulance": "Καλέστε ασθενοφόρο.",
+    "police": "Καλέστε την αστυνομία.",
+    "fire": "Φωτιά!",
+    "hospital": "Πού είναι το νοσοκομείο;",
+    "lost": "Έχω χαθεί.",
+    "hurt": "Τραυματίστηκα.",
+    "allergic": "Έχω αλλεργία σε ...",
+    "medicine": "Χρειάζομαι φάρμακα.",
+    "water": "Χρειάζομαι νερό.",
+    "danger": "Βρίσκομαι σε κίνδυνο.",
+    "someone": "Παρακαλώ, τηλεφωνήστε σε κάποιον για μένα.",
+    "understand": "Δεν καταλαβαίνω.",
+    "thanks": "Ευχαριστώ."
+   },
+   "phrase_notes": {
+    "allergic": "'σε' becomes 'στο/στη/στην/στα' with the article; the bare 'σε ...' leaves the allergen free.",
+    "hurt": "Gender-neutral. Wikivoyage lists 'Είμαι τραυματισμένος/η' (masculine/feminine)."
+   },
+   "cross_checked_with": [
+    "Wikivoyage Greek phrasebook, https://en.wikivoyage.org/wiki/Greek_phrasebook",
+    "iLanguages Greek phrases, https://ilanguages.org/greek_phrases.php",
+    "Greek travel phrases (search summary), https://ling-app.com/blog/greek-travel-phrases/"
+   ],
+   "confidence": "high",
+   "native_speaker_checked": false,
+   "doubts": [
+    "'Τραυματίστηκα' not found verbatim; the participle form is in Wikivoyage.",
+    "'Φωτιά!' and the 'call someone for me' sentence were not found verbatim in a source."
+   ],
+   "name_de": "Griechisch"
+  },
+  {
+   "code": "nl",
+   "name_en": "Dutch",
+   "name_native": "Nederlands",
+   "script": "Latin",
+   "dir": "ltr",
+   "variant_note": "Standard Dutch (Netherlands and Flanders). The Dutch imperative is the same for u and je, so Bel works politely; alstublieft is used in the formal request.",
+   "phrases": {
+    "help": "Help!",
+    "doctor": "Ik heb een dokter nodig.",
+    "ambulance": "Bel een ambulance.",
+    "police": "Bel de politie.",
+    "fire": "Brand!",
+    "hospital": "Waar is het ziekenhuis?",
+    "lost": "Ik ben verdwaald.",
+    "hurt": "Ik ben gewond.",
+    "allergic": "Ik ben allergisch voor ...",
+    "medicine": "Ik heb medicijnen nodig.",
+    "water": "Ik heb water nodig.",
+    "danger": "Ik ben in gevaar.",
+    "someone": "Bel alstublieft iemand voor mij.",
+    "understand": "Ik begrijp het niet.",
+    "thanks": "Dank u wel."
+   },
+   "phrase_notes": {
+    "fire": "Brand! is the shout for fire; Vuur! means fire as in gunfire, so avoid it.",
+    "doctor": "arts is the more formal word, dokter is the everyday one.",
+    "lost": "Ik ben de weg kwijt is the idiomatic alternative.",
+    "allergic": "In Belgium allergisch aan is also common; allergisch voor is understood everywhere.",
+    "thanks": "Informal: Dank je wel / Bedankt."
+   },
+   "cross_checked_with": [
+    "Wikivoyage Dutch phrasebook https://en.wikivoyage.org/wiki/Dutch_phrasebook",
+    "Dummies, Dutch phrases for emergencies https://www.dummies.com/article/dutch-phrases-for-emergencies-192908"
+   ],
+   "confidence": "high",
+   "native_speaker_checked": false,
+   "doubts": [
+    "Waar is het ziekenhuis? and Bel alstublieft iemand voor mij were not found verbatim; both are standard patterns."
+   ],
+   "name_de": "Niederländisch"
+  },
+  {
+   "code": "pl",
+   "name_en": "Polish",
+   "name_native": "Polski",
+   "script": "Latin",
+   "dir": "ltr",
+   "variant_note": "Standard Polish, polite Proszę + infinitive for requests (works for any stranger).",
+   "phrases": {
+    "help": "Pomocy!",
+    "doctor": "Potrzebuję lekarza.",
+    "ambulance": "Proszę wezwać karetkę.",
+    "police": "Proszę wezwać policję.",
+    "fire": "Pożar!",
+    "hospital": "Gdzie jest szpital?",
+    "lost": "Zgubiłem się / Zgubiłam się.",
+    "hurt": "Jestem ranny / ranna.",
+    "allergic": "Mam alergię na ...",
+    "medicine": "Potrzebuję leków.",
+    "water": "Potrzebuję wody.",
+    "danger": "Jestem w niebezpieczeństwie.",
+    "someone": "Proszę zadzwonić do kogoś za mnie.",
+    "understand": "Nie rozumiem.",
+    "thanks": "Dziękuję."
+   },
+   "phrase_notes": {
+    "help": "Ratunku! is the other common cry for help.",
+    "fire": "Pali się! (It is burning) is also shouted in practice.",
+    "lost": "Male form first, female form second; the app may later pick one by user setting.",
+    "hurt": "Male ranny, female ranna.",
+    "allergic": "Mam alergię na is the most common wording in sources. Mam uczulenie na or Jestem uczulony/uczulona na are also used. The allergen follows in the accusative; the user shows or says it.",
+    "medicine": "Genitive after potrzebować (leków, wody), as in the sources' pattern."
+   },
+   "cross_checked_with": [
+    "Wikivoyage Polish phrasebook https://en.wikivoyage.org/wiki/Polish_phrasebook",
+    "Elon.io, Polish emergencies and safety https://elon.io/grammar/polish/expressions/emergencies-and-safety",
+    "Transparent Language Polish blog, emergency phrases https://blogs.transparent.com/polish/emergency-phrases/"
+   ],
+   "confidence": "medium",
+   "native_speaker_checked": false,
+   "doubts": [
+    "Proszę zadzwonić do kogoś za mnie is understandable but not found in any source; alternatives are dla mnie or Proszę kogoś zawołać.",
+    "Gender slash forms for lost and hurt are wordy on a large display.",
+    "Proszę wezwać karetkę (sources also list Zadzwoń po pogotowie, informal imperative); the formal Proszę wezwać form was only partly confirmed."
+   ],
+   "name_de": "Polnisch"
+  },
+  {
+   "code": "cs",
+   "name_en": "Czech",
+   "name_native": "Čeština",
+   "script": "Latin",
+   "dir": "ltr",
+   "variant_note": "Standard Czech, formal vy imperative (Zavolejte). Also understood in Slovakia in most phrases.",
+   "phrases": {
+    "help": "Pomoc!",
+    "doctor": "Potřebuji lékaře.",
+    "ambulance": "Zavolejte sanitku.",
+    "police": "Zavolejte policii.",
+    "fire": "Hoří!",
+    "hospital": "Kde je nemocnice?",
+    "lost": "Ztratil jsem se / Ztratila jsem se.",
+    "hurt": "Jsem zraněný / zraněná.",
+    "allergic": "Jsem alergický / alergická na ...",
+    "medicine": "Potřebuji léky.",
+    "water": "Potřebuji vodu.",
+    "danger": "Jsem v nebezpečí.",
+    "someone": "Prosím, zavolejte někoho pro mě.",
+    "understand": "Nerozumím.",
+    "thanks": "Děkuji."
+   },
+   "phrase_notes": {
+    "help": "Pomoc! and Pomozte! are both used.",
+    "ambulance": "sanitka and záchranka are both the ambulance; záchranka is more colloquial.",
+    "lost": "Male form first, female form second.",
+    "hurt": "Male zraněný, female zraněná.",
+    "allergic": "Male alergický, female alergická; the allergen follows in the accusative. Mám alergii na ... is an equally common variant that avoids gender.",
+    "doctor": "doktora is the colloquial accusative; lékaře is neutral."
+   },
+   "cross_checked_with": [
+    "Wikivoyage Czech phrasebook https://en.wikivoyage.org/wiki/Czech_phrasebook",
+    "NYU Prague, allergies and dietary restrictions https://wp.nyu.edu/nyuprague/?p=3101",
+    "Polyglot Club, Czech health and medical emergencies https://www.polyglotclub.com/wiki/Language/Czech/Vocabulary/Health-and-Medical-Emergencies",
+    "Omniglot useful Czech phrases https://omniglot.com/language/phrases/czech.php"
+   ],
+   "confidence": "medium",
+   "native_speaker_checked": false,
+   "doubts": [
+    "Prosím, zavolejte někoho pro mě was not found in any source; it is understandable but may sound foreign. Alternative: Zavolejte prosím někomu za mě.",
+    "Gender slash forms are wordy; Mám alergii na ... would avoid gender for the allergy line."
+   ],
+   "name_de": "Tschechisch"
+  },
+  {
+   "code": "hr",
+   "name_en": "Croatian",
+   "name_native": "Hrvatski",
+   "script": "Latin",
+   "dir": "ltr",
+   "variant_note": "Standard Croatian (ijekavian), formal vi imperative (Pozovite). Largely understood in Bosnia, Serbia and Montenegro; liječnik is the Croatian word (Serbian: lekar/doktor).",
+   "phrases": {
+    "help": "Upomoć!",
+    "doctor": "Treba mi liječnik.",
+    "ambulance": "Pozovite hitnu pomoć.",
+    "police": "Pozovite policiju.",
+    "fire": "Požar!",
+    "hospital": "Gdje je bolnica?",
+    "lost": "Izgubio sam se / Izgubila sam se.",
+    "hurt": "Ozlijeđen sam / Ozlijeđena sam.",
+    "allergic": "Alergičan sam / Alergična sam na ...",
+    "medicine": "Trebaju mi lijekovi.",
+    "water": "Treba mi voda.",
+    "danger": "U opasnosti sam.",
+    "someone": "Molim vas, nazovite nekoga za mene.",
+    "understand": "Ne razumijem.",
+    "thanks": "Hvala."
+   },
+   "phrase_notes": {
+    "help": "Upomoć! is given in phrasebooks; Pomoć! and Pomozite! are also understood.",
+    "fire": "Požar! is the standard word; Vatra! (also in Wikivoyage) and Gori! are common shouts.",
+    "ambulance": "Zovite hitnu pomoć is the more colloquial form. The Croatian ambulance number is 194, the EU number 112.",
+    "lost": "Male form first, female form second.",
+    "hurt": "Male ozlijeđen, female ozlijeđena; povrijeđen/povrijeđena is a synonym.",
+    "allergic": "Male alergičan, female alergična; the allergen follows in the accusative.",
+    "doctor": "Trebam liječnika is an equally correct personal construction."
+   },
+   "cross_checked_with": [
+    "Wikivoyage Croatian phrasebook https://en.wikivoyage.org/wiki/Croatian_phrasebook",
+    "Elon.io, Croatian emergencies https://elon.io/grammar/croatian/expressions/emergencies",
+    "Let's Learn Croatian, help in Croatian https://www.lets-learn.eu/croatian/guide/help-in-croatian",
+    "gov.hr, emergency services 112 and 194 https://www.gov.hr/hr/194-hitna-medicinska-sluzba/1186"
+   ],
+   "confidence": "medium",
+   "native_speaker_checked": false,
+   "doubts": [
+    "Požar! as a shout: Wikivoyage lists Vatra!; both are understood, but which is more natural to shout is unconfirmed.",
+    "Ozlijeđen sam versus Povrijedio sam se (Wikivoyage form): both are correct, Ozlijeđen sam chosen as plain adjective state.",
+    "Trebaju mi lijekovi and Molim vas, nazovite nekoga za mene were not found verbatim."
+   ],
+   "name_de": "Kroatisch"
+  },
+  {
+   "code": "hu",
+   "name_en": "Hungarian",
+   "name_native": "Magyar",
+   "script": "Latin",
+   "dir": "ltr",
+   "variant_note": "Standard Hungarian, formal ön forms (Hívjon, Hívja). The allergy line uses a demonstrative so the gap needs no case suffix.",
+   "phrases": {
+    "help": "Segítség!",
+    "doctor": "Szükségem van egy orvosra.",
+    "ambulance": "Hívjon mentőt.",
+    "police": "Hívja a rendőrséget.",
+    "fire": "Tűz van!",
+    "hospital": "Hol van a kórház?",
+    "lost": "Eltévedtem.",
+    "hurt": "Megsérültem.",
+    "allergic": "Allergiás vagyok erre: ...",
+    "medicine": "Szükségem van gyógyszerre.",
+    "water": "Szükségem van vízre.",
+    "danger": "Veszélyben vagyok.",
+    "someone": "Kérem, hívjon fel valakit helyettem.",
+    "understand": "Nem értem.",
+    "thanks": "Köszönöm."
+   },
+   "phrase_notes": {
+    "ambulance": "The ambulance is mentő; the Hungarian ambulance number is 104, the EU number 112.",
+    "fire": "Tűz! alone is also shouted, but it is also the word for gunfire, so Tűz van! (There is a fire) is clearer.",
+    "lost": "Do not use Elvesztem; that means I got lost in the sense of vanished or lost (something).",
+    "hurt": "Megsérültem means I have been injured; Sérült vagyok (I am injured) is the alternative.",
+    "allergic": "The natural form is Allergiás vagyok a ...-ra/-re (suffix on the allergen). Allergiás vagyok erre: ... (allergic to this: ...) keeps the gap free of suffixes. No gender in Hungarian.",
+    "someone": "hívjon valakit alone would mean call someone to come; hívjon fel valakit means phone someone."
+   },
+   "cross_checked_with": [
+    "Wikivoyage Hungarian phrasebook https://en.wikivoyage.org/wiki/Hungarian_phrasebook",
+    "Talkpal, emergency and safety phrases in Hungarian https://talkpal.ai/vocabulary/emergency-and-safety-phrases-in-hungarian/",
+    "Polyglot Club, Hungarian health vocabulary https://polyglotclub.com/wiki/Language/Hungarian/Vocabulary/Health"
+   ],
+   "confidence": "medium",
+   "native_speaker_checked": false,
+   "doubts": [
+    "Allergiás vagyok erre: ... is grammatical and clear but unusual; the standard form needs a suffix on the allergen.",
+    "Kérem, hívjon fel valakit helyettem is composed from patterns and not found in any source.",
+    "Hol van a kórház? and Szükségem van gyógyszerre/vízre were only confirmed in parts or by pattern."
+   ],
+   "name_de": "Ungarisch"
+  },
+  {
+   "code": "ro",
+   "name_en": "Romanian",
+   "name_native": "Română",
+   "script": "Latin",
+   "dir": "ltr",
+   "variant_note": "Formal plural imperative (dumneavoastră) used for requests to strangers.",
+   "phrases": {
+    "help": "Ajutor!",
+    "doctor": "Am nevoie de un doctor.",
+    "ambulance": "Chemați o ambulanță.",
+    "police": "Chemați poliția.",
+    "fire": "Incendiu!",
+    "hospital": "Unde este spitalul?",
+    "lost": "M-am rătăcit.",
+    "hurt": "M-am rănit.",
+    "allergic": "Am alergie la ...",
+    "medicine": "Am nevoie de medicamente.",
+    "water": "Am nevoie de apă.",
+    "danger": "Sunt în pericol.",
+    "someone": "Vă rog, sunați pe cineva pentru mine.",
+    "understand": "Nu înțeleg.",
+    "thanks": "Mulțumesc."
+   },
+   "phrase_notes": {
+    "allergic": "Gender-neutral form 'Am alergie la' chosen instead of 'Sunt alergic/alergică la'. The allergen follows 'la'.",
+    "hurt": "Reflexive 'M-am rănit' is gender-neutral. 'Sunt rănit/rănită' is the alternative.",
+    "fire": "'Foc!' is also shouted, but 'Incendiu!' is unambiguous."
+   },
+   "cross_checked_with": [
+    "Wikivoyage Romanian phrasebook, https://en.wikivoyage.org/wiki/Romanian_phrasebook",
+    "Talkpal Romanian expressions for emergencies, https://talkpal.ai/?p=307978",
+    "HSE Ireland Romanian communication aid, https://www.hse.ie/eng/about/who/primarycare/socialinclusion/about-social-inclusion/translation-hub/multilingual-resources-and-translated-material/romanian-my-communication-aid.pdf (listed in search, not read in detail)"
+   ],
+   "confidence": "high",
+   "native_speaker_checked": false,
+   "doubts": [
+    "'Am alergie la' not found verbatim in a source; it is standard Romanian."
+   ],
+   "name_de": "Rumänisch"
+  },
+  {
+   "code": "sv",
+   "name_en": "Swedish",
+   "name_native": "Svenska",
+   "script": "Latin",
+   "dir": "ltr",
+   "variant_note": "",
+   "phrases": {
+    "help": "Hjälp!",
+    "doctor": "Jag behöver en läkare.",
+    "ambulance": "Ring efter en ambulans.",
+    "police": "Ring polisen.",
+    "fire": "Det brinner!",
+    "hospital": "Var är sjukhuset?",
+    "lost": "Jag har gått vilse.",
+    "hurt": "Jag är skadad.",
+    "allergic": "Jag är allergisk mot ...",
+    "medicine": "Jag behöver medicin.",
+    "water": "Jag behöver vatten.",
+    "danger": "Jag är i fara.",
+    "someone": "Snälla, ring någon åt mig.",
+    "understand": "Jag förstår inte.",
+    "thanks": "Tack."
+   },
+   "phrase_notes": {
+    "ambulance": "'Ring en ambulans' is also correct; 'ring efter' is the more idiomatic form."
+   },
+   "cross_checked_with": [
+    "Wikivoyage Swedish phrasebook, https://en.wikivoyage.org/wiki/Swedish_phrasebook",
+    "iLanguages Swedish phrases, https://ilanguages.org/swedish_phrases.php",
+    "Transparent Language Swedish emergency vocabulary, https://blogs.transparent.com/swedish/?p=7027 (via search summary)"
+   ],
+   "confidence": "high",
+   "native_speaker_checked": false,
+   "doubts": [
+    "'Det brinner!' and 'Jag är i fara.' were not found verbatim in a source; both are standard idiom."
+   ],
+   "name_de": "Schwedisch"
+  },
+  {
+   "code": "uk",
+   "name_en": "Ukrainian",
+   "name_native": "Українська",
+   "script": "Cyrillic",
+   "dir": "ltr",
+   "variant_note": "Formal 'ви' imperative (-іть) used for requests to strangers.",
+   "phrases": {
+    "help": "Допоможіть!",
+    "doctor": "Мені потрібен лікар.",
+    "ambulance": "Викличте швидку допомогу.",
+    "police": "Викличте поліцію.",
+    "fire": "Пожежа!",
+    "hospital": "Де лікарня?",
+    "lost": "Я заблукав / заблукала.",
+    "hurt": "Я поранений / поранена.",
+    "allergic": "У мене алергія на ...",
+    "medicine": "Мені потрібні ліки.",
+    "water": "Мені потрібна вода.",
+    "danger": "Я в небезпеці.",
+    "someone": "Будь ласка, зателефонуйте комусь за мене.",
+    "understand": "Я не розумію.",
+    "thanks": "Дякую."
+   },
+   "phrase_notes": {
+    "lost": "Masculine / feminine shown together because the verb is gendered. 'Заблукав' means lost one's way; Wikivoyage's 'загубився' also fits.",
+    "hurt": "Masculine / feminine shown together.",
+    "allergic": "'Я маю алергію на ...' is the equivalent seen in a source; both are correct."
+   },
+   "cross_checked_with": [
+    "Wikivoyage Ukrainian phrasebook, https://en.wikivoyage.org/wiki/Ukrainian_phrasebook",
+    "SpeakUA, what to do if you need a doctor or an ambulance in Ukraine, https://speakua.com/blog/what-to-do-if-you-need-a-doctor-or-an-ambulance-in-ukraine_1"
+   ],
+   "confidence": "high",
+   "native_speaker_checked": false,
+   "doubts": [
+    "'Я поранений / поранена' and 'зателефонуйте комусь за мене' were not found verbatim.",
+    "'Де лікарня?' is shorter than the sourced 'Де найближча лікарня?'; both are correct."
+   ],
+   "name_de": "Ukrainisch"
+  },
+  {
+   "code": "bg",
+   "name_en": "Bulgarian",
+   "name_native": "Български",
+   "script": "Cyrillic",
+   "dir": "ltr",
+   "variant_note": "Standard Bulgarian, polite plural form (вие) for requests to a stranger. Gender-neutral past-tense forms chosen where Bulgarian would otherwise mark the speaker's gender.",
+   "phrases": {
+    "help": "Помощ!",
+    "doctor": "Трябва ми лекар.",
+    "ambulance": "Извикайте линейка.",
+    "police": "Извикайте полиция.",
+    "fire": "Пожар!",
+    "hospital": "Къде е болницата?",
+    "lost": "Изгубих се.",
+    "hurt": "Пострадах.",
+    "allergic": "Имам алергия към ...",
+    "medicine": "Трябва ми лекарство.",
+    "water": "Трябва ми вода.",
+    "danger": "В опасност съм.",
+    "someone": "Моля, обадете се на някого вместо мен.",
+    "understand": "Не разбирам.",
+    "thanks": "Благодаря."
+   },
+   "romanisation": {
+    "help": "Pomosht!",
+    "doctor": "Tryabva mi lekar.",
+    "ambulance": "Izvikayte lineyka.",
+    "police": "Izvikayte politsiya.",
+    "fire": "Pozhar!",
+    "hospital": "Kade e bolnitsata?",
+    "lost": "Izgubih se.",
+    "hurt": "Postradah.",
+    "allergic": "Imam alergiya kam ...",
+    "medicine": "Tryabva mi lekarstvo.",
+    "water": "Tryabva mi voda.",
+    "danger": "V opasnost sam.",
+    "someone": "Molya, obadete se na nyakogo vmesto mene.",
+    "understand": "Ne razbiram.",
+    "thanks": "Blagodarya."
+   },
+   "phrase_notes": {
+    "hurt": "Пострадах is a gender-neutral past form meaning 'I was injured / I came to harm'. The more common 'Ранен съм' (m) / 'Ранена съм' (f) is gendered, so it was not used.",
+    "ambulance": "'Линейка' is the everyday word for the ambulance vehicle; the service is called 'Бърза помощ'. In Bulgaria the emergency number is 112.",
+    "allergic": "Keep the allergen after 'към'. The gendered form 'Алергичен/Алергична съм към ...' is avoided.",
+    "someone": "Literally 'call someone in my place'. Understood as 'please phone someone on my behalf'."
+   },
+   "cross_checked_with": [
+    "Talkpal safety and emergency Bulgarian words (Помощ, Пожар, Полиция, Лекар): https://talkpal.ai/vocabulary/safety-and-emergency-bulgarian-words/",
+    "Preply Bulgarian medical terminology (ambulance and hospital wording, definite article болницата): https://preply.com/en/blog/bulgarian-medical-terminology/",
+    "BulgarianPod101 survival phrases, medical assistance (search result only, hospital wording): https://www.bulgarianpod101.com/lesson/survival-phrases-47-using-bulgarian-to-get-medical-assistance",
+    "European Academy directions text and a Bulgarian lesson (search result only: 'изгубих се', 'не разбирам'): https://academy.europa.eu/mod/hvp/view.php?id=27118"
+   ],
+   "confidence": "medium",
+   "native_speaker_checked": false,
+   "doubts": [
+    "'Пострадах' (hurt) is deliberately gender-neutral but may sound slightly formal; 'Ранен съм / Ранена съм' is the common gendered alternative.",
+    "'Извикайте линейка / полиция' was only partly confirmed by sources (they gave 'Обадете се на бърза помощ'); the wording is from own knowledge and is standard usage.",
+    "'Моля, обадете се на някого вместо мен' may be improved by a native speaker to something more idiomatic like 'Моля, позвънете на някого заради мен'.",
+    "No source gave the allergy sentence in Cyrillic; it is built from the confirmed word 'алергия'."
+   ],
+   "name_de": "Bulgarisch"
+  },
+  {
+   "code": "he",
+   "name_en": "Hebrew",
+   "name_native": "עברית",
+   "script": "Hebrew",
+   "dir": "rtl",
+   "variant_note": "Modern Hebrew, spoken register, written without niqqud. Wording is gender-neutral where Hebrew allows it (impersonal 'דרוש לי', past-tense verbs, plural imperatives for requests).",
+   "phrases": {
+    "help": "הצילו!",
+    "doctor": "דרוש לי רופא.",
+    "ambulance": "תזמינו אמבולנס, בבקשה.",
+    "police": "תתקשרו למשטרה, בבקשה.",
+    "fire": "שריפה!",
+    "hospital": "איפה בית החולים?",
+    "lost": "הלכתי לאיבוד.",
+    "hurt": "נפצעתי.",
+    "allergic": "יש לי אלרגיה ל...",
+    "medicine": "דרושה לי תרופה.",
+    "water": "דרושים לי מים.",
+    "danger": "אני בסכנה.",
+    "someone": "בבקשה, תתקשרו למישהו בשבילי.",
+    "understand": "לא הבנתי.",
+    "thanks": "תודה."
+   },
+   "romanisation": {
+    "help": "hatzilu!",
+    "doctor": "darush li rofe.",
+    "ambulance": "tazmínu ambulans, bevakasha.",
+    "police": "titkasheru la-mishtara, bevakasha.",
+    "fire": "srefa!",
+    "hospital": "eifo beit ha-holim?",
+    "lost": "halakhti le-ibud.",
+    "hurt": "niftzati.",
+    "allergic": "yesh li alergya le...",
+    "medicine": "drusha li trufa.",
+    "water": "drushim li mayim.",
+    "danger": "ani be-sakana.",
+    "someone": "bevakasha, titkasheru le-mishehu bishvili.",
+    "understand": "lo hevanti.",
+    "thanks": "toda."
+   },
+   "phrase_notes": {
+    "allergic": "The preposition ל attaches directly to the allergen word, so the dots follow immediately: 'ל...'. Logical order, so on screen the dots appear at the left end of the line.",
+    "doctor": "A speaker would normally say 'אני צריך רופא' (man) or 'אני צריכה רופא' (woman). 'דרוש לי' is gender-neutral and understood by everybody, but a little more formal.",
+    "medicine": "Gender-neutral 'דרושה לי'. Spoken alternative: 'אני צריך/ה תרופה'.",
+    "water": "Gender-neutral 'דרושים לי'. Spoken alternative: 'אני צריך/ה מים'.",
+    "understand": "Past tense 'I did not understand' is the natural spoken way and avoids the gendered 'אני לא מבין / מבינה'.",
+    "help": "'עזרה!' is an alternative; 'הצילו!' is the usual shout in an emergency."
+   },
+   "cross_checked_with": [
+    "HebrewPod101 10 phrases to help you in an emergency (search result and fetch: 'אני צריך רופא', 'התקשר למשטרה, בבקשה'): https://www.hebrewpod101.com/lesson/absolute-beginner-hebrew-for-every-day-55-10-phrases-to-help-you-in-an-emergency",
+    "Linguanaut Hebrew survival terms (הצילו, רופא, בית חולים, תרופה, פצוע): https://www.linguanaut.com/learn-hebrew/survival-terms.php",
+    "Transparent Language Hebrew blog, when an emergency arises (search result only: שריפה, אמבולנס, מצב חרום): https://blogs.transparent.com/hebrew/when-an-emergency-arises/"
+   ],
+   "confidence": "medium",
+   "native_speaker_checked": false,
+   "doubts": [
+    "'דרוש לי / דרושה לי / דרושים לי' is gender-neutral but formal. The spoken form 'אני צריך/ה' is more natural; consider offering it if a gendered variant is acceptable.",
+    "'הלכתי לאיבוד' and 'נפצעתי' were not found verbatim in sources (gender-neutral picks from own knowledge). 'נפצעתי' means wounded; 'נפגעתי' would be too vague.",
+    "Sources use masculine singular imperatives ('התקשר'); plural imperatives were used here as the unmarked polite request form."
+   ],
+   "name_de": "Hebräisch"
+  },
+  {
+   "code": "fa",
+   "name_en": "Persian (Farsi)",
+   "name_native": "فارسی",
+   "script": "Arabic",
+   "dir": "rtl",
+   "variant_note": "Standard Persian as spoken in Iran, polite form. Uses the Persian letters (پ چ ژ گ ک ی) and the zero-width non-joiner U+200C inside words like 'شده‌ام' as in normal Persian orthography; no other control characters.",
+   "phrases": {
+    "help": "کمکم کنید!",
+    "doctor": "به دکتر نیاز دارم.",
+    "ambulance": "لطفاً آمبولانس خبر کنید.",
+    "police": "لطفاً پلیس را خبر کنید.",
+    "fire": "آتش‌سوزی!",
+    "hospital": "بیمارستان کجاست؟",
+    "lost": "گم شده‌ام.",
+    "hurt": "زخمی شده‌ام.",
+    "allergic": "به ... حساسیت دارم.",
+    "medicine": "به دارو نیاز دارم.",
+    "water": "به آب نیاز دارم.",
+    "danger": "در خطر هستم.",
+    "someone": "لطفاً برای من به کسی زنگ بزنید.",
+    "understand": "متوجه نمی‌شوم.",
+    "thanks": "ممنون."
+   },
+   "romanisation": {
+    "help": "komakam konid!",
+    "doctor": "be doktor niyaz daram.",
+    "ambulance": "lotfan ambulans khabar konid.",
+    "police": "lotfan polis ra khabar konid.",
+    "fire": "atash-suzi!",
+    "hospital": "bimarestan kojast?",
+    "lost": "gom shodeam.",
+    "hurt": "zakhmi shodeam.",
+    "allergic": "be ... hassasiyat daram.",
+    "medicine": "be daru niyaz daram.",
+    "water": "be ab niyaz daram.",
+    "danger": "dar khatar hastam.",
+    "someone": "lotfan baraye man be kasi zang bezanid.",
+    "understand": "motevajjeh nemishavam.",
+    "thanks": "mamnun."
+   },
+   "phrase_notes": {
+    "allergic": "The allergen goes in the gap before 'حساسیت دارم'. Persian word order puts the object first. Logical order.",
+    "hurt": "'آسیب دیده‌ام' is a more general alternative for an injury without a visible wound.",
+    "ambulance": "'خبر کردن' (to notify/call) is the usual verb for calling an ambulance or the police; 'زنگ زدن' (to phone) also works.",
+    "fire": "The word 'آتش‌سوزی' contains a zero-width non-joiner (U+200C) between 'آتش' and 'سوزی'. Needs a font and renderer that honour it."
+   },
+   "cross_checked_with": [
+    "Wikivoyage Farsi phrasebook (کمک، دکتر، پلیس را خبر می‌کنم، گم شده‌ام، زخمی شده‌ام، متوجه نمی‌شوم): https://en.wikivoyage.org/wiki/Farsi_phrasebook",
+    "Clozemaster Persian sentences about emergencies (به پلیس زنگ بزنید): https://www.clozemaster.com/l/pes-eng/persian-farsi-sentence-lists/emergencies",
+    "Talkpal Persian vocabulary for medical situations (search result only, 'آمبولانس بخوانید', 'کجاست' pattern): https://talkpal.ai/?p=307894"
+   ],
+   "confidence": "medium",
+   "native_speaker_checked": false,
+   "doubts": [
+    "No source gave the allergy sentence; 'به ... حساسیت دارم' is from own knowledge and is the standard construction.",
+    "Sources show 'آمبولانس بخوانید' for calling an ambulance; 'آمبولانس خبر کنید' is the form used here (common in Iran) and was not verified in writing.",
+    "'کمکم کنید' (help me) was used instead of the bare 'کمک!' shown in sources.",
+    "'ممنون' is informal-neutral; 'متشکرم' is more formal. Both are understood."
+   ],
+   "name_de": "Persisch"
+  },
+  {
+   "code": "sw",
+   "name_en": "Swahili",
+   "name_native": "Kiswahili",
+   "script": "Latin",
+   "dir": "ltr",
+   "variant_note": "Standard Swahili understood in Kenya and Tanzania; 'tafadhali' for polite requests.",
+   "phrases": {
+    "help": "Msaada!",
+    "doctor": "Ninahitaji daktari.",
+    "ambulance": "Tafadhali, ita ambulensi.",
+    "police": "Tafadhali, ita polisi.",
+    "fire": "Kuna moto!",
+    "hospital": "Hospitali iko wapi?",
+    "lost": "Nimepotea.",
+    "hurt": "Nimeumia.",
+    "allergic": "Nina mzio wa ...",
+    "medicine": "Ninahitaji dawa.",
+    "water": "Ninahitaji maji.",
+    "danger": "Niko hatarini.",
+    "someone": "Tafadhali, piga simu kwa mtu kwa ajili yangu.",
+    "understand": "Sielewi.",
+    "thanks": "Asante."
+   },
+   "phrase_notes": {
+    "ambulance": "'Gari la wagonjwa' (ambulance, literally sick-people car) is the native term; 'ambulensi' is the loanword used on an official Queensland health page. Spelling also appears as 'ambulansi'.",
+    "allergic": "Literally: I have an allergy of ... 'mzio' (plural 'mizio') is the dictionary word for allergy; 'Nina aleji ya ...' is common in speech.",
+    "someone": "Literally: please make a phone call to someone on my behalf."
+   },
+   "cross_checked_with": [
+    "Wikivoyage Swahili phrasebook, https://en.wikivoyage.org/wiki/Swahili_phrasebook",
+    "iLanguages Swahili phrases, https://ilanguages.org/swahili_phrases.php",
+    "Queensland Government, how to call an ambulance (Swahili), https://www.qld.gov.au/health/services/emergency/keep-emergency-for-emergencies/how-to-call-an-ambulance/swahili",
+    "DLIFLC Swahili medical module (allergy and medicine wording), https://fieldsupport.dliflc.edu/products/swahili/sw_md_LSK/module22.html"
+   ],
+   "confidence": "medium",
+   "native_speaker_checked": false,
+   "doubts": [
+    "No source gives a full 'I am allergic to ...' sentence; 'Nina mzio wa ...' is built from the dictionary word.",
+    "'Kuna moto!', 'Niko hatarini.' and the 'call someone for me' sentence were not found verbatim.",
+    "Ambulance spelling (ambulensi or ambulansi) and whether 'ita' or 'piga simu' sounds more natural.",
+    "'Nimeumia' means hurt or injured; 'Nimejeruhiwa' is a more formal alternative."
+   ],
+   "name_de": "Suaheli"
+  },
+  {
+   "code": "tl",
+   "name_en": "Filipino (Tagalog)",
+   "name_native": "Filipino",
+   "script": "Latin",
+   "dir": "ltr",
+   "variant_note": "Polite 'po' and plural 'kayo' used for requests to strangers. English loanwords are normal in Filipino speech.",
+   "phrases": {
+    "help": "Tulong!",
+    "doctor": "Kailangan ko ng doktor.",
+    "ambulance": "Tumawag po kayo ng ambulansya.",
+    "police": "Tumawag po kayo ng pulis.",
+    "fire": "Sunog!",
+    "hospital": "Nasaan po ang ospital?",
+    "lost": "Naliligaw po ako.",
+    "hurt": "Nasugatan ako.",
+    "allergic": "Allergic ako sa ...",
+    "medicine": "Kailangan ko ng gamot.",
+    "water": "Kailangan ko ng tubig.",
+    "danger": "Nasa panganib ako.",
+    "someone": "Pakitawagan po ang isang tao para sa akin.",
+    "understand": "Hindi ko maintindihan.",
+    "thanks": "Salamat po."
+   },
+   "phrase_notes": {
+    "allergic": "'Allergic' is the everyday loanword; native spelling would be 'alerdyi'. 'Hindi ako hiyang sa ...' means not agreeing with something and is not a true allergy.",
+    "help": "'Saklolo!' is an older alternative, 'Tulong!' is understood everywhere."
+   },
+   "cross_checked_with": [
+    "Wikivoyage Tagalog phrasebook, https://en.wikivoyage.org/wiki/Tagalog_phrasebook",
+    "Ling Tagalog emergency phrases, https://ling-app.com/blog/tagalog-emergency-phrases/",
+    "iLanguages Tagalog phrases, https://ilanguages.org/tagalog_phrases.php"
+   ],
+   "confidence": "medium",
+   "native_speaker_checked": false,
+   "doubts": [
+    "'Allergic ako sa ...' was not found verbatim in a source; it is common code-switching.",
+    "'Naliligaw po ako' (I am losing my way) versus Wikivoyage's 'Nawawala ako', which usually means 'I am missing'.",
+    "'Nasugatan' implies a wound; 'Nasaktan ako' is a broader alternative for hurt.",
+    "The 'call someone for me' sentence is built from grammar and was not found verbatim."
+   ],
+   "name_de": "Filipino"
+  }
+ ]
+}

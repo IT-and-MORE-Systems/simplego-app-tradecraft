@@ -1,0 +1,341 @@
+{
+  "schema_version": 1,
+  "title": "Ground-to-air emergency signals (survivor symbols)",
+  "research_date": "2026-12-19",
+  "convention": {
+    "strokes": "Our own pictograms. Each symbol is a list of polylines; each polyline is a list of [x,y] points in a 0..100 x 0..100 box, y pointing down. A closed shape repeats its first point at the end. The shapes are redrawn by us from the published letters and plain geometry, nothing is traced from a published image.",
+    "set_values": {
+      "icao": "The five survivor symbols printed in ICAO Annex 12 (Appendix, 2.1). These are the only official ones.",
+      "field-manual": "Symbols from older or non-ICAO survival manuals. NOT ICAO. Never present these as the official code."
+    }
+  },
+  "icao_rules": {
+    "official_survivor_message_count": 5,
+    "official_layout_rule": "Symbols shall be at least 2.5 metres (8 feet) long and made as conspicuous as possible. Annex 12 does not state a width, a width-to-length ratio, a spacing, or a colour.",
+    "official_construction_notes": [
+      "Symbols may be formed by any means, for example strips of fabric, parachute material, pieces of wood, stones, tramping the surface, or staining it with oil.",
+      "Attention to the ground signals may also be drawn by radio, flares, smoke and reflected light."
+    ],
+    "aircraft_reply": {
+      "understood_day": "The aircraft rocks its wings.",
+      "understood_night": "The aircraft flashes its landing lights on and off twice, or if it has none, switches its navigation lights on and off twice.",
+      "not_understood": "Per Annex 12 the absence of the above signal means the ground signal was not understood. Other publications give an active not-understood signal, see disagreements."
+    },
+    "edition": "ICAO Annex 12, Ninth Edition, July 2024, applicable 28 November 2024 (Appendix, section 2, pages APP-2 and APP-3). The Annex notes that as of 26 November 2026 the air-to-surface and surface-to-air visual signals are published in this Appendix and in IAMSAR Manual Volume III (Doc 9731).",
+    "verified_by": ["ICAO Annex 12 (9th ed., 2024)", "UK MCA Life Saving Signals leaflet", "US Army AV0664 Aviation Survival Part IV (1993) Fig 2-15", "US Army FM 21-76 (1992) ch. 19 Fig 19-6 (symbol letters from page image alt text)"]
+  },
+  "symbols": [
+    {
+      "id": "icao_v_require_assistance",
+      "meaning": "We need help. This is the general call for rescue.",
+      "set": "icao",
+      "icao_no": 1,
+      "strokes": [[[10,10],[50,90],[90,10]]],
+      "how_to_lay": "Two straight arms meeting in a sharp point at the bottom, at least 2.5 m long, in strong contrast to the ground.",
+      "common_confusion": "Do not confuse V (need help) with Y (yes): a Y has a stem under the point. Editorial note, not from a source.",
+      "verified_by": ["ICAO Annex 12 (2024) APP-2", "UK MCA Life Saving Signals", "US Army AV0664 (1993)", "US Army FM 21-76 (1992) ch.19"]
+    },
+    {
+      "id": "icao_x_require_medical_assistance",
+      "meaning": "We need medical help.",
+      "set": "icao",
+      "icao_no": 2,
+      "strokes": [[[10,10],[90,90]],[[90,10],[10,90]]],
+      "how_to_lay": "Two straight bars crossing in the middle, equal length, at least 2.5 m long.",
+      "common_confusion": "The same X means 'unable to proceed' in the older field-manual code (FM 21-76 1957). In the ICAO code it means medical help. Editorial note: a plus sign (+) is not an X.",
+      "verified_by": ["ICAO Annex 12 (2024) APP-2", "UK MCA Life Saving Signals", "US Army AV0664 (1993)", "US Army FM 21-76 (1992) ch.19"]
+    },
+    {
+      "id": "icao_n_no_negative",
+      "meaning": "No, or negative.",
+      "set": "icao",
+      "icao_no": 3,
+      "strokes": [[[20,90],[20,10],[80,90],[80,10]]],
+      "how_to_lay": "Two upright bars joined by a diagonal from top left to bottom right, straight lines and square corners.",
+      "common_confusion": "N turned on its side reads as Z, and an N without its diagonal reads as two bars (II). Lay it so the diagonal falls from the top left to the bottom right when seen from the air. Editorial note.",
+      "verified_by": ["ICAO Annex 12 (2024) APP-2", "UK MCA Life Saving Signals", "US Army AV0664 (1993)", "US Army FM 21-76 (1992) ch.19"]
+    },
+    {
+      "id": "icao_y_yes_affirmative",
+      "meaning": "Yes, or affirmative.",
+      "set": "icao",
+      "icao_no": 4,
+      "strokes": [[[10,10],[50,50],[90,10]],[[50,50],[50,90]]],
+      "how_to_lay": "Two arms meeting in the middle with a straight stem going down, at least 2.5 m long overall.",
+      "common_confusion": "Without the stem it becomes V (need help). Editorial note.",
+      "verified_by": ["ICAO Annex 12 (2024) APP-2", "UK MCA Life Saving Signals", "US Army AV0664 (1993)", "US Army FM 21-76 (1992) ch.19"]
+    },
+    {
+      "id": "icao_arrow_proceeding_this_direction",
+      "meaning": "We are going in the direction the arrow points.",
+      "set": "icao",
+      "icao_no": 5,
+      "strokes": [[[50,90],[50,10]],[[25,35],[50,10],[75,35]]],
+      "how_to_lay": "A straight shaft with an open arrowhead; point the head exactly in the direction of travel.",
+      "common_confusion": "In the older field-manual code the arrow means the same, while a K means 'tell us which direction to go'. Editorial note: an arrow laid the wrong way round sends people the wrong way.",
+      "verified_by": ["ICAO Annex 12 (2024) APP-2", "UK MCA Life Saving Signals", "US Army AV0664 (1993)", "US Army FM 21-76 (1992) ch.19 (arrow, image name)"]
+    },
+    {
+      "id": "fm_i_require_doctor",
+      "meaning": "We need a doctor, there are serious injuries.",
+      "set": "field-manual",
+      "manual": "US Army FM 21-76 Survival (Oct 1957), Fig. 25, item 1",
+      "strokes": [[[50,10],[50,90]]],
+      "how_to_lay": "One single straight bar, long and clear.",
+      "common_confusion": "A single bar is easily mistaken for a track or a log; II (medical supplies) is two bars. Not an ICAO symbol.",
+      "verified_by": ["FM 21-76 (1957) Fig 25 page image", "Becky's Guiding Resource Centre page (glyph image)", "Citizen Watch page (meaning only)", "Seiko manual summary (meaning only)"]
+    },
+    {
+      "id": "fm_ii_require_medical_supplies",
+      "meaning": "We need medical supplies.",
+      "set": "field-manual",
+      "manual": "US Army FM 21-76 Survival (Oct 1957), Fig. 25, item 2",
+      "strokes": [[[35,10],[35,90]],[[65,10],[65,90]]],
+      "how_to_lay": "Two parallel straight bars of equal length.",
+      "common_confusion": "One bar (I) means doctor, two bars (II) mean supplies. Not an ICAO symbol.",
+      "verified_by": ["FM 21-76 (1957) Fig 25 page image", "Becky's Guiding Resource Centre page (glyph image)", "Citizen Watch page (meaning only)"]
+    },
+    {
+      "id": "fm_x_unable_to_proceed",
+      "meaning": "We cannot go on, we are unable to move.",
+      "set": "field-manual",
+      "manual": "US Army FM 21-76 Survival (Oct 1957), Fig. 25, item 3",
+      "strokes": [[[10,10],[90,90]],[[90,10],[10,90]]],
+      "how_to_lay": "Same shape as the ICAO X: two crossing straight bars.",
+      "common_confusion": "DANGER: the identical X means 'require medical assistance' in the ICAO code. A pilot who knows only the ICAO code will read it as a medical call. Not an ICAO meaning.",
+      "verified_by": ["FM 21-76 (1957) Fig 25 page image", "Becky's Guiding Resource Centre page (glyph image)", "Citizen Watch page (meaning only)", "Seiko manual summary (meaning only)", "Modern Survival Online 2018 (X = cannot continue)"]
+    },
+    {
+      "id": "fm_f_require_food_water",
+      "meaning": "We need food and water.",
+      "set": "field-manual",
+      "manual": "US Army FM 21-76 Survival (Oct 1957), Fig. 25, item 4",
+      "strokes": [[[25,90],[25,10],[75,10]],[[25,50],[65,50]]],
+      "how_to_lay": "An upright bar with a long top arm and a shorter middle arm, all straight.",
+      "common_confusion": "Without the middle arm it becomes an L or a corner. Not an ICAO symbol.",
+      "verified_by": ["FM 21-76 (1957) Fig 25 page image", "Becky's Guiding Resource Centre page (glyph image)", "Citizen Watch page (meaning only)", "Modern Survival Online 2018"]
+    },
+    {
+      "id": "fm_double_v_require_firearms_ammunition",
+      "meaning": "We need firearms and ammunition.",
+      "set": "field-manual",
+      "manual": "US Army FM 21-76 Survival (Oct 1957), Fig. 25, item 5",
+      "strokes": [[[10,25],[50,70],[90,25]],[[10,45],[50,90],[90,45]]],
+      "how_to_lay": "Two V shapes nested one below the other, the lower one offset downward.",
+      "common_confusion": "A single V is the ICAO 'require assistance'. A double V is a different message in an old military code. Do not use it as a rescue call. Not an ICAO symbol.",
+      "verified_by": ["FM 21-76 (1957) Fig 25 page image", "Becky's Guiding Resource Centre page (glyph image)"]
+    },
+    {
+      "id": "fm_square_require_map_compass",
+      "meaning": "We need a map and a compass.",
+      "set": "field-manual",
+      "manual": "US Army FM 21-76 Survival (Oct 1957), Fig. 25, item 6",
+      "strokes": [[[15,15],[85,15],[85,85],[15,85],[15,15]]],
+      "how_to_lay": "A closed square with four straight sides and square corners.",
+      "common_confusion": "A square can be mistaken for a natural clearing or a cut-out patch. Not an ICAO symbol.",
+      "verified_by": ["FM 21-76 (1957) Fig 25 page image", "Becky's Guiding Resource Centre page (glyph image)", "Modern Survival Online 2018"]
+    },
+    {
+      "id": "fm_split_bar_require_signal_lamp_radio",
+      "meaning": "We need a signal lamp with battery, and a radio.",
+      "set": "field-manual",
+      "manual": "US Army FM 21-76 Survival (Oct 1957), Fig. 25, item 7",
+      "strokes": [[[50,8],[50,45]],[[50,58],[50,92]]],
+      "how_to_lay": "One vertical line broken into two parts with a clear gap between them.",
+      "common_confusion": "Looks like the single bar I (doctor) if the gap is too small. Only one source shows this glyph, so treat the shape as less certain. Not an ICAO symbol.",
+      "verified_by": ["FM 21-76 (1957) Fig 25 page image (only source for this glyph)"]
+    },
+    {
+      "id": "fm_k_indicate_direction",
+      "meaning": "Please show us which direction to go.",
+      "set": "field-manual",
+      "manual": "US Army FM 21-76 Survival (Oct 1957), Fig. 25, item 8",
+      "strokes": [[[25,10],[25,90]],[[75,10],[25,55],[75,90]]],
+      "how_to_lay": "An upright bar with two arms leaving it from the middle, straight lines.",
+      "common_confusion": "K asks for a direction, the arrow states our own direction. Not an ICAO symbol.",
+      "verified_by": ["FM 21-76 (1957) Fig 25 page image", "Becky's Guiding Resource Centre page (glyph image)", "Citizen Watch page (meaning only)"]
+    },
+    {
+      "id": "fm_arrow_proceeding_this_direction",
+      "meaning": "We are going in the direction of the arrow.",
+      "set": "field-manual",
+      "manual": "US Army FM 21-76 Survival (Oct 1957), Fig. 25, item 9",
+      "strokes": [[[50,90],[50,10]],[[25,35],[50,10],[75,35]]],
+      "how_to_lay": "A straight shaft with an open arrowhead pointing the way we are going.",
+      "common_confusion": "Same shape and same meaning as the ICAO arrow (icao_arrow_proceeding_this_direction).",
+      "verified_by": ["FM 21-76 (1957) Fig 25 page image", "Becky's Guiding Resource Centre page (glyph image)", "ICAO Annex 12 (2024) for the shape"]
+    },
+    {
+      "id": "fm_bar_chevron_will_attempt_takeoff",
+      "meaning": "An aircraft crew will try to take off, in the direction the chevron points.",
+      "set": "field-manual",
+      "manual": "US Army FM 21-76 Survival (Oct 1957), Fig. 25, item 10",
+      "strokes": [[[20,10],[20,90]],[[40,20],[85,50],[40,80]]],
+      "how_to_lay": "A short upright bar on the left with an open chevron pointing right, to the side of the take-off direction.",
+      "common_confusion": "Easy to mistake for the arrow. It is a rare symbol for aircrew survivors only. Not an ICAO symbol.",
+      "verified_by": ["FM 21-76 (1957) Fig 25 page image", "Modern Survival Online 2018 (listed as 'will attempt takeoff in this direction')"]
+    },
+    {
+      "id": "fm_corners_aircraft_seriously_damaged",
+      "meaning": "The aircraft is badly damaged.",
+      "set": "field-manual",
+      "manual": "US Army FM 21-76 Survival (Oct 1957), Fig. 25, item 11",
+      "strokes": [[[15,10],[15,90],[45,90]],[[55,10],[85,10],[85,90]]],
+      "how_to_lay": "An L shape on the left and a mirrored corner (a top-right corner) on the right, each straight with square corners.",
+      "common_confusion": "Only one source shows this glyph, so treat the shape as less certain. Not an ICAO symbol.",
+      "verified_by": ["FM 21-76 (1957) Fig 25 page image (only source for this glyph)"]
+    },
+    {
+      "id": "fm_triangle_probably_safe_to_land",
+      "meaning": "Landing here is probably safe.",
+      "set": "field-manual",
+      "manual": "US Army FM 21-76 Survival (Oct 1957), Fig. 25, item 12",
+      "strokes": [[[50,10],[90,90],[10,90],[50,10]]],
+      "how_to_lay": "A closed triangle with three straight sides.",
+      "common_confusion": "Not an ICAO symbol. Do not treat it as a promise that the ground is safe.",
+      "verified_by": ["FM 21-76 (1957) Fig 25 page image", "Becky's Guiding Resource Centre page (glyph image)", "Modern Survival Online 2018"]
+    },
+    {
+      "id": "fm_l_require_fuel_oil",
+      "meaning": "We need fuel and oil.",
+      "set": "field-manual",
+      "manual": "US Army FM 21-76 Survival (Oct 1957), Fig. 25, item 13",
+      "strokes": [[[30,10],[30,90],[75,90]]],
+      "how_to_lay": "A single L, an upright bar with a foot to the right.",
+      "common_confusion": "Two L's (LL) mean 'all well' in this code, three L's mean 'operation completed' in the ICAO rescue-unit code. Not an ICAO survivor symbol.",
+      "verified_by": ["FM 21-76 (1957) Fig 25 page image", "Becky's Guiding Resource Centre page (glyph image)", "Modern Survival Online 2018"]
+    },
+    {
+      "id": "fm_ll_all_well",
+      "meaning": "All is well with us.",
+      "set": "field-manual",
+      "manual": "US Army FM 21-76 Survival (Oct 1957), Fig. 25, item 14",
+      "strokes": [[[15,10],[15,90],[40,90]],[[60,10],[60,90],[85,90]]],
+      "how_to_lay": "Two identical L shapes side by side.",
+      "common_confusion": "DANGER: LL is also an ICAO rescue-unit symbol (laid by a ground search party) meaning 'we have found all personnel'. A survivor who lays LL says 'all well' in the old manual, a rescuer who lays LL says 'all found'. Not an ICAO survivor symbol.",
+      "verified_by": ["FM 21-76 (1957) Fig 25 page image", "Becky's Guiding Resource Centre page (glyph image)", "Citizen Watch page (meaning only)"]
+    },
+    {
+      "id": "fm_n_no",
+      "meaning": "No.",
+      "set": "field-manual",
+      "manual": "US Army FM 21-76 Survival (Oct 1957), Fig. 25, item 15",
+      "strokes": [[[20,90],[20,10],[80,90],[80,10]]],
+      "how_to_lay": "Same shape as the ICAO N.",
+      "common_confusion": "Same shape and same meaning as the ICAO N (icao_n_no_negative).",
+      "verified_by": ["FM 21-76 (1957) Fig 25 page image", "Becky's Guiding Resource Centre page (glyph image)", "Citizen Watch page (meaning only)"]
+    },
+    {
+      "id": "fm_y_yes",
+      "meaning": "Yes.",
+      "set": "field-manual",
+      "manual": "US Army FM 21-76 Survival (Oct 1957), Fig. 25, item 16",
+      "strokes": [[[10,10],[50,50],[90,10]],[[50,50],[50,90]]],
+      "how_to_lay": "Same shape as the ICAO Y.",
+      "common_confusion": "Same shape and same meaning as the ICAO Y (icao_y_yes_affirmative).",
+      "verified_by": ["FM 21-76 (1957) Fig 25 page image", "Becky's Guiding Resource Centre page (glyph image)", "Citizen Watch page (meaning only)"]
+    },
+    {
+      "id": "fm_jl_not_understood",
+      "meaning": "We did not understand your message.",
+      "set": "field-manual",
+      "manual": "US Army FM 21-76 Survival (Oct 1957), Fig. 25, item 17",
+      "strokes": [[[40,10],[40,90],[10,90]],[[60,10],[60,90],[90,90]]],
+      "how_to_lay": "A mirrored L (foot to the left) followed by a normal L (foot to the right), side by side.",
+      "common_confusion": "Easy to mistake for LL if the first foot is laid the wrong way. Not an ICAO symbol.",
+      "verified_by": ["FM 21-76 (1957) Fig 25 page image", "Becky's Guiding Resource Centre page (glyph image)", "Modern Survival Online 2018"]
+    },
+    {
+      "id": "fm_w_require_engineer",
+      "meaning": "We need an engineer or mechanic.",
+      "set": "field-manual",
+      "manual": "US Army FM 21-76 Survival (Oct 1957), Fig. 25, item 18",
+      "strokes": [[[8,10],[28,90],[50,35],[72,90],[92,10]]],
+      "how_to_lay": "A W made of four straight bars, zigzag, with points at the bottom.",
+      "common_confusion": "Two V's side by side look like a W. A real double V (nested) is the firearms symbol. Not an ICAO symbol.",
+      "verified_by": ["FM 21-76 (1957) Fig 25 page image", "Becky's Guiding Resource Centre page (glyph image)", "Modern Survival Online 2018 (listed as 'mechanic')"]
+    }
+  ],
+  "rescue_unit_symbols": {
+    "note": "ICAO Annex 12 Appendix 2.2: ground-air code laid out by rescue units / ground search parties, not by survivors. Included so the app can explain what a rescuer's marking means. Same 2.5 m minimum length rule applies (2.3).",
+    "set": "icao-rescue-unit",
+    "items": [
+      {"id": "icao_ru_lll_operation_completed", "meaning": "The rescue operation is finished.", "strokes": [[[8,10],[8,90],[22,90]],[[40,10],[40,90],[54,90]],[[72,10],[72,90],[86,90]]], "verified_by": ["ICAO Annex 12 (2024) APP-3"]},
+      {"id": "icao_ru_ll_found_all", "meaning": "We have found all the people.", "strokes": [[[20,10],[20,90],[42,90]],[[58,10],[58,90],[80,90]]], "verified_by": ["ICAO Annex 12 (2024) APP-3"]},
+      {"id": "icao_ru_plusplus_found_some", "meaning": "We have found only some of the people.", "strokes": [[[8,50],[92,50]],[[30,25],[30,75]],[[70,25],[70,75]]], "verified_by": ["ICAO Annex 12 (2024) APP-3"], "note": "Shape read from the page image; the exact drawing of the crossbar is less certain."},
+      {"id": "icao_ru_xx_unable_return_base", "meaning": "We cannot continue and are returning to base.", "strokes": [[[8,25],[42,75]],[[42,25],[8,75]],[[58,25],[92,75]],[[92,25],[58,75]]], "verified_by": ["ICAO Annex 12 (2024) APP-3"]},
+      {"id": "icao_ru_two_arrows_split_groups", "meaning": "We split into two groups, each going in the direction shown.", "strokes": null, "verified_by": ["ICAO Annex 12 (2024) APP-3"], "note": "Drawing not reproduced here because the figure (two offset opposed arrows) is not simple to state exactly. uncertain."},
+      {"id": "icao_ru_two_arrows_aircraft_this_way", "meaning": "We were told the aircraft is in this direction.", "strokes": [[[5,50],[40,50]],[[28,38],[40,50],[28,62]],[[55,50],[90,50]],[[78,38],[90,50],[78,62]]], "verified_by": ["ICAO Annex 12 (2024) APP-3"]},
+      {"id": "icao_ru_nn_nothing_found", "meaning": "We found nothing and will keep searching.", "strokes": [[[8,90],[8,10],[42,90],[42,10]],[[58,90],[58,10],[92,90],[92,10]]], "verified_by": ["ICAO Annex 12 (2024) APP-3"]}
+    ]
+  },
+  "sources": [
+    {"title": "Annex 12 to the Convention on International Civil Aviation - Search and Rescue, Ninth Edition", "publisher": "ICAO", "edition": "July 2024, applicable 28 November 2024", "url": "https://ffac.ch/wp-content/uploads/2019/12/ICAO-Annex-12-Search-and-Rescue-9th-ed.-amd.-19-2024.pdf", "access_date": "2026-12-19", "note": "Third-party hosted copy of the ICAO text, read in full (Appendix pages APP-1 to APP-4 checked as page images)."},
+    {"title": "Life Saving Signals (surface to air signals, air to surface replies)", "publisher": "UK Maritime and Coastguard Agency (gov.uk)", "edition": "undated leaflet, gov.uk asset 1035412", "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/1035412/Life_Saving_Signals.pdf", "access_date": "2026-12-19"},
+    {"title": "Aviation Survival Part IV: Direction Finding, Signaling, and Recovery (Subcourse AV0664, Edition A)", "publisher": "US Army Aviation Center, Fort Rucker", "edition": "September 1993", "url": "https://archive.org/download/MManuals/AviationSurvivalPart4DirectionFindingSignalingAndRecovery.pdf", "access_date": "2026-12-19"},
+    {"title": "FM 21-76 US Army Survival Manual, chapter 19 Signaling Techniques (Fig 19-6, 19-7, 19-9)", "publisher": "US Department of the Army (copies on aircav.com and swbushcraft.org)", "edition": "1992 edition per the copies' titles and secondary listings; the web pages themselves show no date", "url": "https://swbushcraft.org/guides/fm_21-76/ch19.pdf", "access_date": "2026-12-19", "note": "Also https://aircav.com/survival/asch19/asch19p04.html, symbol letters read from image alt text there."},
+    {"title": "FM 21-76 Survival, Figure 25 Ground-air emergency code (18 messages)", "publisher": "US Department of the Army", "edition": "October 1957", "url": "https://archive.org/details/FM21-76Survival1957", "access_date": "2026-12-19", "note": "Page image n46 (printed page 45) read directly."},
+    {"title": "International Ground to Air Signal Codes", "publisher": "Becky's Guiding Resource Centre (camping corner), no author or date", "edition": "undated", "url": "https://dragon.sleepdeprived.ca/camping/camping_9.htm", "access_date": "2026-12-19", "note": "Secondary web page; glyph images checked against the 1957 figure. Row order of the page is not the image-number order."},
+    {"title": "Ground - Air Visual Signal Code", "publisher": "Citizen Watch Co., Ltd. (watch support page)", "edition": "undated", "url": "https://www.citizenwatch-global.com/support/exterior/visualsignalcode.html", "access_date": "2026-12-19", "note": "Meaning only, eight messages."},
+    {"title": "Signaling 101 for Survival", "publisher": "Modern Survival Online (Nick O'Law)", "edition": "27 December 2018", "url": "https://modernsurvivalonline.com/signaling/", "access_date": "2026-12-19", "note": "Secondary, contains internal errors (lists I twice). Used only as a weak extra check."},
+    {"title": "International Ground-to-Air Signaling Code", "publisher": "offgridweb.com", "edition": "December 2017", "url": "https://www.offgridweb.com/survival/international-ground-to-air-signaling-code/amp/", "access_date": "2026-12-19", "note": "Secondary. Quotes 10 ft minimum. Not used for any item."}
+  ],
+  "disagreements": [
+    {
+      "topic": "Minimum size of survivor symbols",
+      "sources": {
+        "ICAO Annex 12 (2024)": "at least 2.5 m (8 ft) long, as conspicuous as possible, no width stated",
+        "US Army FM 21-76 (1992)": "at least 1 m wide and 6 m long, keep the 1:6 ratio when larger",
+        "US Army AV0664 (1993)": "lines at least 3 ft wide and 18 ft long (1:6), larger is better",
+        "Becky's page and offgridweb": "at least 8 ft or 10 ft"
+      },
+      "resolution": "Show the ICAO 2.5 m length as the official minimum and recommend building much larger. Use the 1:6 width to length ratio from the US Army manuals as a practical hint and label it a field recommendation, not ICAO.",
+      "reason": "Annex 12 is the only authoritative source for the code; the army manuals add layout advice but are not the standard."
+    },
+    {
+      "topic": "Meaning of X",
+      "sources": {
+        "ICAO Annex 12": "require medical assistance",
+        "FM 21-76 (1957) and survival web pages": "unable to proceed"
+      },
+      "resolution": "Official meaning in the app is 'require medical assistance'. The older 'unable to proceed' is shown only under the field-manual set with a warning.",
+      "reason": "ICAO text, confirmed by MCA and US Army 1992/1993 documents, which dropped the older meaning."
+    },
+    {
+      "topic": "Meaning of LL",
+      "sources": {
+        "FM 21-76 (1957)": "all well (laid by survivors)",
+        "ICAO Annex 12 rescue-unit code": "we have found all personnel (laid by rescue units)"
+      },
+      "resolution": "Keep both, separate sets and senders, and warn in the UI.",
+      "reason": "Both are documented; the sender differs."
+    },
+    {
+      "topic": "Aircraft reply when the ground signal is NOT understood",
+      "sources": {
+        "ICAO Annex 12 (2024) 3.2": "no reply signal; lack of the understood-signal means not understood",
+        "US Army FM 21-76 (1992) Fig 19-9 and AV0664 (1993)": "complete right-hand circle (day or night), red flashes with a signal lamp at night",
+        "UK MCA Life Saving Signals": "straight and level flight, or circling"
+      },
+      "resolution": "Report the ICAO rule as the official one and list the others as 'may also be used by some aircraft'.",
+      "reason": "Annex 12 is the current standard."
+    },
+    {
+      "topic": "Aircraft reply when the ground signal IS understood (night)",
+      "sources": {
+        "ICAO Annex 12": "landing lights (or navigation lights) flashed on and off twice",
+        "US Army FM 21-76 and AV0664": "green flashes with a signal lamp"
+      },
+      "resolution": "Both listed; ICAO first. Day signal (rocking the wings) agrees in all sources.",
+      "reason": "Official text first, older military text second."
+    }
+  ],
+  "uncertain": [
+    "Exact graphics of ICAO symbols are images in the Annex; they were read from a rendered page image (V, X, N, Y, up arrow) and agree with three other documents.",
+    "Field-manual glyphs 7 (split bar) and 11 (two corners) come from one source only (FM 21-76 1957).",
+    "Rescue-unit symbols 3 (found only some) and 5 (two groups): shapes read from a small image; item 5 has no strokes on purpose.",
+    "FM 21-76 chapter 19 edition year (1992) is taken from secondary listings, the copies read do not print it.",
+    "IAMSAR Manual Volume III itself could not be opened (copyright, paywalled). Annex 12 states the survivor code is the same as printed in Volume III.",
+    "FAA Aeronautical Information Manual (which reproduces the five-symbol code and the FAA 10 ft size remark) could not be opened (HTTP 403/522); the 10 ft figure was seen only in a search summary and a secondary page and is not used."
+  ]
+}

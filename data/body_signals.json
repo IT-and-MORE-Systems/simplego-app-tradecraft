@@ -1,0 +1,284 @@
+{
+  "schema_version": 1,
+  "title": "Body signals and aircraft replies for survivors, aircraft and helicopters",
+  "research_date": "2026-12-19",
+  "convention": {
+    "angles": "Degrees clockwise from straight up, as seen by the aircraft looking at the person: 0 = straight up, 90 = horizontal toward the right side of the PICTURE, 180 = straight down, 270 = horizontal toward the left side of the PICTURE.",
+    "arm_names": "left_arm and right_arm are the arms on the left and the right side of the PICTURE (the viewer's left and right), NOT the person's own left and right.",
+    "angle_quality": "All angles were read by eye from small line drawings and are approximate (plus or minus about 20 degrees). Draw them as clear, easily told apart postures, not as exact geometry.",
+    "drawable": "true if two arm angles plus the short motion note express the signal. false if it needs a bent arm, a crouch, lying down, or a body posture that two arm angles cannot show."
+  },
+  "official_status": {
+    "icao_annex_12": "ICAO Annex 12 (9th ed., 2024) contains NO body signals. Its Appendix has the five survivor ground symbols (see ground_air.json), the rescue-unit code, and the aircraft replies in the aircraft_to_survivor list. The body signals below come from military survival manuals and from alpine rescue organisations, not from ICAO.",
+    "iamsar_volume_iii": "IAMSAR Manual Volume III could not be opened, so it is not confirmed whether it prints the army set. uncertain."
+  },
+  "survivor_to_aircraft": [
+    {
+      "id": "alpine_y_yes_need_help",
+      "meaning": "Yes. We need help. To a helicopter: land here. Also the answer 'yes' to a question the crew has dropped. At night a green light is used with it.",
+      "figure": {"left_arm": 330, "right_arm": 30, "note": "Both arms raised and spread so the body forms a Y. Arms straight."},
+      "motion": null,
+      "drawable": true,
+      "verified_by": ["DAV Erste Hilfe fuer Bergsportler (2012), Yes panel", "SAC J+S Notfallblatt (2022) YES HILFE", "Soccorso Alpino Valdostano brochure (Y shape, yes we need help)", "Univ. Freiburg Bergrettung leaflet (Yes panel)"],
+      "set": "alpine-rescue"
+    },
+    {
+      "id": "alpine_n_no_help_not_needed",
+      "meaning": "No. We do not need help. To a helicopter: do not land. Also the answer 'no' to a dropped question. At night a red light is used with it.",
+      "figure": {"left_arm": 330, "right_arm": 140, "note": "One arm raised up and out, the other arm down and out, so the body forms the diagonal of an N. The drawings show the picture-left arm up; the text of the Aosta brochure only says one arm above the head and the other down, so a mirrored version is accepted."},
+      "motion": null,
+      "drawable": true,
+      "verified_by": ["DAV Erste Hilfe fuer Bergsportler (2012), No panel", "SAC J+S Notfallblatt (2022) NO KEINE HILFE", "Soccorso Alpino Valdostano brochure (one arm above head, other down)", "Univ. Freiburg Bergrettung leaflet (No panel)"],
+      "set": "alpine-rescue"
+    },
+    {
+      "id": "fm_pick_us_up",
+      "meaning": "Pick us up. The aircraft is abandoned.",
+      "figure": {"left_arm": 350, "right_arm": 10, "note": "Both arms straight up, almost parallel."},
+      "motion": null,
+      "drawable": true,
+      "verified_by": ["US Army FM 21-76 (1992) ch.19 Fig 19-7 (aircav.com and swbushcraft.org copies, same manual)"],
+      "set": "field-manual",
+      "note": "Close to the alpine Y. In practice both mean 'help wanted'. Only the army figure adds 'abandoned aircraft'."
+    },
+    {
+      "id": "fm_all_ok_do_not_wait",
+      "meaning": "All is well. Do not wait for us.",
+      "figure": {"left_arm": 355, "right_arm": 180, "note": "One arm straight up, the other hanging down at the side."},
+      "motion": null,
+      "drawable": true,
+      "verified_by": ["US Army FM 21-76 (1992) ch.19 Fig 19-7"],
+      "set": "field-manual",
+      "note": "Similar to the alpine N (one arm up, one down). Both tell the crew that no help is needed."
+    },
+    {
+      "id": "fm_can_proceed_shortly_wait",
+      "meaning": "We can go on shortly. Wait if you can.",
+      "figure": {"left_arm": 270, "right_arm": 180, "note": "One arm held straight out to the side, the other hanging down."},
+      "motion": null,
+      "drawable": true,
+      "verified_by": ["US Army FM 21-76 (1992) ch.19 Fig 19-7"],
+      "set": "field-manual"
+    },
+    {
+      "id": "fm_need_mechanical_help_long_delay",
+      "meaning": "We need mechanical help or parts. It will be a long delay.",
+      "figure": {"left_arm": 270, "right_arm": 90, "note": "Both arms straight out to the sides, in a T."},
+      "motion": null,
+      "drawable": true,
+      "verified_by": ["US Army FM 21-76 (1992) ch.19 Fig 19-7"],
+      "set": "field-manual"
+    },
+    {
+      "id": "fm_land_here",
+      "meaning": "Land here. Point in the direction of landing.",
+      "figure": {"left_arm": 270, "right_arm": 180, "note": "Person kneels or squats and points one arm horizontally along the landing direction."},
+      "motion": null,
+      "drawable": false,
+      "verified_by": ["US Army FM 21-76 (1992) ch.19 Fig 19-7"],
+      "set": "field-manual",
+      "note": "Needs a crouch and a direction. The alpine rescue code uses the Y for 'land here' instead."
+    },
+    {
+      "id": "fm_do_not_attempt_to_land",
+      "meaning": "Do not try to land here.",
+      "figure": {"left_arm": 330, "right_arm": 10, "note": "Both arms raised and leaning together to one side above the head."},
+      "motion": "Wave both arms repeatedly across above the head, from side to side.",
+      "drawable": true,
+      "verified_by": ["US Army FM 21-76 (1992) ch.19 Fig 19-7"],
+      "set": "field-manual",
+      "note": "The drawing is small; the exact arm angles are uncertain. The motion is the part that carries the meaning. The alpine N also means do not land."
+    },
+    {
+      "id": "fm_use_drop_message",
+      "meaning": "Drop a message to us (use drop message).",
+      "figure": {"left_arm": 250, "right_arm": 140, "note": "Leaning stance, one arm swung out and up on the picture-left side with motion lines, the other arm bent down."},
+      "motion": null,
+      "drawable": false,
+      "verified_by": ["US Army FM 21-76 (1992) ch.19 Fig 19-7"],
+      "set": "field-manual",
+      "note": "Figure shows a stance, not two clean arm angles. The words under the picture are the only reliable part."
+    },
+    {
+      "id": "fm_affirmative_yes",
+      "meaning": "Yes (affirmative).",
+      "figure": {"left_arm": 290, "right_arm": 180, "note": "One arm held forward and a little up on the picture-left side, holding a cloth, the other arm down."},
+      "motion": "Wave the cloth (or the hand) up and down repeatedly.",
+      "drawable": true,
+      "verified_by": ["US Army FM 21-76 (1992) ch.19 Fig 19-7"],
+      "set": "field-manual"
+    },
+    {
+      "id": "fm_negative_no",
+      "meaning": "No (negative).",
+      "figure": {"left_arm": 235, "right_arm": 180, "note": "One arm held low and slightly out at waist height on the picture-left side, holding a cloth, the other arm down."},
+      "motion": "Swing the cloth (or the hand) from side to side at waist height.",
+      "drawable": true,
+      "verified_by": ["US Army FM 21-76 (1992) ch.19 Fig 19-7"],
+      "set": "field-manual",
+      "note": "Do not confuse with the up-and-down wave of 'yes'. Needs a cloth or a clear hand movement to be seen."
+    },
+    {
+      "id": "fm_our_receiver_is_operating",
+      "meaning": "Our radio receiver is working. Talk to us by radio.",
+      "figure": {"left_arm": null, "right_arm": null, "note": "Both hands held at the sides of the head, elbows out. Bent arms, not expressible by two straight angles."},
+      "motion": null,
+      "drawable": false,
+      "verified_by": ["US Army FM 21-76 (1992) ch.19 Fig 19-7"],
+      "set": "field-manual"
+    },
+    {
+      "id": "fm_need_medical_assistance_urgently",
+      "meaning": "We need medical help urgently.",
+      "figure": {"left_arm": null, "right_arm": null, "note": "The person lies flat on the ground. Not expressible by arm angles."},
+      "motion": null,
+      "drawable": false,
+      "verified_by": ["US Army FM 21-76 (1992) ch.19 Fig 19-7"],
+      "set": "field-manual",
+      "note": "For the ground symbol use the ICAO X (ground_air.json)."
+    },
+    {
+      "id": "maritime_arms_raise_lower_distress",
+      "meaning": "Distress signal for a vessel or seaplane that needs help: slowly and repeatedly raise and lower both outstretched arms.",
+      "figure": {"left_arm": 270, "right_arm": 90, "note": "Both arms straight out to the sides at the start; they move between roughly horizontal and lower."},
+      "motion": "Raise and lower both arms slowly and repeatedly, outstretched to each side.",
+      "drawable": true,
+      "verified_by": ["International Code of Signals, US Pub 102 (1969 ed., rev. 2003), ch.4 sec.1 item 11 (prescribed by the 1972 collision regulations)"],
+      "set": "maritime",
+      "note": "Written for vessels and seaplanes at sea. It is a distress signal in the maritime rules, not part of the aircraft body-signal sets. Use only as a general 'we need help' wave."
+    }
+  ],
+  "aircraft_to_survivor": [
+    {
+      "id": "aircraft_understood_day",
+      "meaning": "We have seen and understood your ground signal (daytime).",
+      "figure": null,
+      "motion": "The aircraft rocks its wings from side to side.",
+      "drawable": false,
+      "verified_by": ["ICAO Annex 12 (2024) Appendix 3.1 a)", "UK MCA Life Saving Signals", "US Army FM 21-76 (1992) Fig 19-9", "US Army AV0664 (1993) Fig 2-16"]
+    },
+    {
+      "id": "aircraft_understood_night",
+      "meaning": "We have seen and understood your ground signal (night).",
+      "figure": null,
+      "motion": "ICAO: the aircraft flashes its landing lights on and off twice, or, if it has none, its navigation lights twice. US Army manuals: green flashes with a signal lamp.",
+      "drawable": false,
+      "verified_by": ["ICAO Annex 12 (2024) Appendix 3.1 b)", "UK MCA Life Saving Signals (lights on and off twice)", "US Army FM 21-76 (1992) Fig 19-9 (green flashes)", "US Army AV0664 (1993) Fig 2-16 (green flashes)"]
+    },
+    {
+      "id": "aircraft_not_understood",
+      "meaning": "We saw your signal but did not understand it. Repeat or use another signal.",
+      "figure": null,
+      "motion": "ICAO: no reply signal is given, the missing understood-signal means not understood. US Army manuals: a complete right-hand circle by day or night, red flashes with a signal lamp at night. UK MCA leaflet: straight and level flight, or circling.",
+      "drawable": false,
+      "verified_by": ["ICAO Annex 12 (2024) Appendix 3.2", "US Army FM 21-76 (1992) Fig 19-9", "US Army AV0664 (1993) Fig 2-17", "UK MCA Life Saving Signals"],
+      "note": "Sources differ, see disagreements. Treat 'no rocking wings' as not understood and a circling aircraft as 'not understood, send again'."
+    },
+    {
+      "id": "aircraft_sighted_low_pass_lights",
+      "meaning": "You have been sighted. Help is coming.",
+      "figure": null,
+      "motion": "The aircraft flies low with its landing lights on, rocks its wings, or uses an emergency radio.",
+      "drawable": false,
+      "verified_by": ["US Army AV0664 (1993) section 4 Signal acknowledgment"],
+      "note": "One source only."
+    },
+    {
+      "id": "aircraft_drop_message_or_equipment",
+      "meaning": "The crew passes information or radio equipment by dropping it, because they cannot speak with you.",
+      "figure": null,
+      "motion": "Aircraft drops a hard-copy message or communication equipment near the survivors.",
+      "drawable": false,
+      "verified_by": ["ICAO Annex 12 (2024) 5.6.3", "UK MCA Life Saving Signals (drop a message)"]
+    },
+    {
+      "id": "helicopter_arrival_survivor_actions",
+      "meaning": "A helicopter is arriving. Survivors should stay where they are, kneel down, keep eye contact with the pilot, and wait for the crew's directions.",
+      "figure": null,
+      "motion": "Not a signal given by the aircraft, an instruction for the ground party.",
+      "drawable": false,
+      "verified_by": ["SAC J+S Notfallblatt (2022)", "DAV Erste Hilfe fuer Bergsportler (2012)"]
+    }
+  ],
+  "helicopter_landing_zone": {
+    "note": "The sources give these rules in alpine rescue leaflets and one military manual. There is no single international text. Wording is our own.",
+    "rules": [
+      {
+        "id": "lz_clear_loose_items",
+        "rule": "Clear the landing area. Pack away loose clothing, ropes and other loose objects, and secure gear against the rotor wash. In snow put on goggles.",
+        "verified_by": ["DAV Erste Hilfe fuer Bergsportler (2012)", "SAC J+S Notfallblatt (2022) (secure objects)", "Univ. Freiburg Bergrettung leaflet (secure equipment against rotor effects)"]
+      },
+      {
+        "id": "lz_attract_attention",
+        "rule": "Make the arriving helicopter notice the accident site, for example with a rescue blanket or a torch.",
+        "verified_by": ["DAV Erste Hilfe fuer Bergsportler (2012)"]
+      },
+      {
+        "id": "lz_stay_kneel_eye_contact",
+        "rule": "Do not leave your place when the helicopter approaches. Kneel, keep eye contact with the pilot, stand with the wind at your back, and go near the helicopter only after the rotor has stopped.",
+        "verified_by": ["SAC J+S Notfallblatt (2022)"]
+      },
+      {
+        "id": "lz_use_y_n",
+        "rule": "Guide the rescue team in with the Y (land here, need help) and N (do not land, no help needed) signs. Follow the rescuers' instructions and do not leave your place.",
+        "verified_by": ["DAV Erste Hilfe fuer Bergsportler (2012)", "SAC J+S Notfallblatt (2022)", "Soccorso Alpino Valdostano brochure"]
+      },
+      {
+        "id": "lz_size_and_surroundings",
+        "rule": "The landing area should be flat and open, at least about 20 m wide, with the surrounding terrain or trees not rising steeper than 45 degrees above it. Keep the equipment depot well away from it.",
+        "verified_by": ["Univ. Freiburg Bergrettung leaflet (undated figure, one source)"],
+        "note": "Single, undated source. The figure also shows a '4 m' label whose meaning is unclear, so it is not used. uncertain."
+      },
+      {
+        "id": "lz_military_side_approach",
+        "rule": "Military manual, for the case that the crew cannot leave the aircraft: approach from the sector between the 3 o'clock and 9 o'clock positions measured from the nose, and follow instructions. Not for civil rescue where the crew comes to you.",
+        "verified_by": ["US Army AV0664 (1993) section 8 c (1)"],
+        "note": "Context differs from the alpine rule; alpine sources say wait for the rotor to stop."
+      }
+    ]
+  },
+  "sources": [
+    {"title": "Erste Hilfe fuer Bergsportler (booklet)", "publisher": "Deutscher Alpenverein e.V. (DAV)", "edition": "June 2012, print run 15,000", "url": "https://www.forststeig.sachsen.de/download/Erste_Hilfe_2012_DAV.pdf", "access_date": "2026-12-19", "note": "Third-party hosted copy. Y and N panels, page 6 of the booklet."},
+    {"title": "J+S Notfallblatt (Verhalten in Notfallsituationen, Erste Hilfe BLS), helicopter rescue and signals panel", "publisher": "Swiss Alpine Club SAC (sac-cas.ch), with Jugend und Sport", "edition": "PDF dated 20 February 2022 in its metadata", "url": "https://sac-cas.ch/fileadmin/user_upload/J_S-Notfallblatt.pdf", "access_date": "2026-12-19"},
+    {"title": "Alpine rescue brochure with conventional helicopter signals (Soccorso Alpino Valdostano, Aosta Valley)", "publisher": "Regione Autonoma Valle d'Aosta, Protezione Civile, Soccorso Alpino Valdostano", "edition": "undated", "url": "https://gestionewww.regione.vda.it/allegato.aspx?pk=38053", "access_date": "2026-12-19"},
+    {"title": "Bergrettung (leaflet: alpine distress signal, landing site, signals for the helicopter pilot)", "publisher": "University of Freiburg (nuf.uni-freiburg.de downloads)", "edition": "undated", "url": "https://www.nuf.uni-freiburg.de/downloads/Bergrettung", "access_date": "2026-12-19"},
+    {"title": "FM 21-76 US Army Survival Manual, chapter 19 Signaling Techniques (Fig 19-7 body signals, Fig 19-9 aircraft acknowledgments)", "publisher": "US Department of the Army (copies on aircav.com and swbushcraft.org)", "edition": "1992 per secondary listings, not printed on the copies", "url": "https://swbushcraft.org/guides/fm_21-76/ch19.pdf", "access_date": "2026-12-19", "note": "Two web copies of the same manual, so they count as one source."},
+    {"title": "Annex 12 to the Convention on International Civil Aviation - Search and Rescue, Ninth Edition", "publisher": "ICAO", "edition": "July 2024, applicable 28 November 2024", "url": "https://ffac.ch/wp-content/uploads/2019/12/ICAO-Annex-12-Search-and-Rescue-9th-ed.-amd.-19-2024.pdf", "access_date": "2026-12-19"},
+    {"title": "Life Saving Signals", "publisher": "UK Maritime and Coastguard Agency (gov.uk)", "edition": "undated leaflet", "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/1035412/Life_Saving_Signals.pdf", "access_date": "2026-12-19"},
+    {"title": "Aviation Survival Part IV: Direction Finding, Signaling, and Recovery (AV0664)", "publisher": "US Army Aviation Center", "edition": "September 1993", "url": "https://archive.org/download/MManuals/AviationSurvivalPart4DirectionFindingSignalingAndRecovery.pdf", "access_date": "2026-12-19"},
+    {"title": "Pub. 102 International Code of Signals for Visual, Sound, and Radio Communications, United States Edition", "publisher": "US National Imagery and Mapping Agency", "edition": "1969 edition, revised 2003", "url": "http://www.seasources.net/PDF/PUB102.pdf", "access_date": "2026-12-19"}
+  ],
+  "disagreements": [
+    {
+      "topic": "Pick up / need help: arms in a Y versus both arms straight up",
+      "sources": {"Alpine rescue (DAV, SAC, Aosta, Freiburg)": "arms spread in a Y means yes, need help, land here", "US Army FM 21-76": "both arms straight up means pick us up, aircraft abandoned"},
+      "resolution": "Show the Y as the main 'help / land here' sign and the army pose as a variant. They look almost the same from the air.",
+      "reason": "The Y has four independent sources, all agreeing."
+    },
+    {
+      "topic": "No help needed: N shape versus one arm straight up",
+      "sources": {"Alpine rescue": "N: one arm up and out, one arm down and out; do not land", "US Army FM 21-76": "one arm up, other down; all OK, do not wait"},
+      "resolution": "Treat as the same family of signals: one arm up and one down means no help is needed.",
+      "reason": "Different drawings, same meaning."
+    },
+    {
+      "topic": "Aircraft reply for 'not understood'",
+      "sources": {"ICAO Annex 12": "no reply, lack of understood-signal", "US Army manuals": "right-hand circle or red flashes", "UK MCA": "straight and level flight or circling"},
+      "resolution": "ICAO rule first, others as optional extras, labelled by source.",
+      "reason": "Annex 12 is the current standard; the others may still be seen."
+    },
+    {
+      "topic": "Approaching the helicopter",
+      "sources": {"SAC and Aosta/DAV alpine material": "stay put, approach only when the rotor has stopped", "US Army AV0664": "approach from the 3 to 9 o'clock sector if the crew cannot leave"},
+      "resolution": "Use the alpine rule for civil rescue, keep the military rule only as a labelled note.",
+      "reason": "Different context; civil rescue crews come to the survivors."
+    }
+  ],
+  "uncertain": [
+    "No ICAO or IAMSAR body-signal figure was available, so no body signal here is an ICAO signal.",
+    "All arm angles are approximate readings of small drawings, see convention.",
+    "The Annex 12 text on aircraft replies is complete, but the app should not claim a pilot will give an active not-understood signal.",
+    "Pilot signals specific to helicopters (hover, nose dip, tail movement) were not found in any source opened. Not invented.",
+    "The Freiburg leaflet landing site figure (20 m, 45 degrees) is a single undated source."
+  ]
+}

@@ -1,0 +1,383 @@
+{
+  "schema_version": 1,
+  "title": "Radiotelephony spelling alphabet, digits and procedure words",
+  "research_date": "2026-12-19",
+  "spelling_alphabet": {
+    "standard": "ICAO Annex 10 Volume II (Seventh Edition, July 2016), 5.2.1.3 and Figure 5-1. The same alphabet is prescribed for the maritime mobile service (ITU Radio Regulations Appendix S14, as the Annex notes). Syllables to be stressed are underlined in the Annex; plain text cannot show that, the respelling shows syllable breaks only.",
+    "official_spelling_notes": ["Alfa (with f) and Juliett (double t) are the official ICAO spellings.", "X-ray is written with a hyphen in the ICAO text."],
+    "letters": [
+      {"letter": "A", "word": "Alfa", "pronunciation": "AL FAH"},
+      {"letter": "B", "word": "Bravo", "pronunciation": "BRAH VOH"},
+      {"letter": "C", "word": "Charlie", "pronunciation": "CHAR LEE or SHAR LEE"},
+      {"letter": "D", "word": "Delta", "pronunciation": "DELL TAH"},
+      {"letter": "E", "word": "Echo", "pronunciation": "ECK OH"},
+      {"letter": "F", "word": "Foxtrot", "pronunciation": "FOKS TROT"},
+      {"letter": "G", "word": "Golf", "pronunciation": "GOLF"},
+      {"letter": "H", "word": "Hotel", "pronunciation": "HO TELL", "variant": "US Pub. 102 (1969, rev. 2003) prints HOH TELL; same sound, long o."},
+      {"letter": "I", "word": "India", "pronunciation": "IN DEE AH"},
+      {"letter": "J", "word": "Juliett", "pronunciation": "JEW LEE ETT"},
+      {"letter": "K", "word": "Kilo", "pronunciation": "KEY LOH"},
+      {"letter": "L", "word": "Lima", "pronunciation": "LEE MAH"},
+      {"letter": "M", "word": "Mike", "pronunciation": "MIKE"},
+      {"letter": "N", "word": "November", "pronunciation": "NO VEM BER"},
+      {"letter": "O", "word": "Oscar", "pronunciation": "OSS CAH"},
+      {"letter": "P", "word": "Papa", "pronunciation": "PAH PAH"},
+      {"letter": "Q", "word": "Quebec", "pronunciation": "KEH BECK"},
+      {"letter": "R", "word": "Romeo", "pronunciation": "ROW ME OH"},
+      {"letter": "S", "word": "Sierra", "pronunciation": "SEE AIR RAH"},
+      {"letter": "T", "word": "Tango", "pronunciation": "TANG GO"},
+      {"letter": "U", "word": "Uniform", "pronunciation": "YOU NEE FORM or OO NEE FORM"},
+      {"letter": "V", "word": "Victor", "pronunciation": "VIK TAH"},
+      {"letter": "W", "word": "Whiskey", "pronunciation": "WISS KEY"},
+      {"letter": "X", "word": "X-ray", "pronunciation": "ECKS RAY"},
+      {"letter": "Y", "word": "Yankee", "pronunciation": "YANG KEY"},
+      {"letter": "Z", "word": "Zulu", "pronunciation": "ZOO LOO"}
+    ],
+    "verified_by": ["ICAO Annex 10 Vol II (7th ed., July 2016) Figure 5-1", "UK Rules of the Air (SERA), CAA, Aug 2024, Table S14-2", "US Pub. 102 International Code of Signals (1969, rev. 2003), Table 1 (identical except Hotel)", "Wikipedia NATO phonetic alphabet (secondary, same respellings for the examples checked)"]
+  },
+  "digits": {
+    "standard": "ICAO Annex 10 Vol II (7th ed., 2016) 5.2.1.4.3.1: pronunciation of numbers when the language is English. The Annex prints only the respelling; 'Wun, Too, Tree, Fower, Fife, Niner' are the usual written forms of those respellings.",
+    "items": [
+      {"digit": "0", "icao_pronunciation": "ZE-RO", "written_form": "Zero", "itu_figure_code_word": "Nadazero", "itu_pronunciation": "NAH-DAH-ZAY-ROH"},
+      {"digit": "1", "icao_pronunciation": "WUN", "written_form": "Wun", "itu_figure_code_word": "Unaone", "itu_pronunciation": "OO-NAH-WUN"},
+      {"digit": "2", "icao_pronunciation": "TOO", "written_form": "Too", "itu_figure_code_word": "Bissotwo", "itu_pronunciation": "BEES-SOH-TOO"},
+      {"digit": "3", "icao_pronunciation": "TREE", "written_form": "Tree", "itu_figure_code_word": "Terrathree", "itu_pronunciation": "TAY-RAH-TREE"},
+      {"digit": "4", "icao_pronunciation": "FOW-er", "written_form": "Fower", "itu_figure_code_word": "Kartefour", "itu_pronunciation": "KAR-TAY-FOWER"},
+      {"digit": "5", "icao_pronunciation": "FIFE", "written_form": "Fife", "itu_figure_code_word": "Pantafive", "itu_pronunciation": "PAN-TAH-FIVE"},
+      {"digit": "6", "icao_pronunciation": "SIX", "written_form": "Six", "itu_figure_code_word": "Soxisix", "itu_pronunciation": "SOK-SEE-SIX"},
+      {"digit": "7", "icao_pronunciation": "SEV-en", "written_form": "Seven", "itu_figure_code_word": "Setteseven", "itu_pronunciation": "SAY-TAY-SEVEN"},
+      {"digit": "8", "icao_pronunciation": "AIT", "written_form": "Eight", "itu_figure_code_word": "Oktoeight", "itu_pronunciation": "OK-TOH-AIT"},
+      {"digit": "9", "icao_pronunciation": "NIN-er", "written_form": "Niner", "itu_figure_code_word": "Novenine", "itu_pronunciation": "NO-VAY-NINER"}
+    ],
+    "other_number_words": [
+      {"word": "Decimal", "icao_pronunciation": "DAY-SEE-MAL", "meaning": "The decimal point; numbers with a decimal point are spoken digit by digit with DECIMAL in place."},
+      {"word": "Hundred", "icao_pronunciation": "HUN-dred", "meaning": "Used for whole hundreds, for example a number of hundreds is the digit followed by HUNDRED."},
+      {"word": "Thousand", "icao_pronunciation": "TOU-SAND", "meaning": "Used for whole thousands, the digit followed by THOUSAND."}
+    ],
+    "usage_rule": "Digits are spoken one by one. Whole hundreds and thousands may use HUNDRED and THOUSAND (SERA.14035, Annex 10 5.2.1.4). Where there is doubt, say each digit separately.",
+    "itu_note": "The ITU/IMO figure code (Appendix 14 of the Radio Regulations, as reproduced in US Pub. 102) uses the long compound words in the 'itu_figure_code_word' column; their second parts are the plain number words. Pub. 102 states that the second component is the word used in the aeronautical mobile service. The ICAO digits are the ones used in aviation. Which of the two sets is required at sea depends on the procedure; the Wikipedia article says IMO's GMDSS procedures allow either set, which is only a secondary statement.",
+    "verified_by": ["ICAO Annex 10 Vol II (7th ed., 2016) 5.2.1.4.3.1", "UK Rules of the Air (SERA) Table S14-3 (identical to Annex 10 table)", "US Pub. 102 (1969, rev. 2003) Figure Spelling Table (ITU compound words)", "Wikipedia NATO phonetic alphabet (secondary: ITU/IMO compound words)"]
+  },
+  "procedure_words": [
+    {
+      "word": "MAYDAY",
+      "spelling_note": "Written MAYDAY; spoken like the French 'm'aider' (ITU RR 32.13BA). Not related to the date 'May Day'.",
+      "meaning": "The voice distress signal: grave and imminent danger, immediate help needed. Used at the start of the first distress call; ICAO says preferably spoken three times, the ITU distress call has it three times.",
+      "origin_or_standard": "ITU Radio Regulations (Ed. 2024) Art. 32, Nos. 32.13BA, 32.13C, 32.13D, 32.42; Appendix 13 not opened. ICAO Annex 10 Vol II 5.3.1.2 and 5.3.2.1.1. UK SERA.14005 and SERA.14095.",
+      "icao_word": true,
+      "verified_by": ["ITU Radio Regulations Vol 1 (Ed. 2024, copy on arsi.info)", "ICAO Annex 10 Vol II (2016)", "UK Rules of the Air (SERA) 2024", "US Pub. 102 (2003)"]
+    },
+    {
+      "word": "PAN PAN",
+      "spelling_note": "Each word is spoken like the French 'panne'. Spoken three times in the call.",
+      "meaning": "The urgency signal: a very urgent message about the safety of a ship, aircraft or other vehicle or a person, but no immediate help is needed.",
+      "origin_or_standard": "ITU RR (Ed. 2024) Art. 33, Nos. 33.10 to 33.12. ICAO Annex 10 Vol II 5.3.1.2 and 5.3.3.1.1. SERA.14005, SERA.14095.",
+      "icao_word": true,
+      "verified_by": ["ITU Radio Regulations Vol 1 (Ed. 2024)", "ICAO Annex 10 Vol II (2016)", "UK Rules of the Air (SERA) 2024", "US Pub. 102 (2003)"]
+    },
+    {
+      "word": "PAN PAN MEDICAL",
+      "spelling_note": "Annex 10 prints 'PAN, PAN MEDICAL'; the SERA text pronounces the second word 'MAY-DEE-CAL' like French 'medical'.",
+      "meaning": "Urgency message about medical transports protected under the 1949 Geneva Conventions. It is not an ordinary medical emergency call.",
+      "origin_or_standard": "ICAO Annex 10 Vol II 5.1.8 and 5.3 medical-transport sections; SERA.14005 and SERA.14095.",
+      "icao_word": true,
+      "verified_by": ["ICAO Annex 10 Vol II (2016)", "UK Rules of the Air (SERA) 2024"]
+    },
+    {
+      "word": "SECURITE",
+      "spelling_note": "Written Securite (Securité), pronounced as in French; spoken three times in the call.",
+      "meaning": "The safety signal: the station is about to send an important navigation or weather warning. Not an emergency.",
+      "origin_or_standard": "ITU RR (Ed. 2024) Art. 33, Nos. 33.33 to 33.35. US Pub. 102 ch.4 sec.3. Not found in ICAO Annex 10 Vol II or SERA (searched).",
+      "icao_word": false,
+      "verified_by": ["ITU Radio Regulations Vol 1 (Ed. 2024)", "US Pub. 102 (2003)"]
+    },
+    {
+      "word": "MAYDAY RELAY",
+      "spelling_note": "Spoken three times, followed by ALL STATIONS (or the coast station name) three times, THIS IS, and the relaying station's name three times.",
+      "meaning": "A station that is not itself in distress passes on a distress call it heard, for example because the ship in distress cannot reach anyone. The relayed call is followed by the original distress details.",
+      "origin_or_standard": "ITU RR (Ed. 2024) Art. 32, Nos. 32.19E and 32.19F.",
+      "icao_word": false,
+      "verified_by": ["ITU Radio Regulations Vol 1 (Ed. 2024)"],
+      "note": "Single source in this research for the exact wording. Not a word in ICAO Annex 10."
+    },
+    {
+      "word": "SEELONCE MAYDAY",
+      "spelling_note": "Spoken like the French 'silence, m'aider'. ITU No. 32.47 (WRC-23 text).",
+      "meaning": "Order from the station controlling the distress traffic (rescue coordination centre, on-scene unit or coast station) that other stations must keep off the frequency. It may go to all stations or to one that interferes.",
+      "origin_or_standard": "ITU RR (Ed. 2024) Art. 32, Nos. 32.46 and 32.47, and No. 32.49 (all others forbidden to transmit). The aeronautical form in ICAO Annex 10 5.3.2.3.1 is STOP TRANSMITTING followed by MAYDAY.",
+      "icao_word": false,
+      "verified_by": ["ITU Radio Regulations Vol 1 (Ed. 2024)", "Art. 32/33 excerpt (gg-kamratforening.se, 2018 course PDF)", "ICAO Annex 10 Vol II (2016) for the aeronautical equivalent"]
+    },
+    {
+      "word": "SEELONCE FEENEE",
+      "spelling_note": "Written 'SEELONCE FEENEE' in the Radio Regulations, spoken like the French 'silence fini'. Often written 'seelonce fini'.",
+      "meaning": "End of distress traffic: normal use of the frequency may resume. It closes a message from the controlling station that starts with MAYDAY, ALL STATIONS three times, THIS IS and the sender's name three times.",
+      "origin_or_standard": "ITU RR (Ed. 2024) Art. 32, Nos. 32.51 and 32.52. Aeronautical equivalent in SERA.14095: DISTRESS TRAFFIC ENDED.",
+      "icao_word": false,
+      "verified_by": ["ITU Radio Regulations Vol 1 (Ed. 2024)", "Art. 32/33 excerpt (gg-kamratforening.se, 2018 course PDF)", "UK Rules of the Air (SERA) 2024 (DISTRESS TRAFFIC ENDED)"]
+    },
+    {
+      "word": "PRUDONCE",
+      "spelling_note": "Spoken like French 'prudence'.",
+      "meaning": "uncertain. Older radio-regulation signal permitting limited traffic during distress; NOT found in the 2024 edition of the Radio Regulations Article 32 or 33.",
+      "origin_or_standard": "Historic ITU Radio Regulations; the 2024 text and a course excerpt of Articles 32 and 33 from about 2018 (both searched) do not contain it. A Wikipedia article says it and SEELONCE DISTRESS were withdrawn at WRC-07 but marks that statement as lacking a citation.",
+      "icao_word": false,
+      "verified_by": [],
+      "note": "Do not teach this word as current. uncertain."
+    },
+    {
+      "word": "OVER",
+      "spelling_note": "Plain word.",
+      "meaning": "My transmission is ended and I expect an answer from you.",
+      "origin_or_standard": "ICAO Annex 10 Vol II 5.2.1.5.8 (notes it is not normally used in VHF or satellite voice); SERA.14045 Table S14-4, GM4 (not normally used in VHF).",
+      "icao_word": true,
+      "verified_by": ["ICAO Annex 10 Vol II (2016)", "UK Rules of the Air (SERA) 2024", "Wikipedia Procedure word (secondary)"]
+    },
+    {
+      "word": "OUT",
+      "spelling_note": "Plain word.",
+      "meaning": "This exchange is finished and no answer is expected.",
+      "origin_or_standard": "ICAO Annex 10 Vol II 5.2.1.5.8 (not normally used in VHF or satellite voice); SERA.14045 Table S14-4, GM5.",
+      "icao_word": true,
+      "verified_by": ["ICAO Annex 10 Vol II (2016)", "UK Rules of the Air (SERA) 2024", "Wikipedia Procedure word (secondary)"]
+    },
+    {
+      "word": "OVER AND OUT",
+      "spelling_note": "Not a procedure phrase.",
+      "meaning": "Do not use. OVER says 'I expect an answer', OUT says 'no answer expected'. The two meanings exclude each other, so the phrase makes no sense on the radio.",
+      "origin_or_standard": "Follows from the ICAO definitions of OVER and OUT (Annex 10 5.2.1.5.8, SERA.14045). The text of Annex 10 Vol II and SERA.14045 does not contain the phrase 'over and out' and does not state an explicit ban (searched). Statements that the two words are never combined are in secondary sources: Wikipedia 'Procedure word' (uncited) and a 1992 Deseret News article quoting Merriam-Webster editors.",
+      "icao_word": false,
+      "verified_by": ["ICAO Annex 10 Vol II (2016) definitions", "UK Rules of the Air (SERA) 2024 definitions", "Deseret News 21 Sep 1992 (secondary)", "Wikipedia Procedure word (secondary)"],
+      "note": "Correction to the brief: ICAO has no printed 'never combine' sentence in the texts opened; the rule comes from the definitions. ICAO Doc 9432 and ACP 125 could not be opened. uncertain whether they state it in words."
+    },
+    {
+      "word": "ROGER",
+      "spelling_note": "Plain word.",
+      "meaning": "I have received all of your last transmission. It does not mean yes and does not mean 'I will do it'.",
+      "origin_or_standard": "ICAO Annex 10 Vol II 5.2.1.5.8; SERA.14045 Table S14-4 and GM6: never to be used to answer a question that needs a READ BACK, an AFFIRM or a NEGATIVE.",
+      "icao_word": true,
+      "verified_by": ["ICAO Annex 10 Vol II (2016)", "UK Rules of the Air (SERA) 2024"]
+    },
+    {
+      "word": "WILCO",
+      "spelling_note": "Short for 'will comply'.",
+      "meaning": "I understand your message and will do what it says.",
+      "origin_or_standard": "ICAO Annex 10 Vol II 5.2.1.5.8; SERA.14045 Table S14-4. The SERA phraseology table also says ROGER and WILCO are not enough to acknowledge a HOLD instruction (the pilot must say HOLDING or HOLDING SHORT).",
+      "icao_word": true,
+      "verified_by": ["ICAO Annex 10 Vol II (2016)", "UK Rules of the Air (SERA) 2024"]
+    },
+    {
+      "word": "SAY AGAIN",
+      "spelling_note": "Two words. Do not say 'repeat' (in the ICAO list REPEAT is not a word; SAY AGAIN is).",
+      "meaning": "Repeat all, or the part named, of your last transmission.",
+      "origin_or_standard": "ICAO Annex 10 Vol II 5.2.1.5.8; SERA.14045 and SERA.14075(c)(4) (SAY AGAIN ALL BEFORE / ALL AFTER / word TO word).",
+      "icao_word": true,
+      "verified_by": ["ICAO Annex 10 Vol II (2016)", "UK Rules of the Air (SERA) 2024"]
+    },
+    {
+      "word": "I SAY AGAIN",
+      "spelling_note": "Three words.",
+      "meaning": "I repeat what I just said, for clarity or emphasis.",
+      "origin_or_standard": "ICAO Annex 10 Vol II 5.2.1.5.8; SERA.14045. 'CORRECTION, I SAY AGAIN' introduces a repeated whole message after an error (SERA.14075(c)(2)).",
+      "icao_word": true,
+      "verified_by": ["ICAO Annex 10 Vol II (2016)", "UK Rules of the Air (SERA) 2024"]
+    },
+    {
+      "word": "AFFIRM",
+      "spelling_note": "ICAO word is AFFIRM; AFFIRMATIVE is common usage.",
+      "meaning": "Yes.",
+      "origin_or_standard": "ICAO Annex 10 Vol II 5.2.1.5.8; SERA.14045.",
+      "icao_word": true,
+      "verified_by": ["ICAO Annex 10 Vol II (2016)", "UK Rules of the Air (SERA) 2024"],
+      "note": "The long form 'affirmative' is common usage and was not checked in an ICAO text."
+    },
+    {
+      "word": "NEGATIVE",
+      "spelling_note": "Plain word.",
+      "meaning": "No; or permission not granted; or that is not correct; or not capable.",
+      "origin_or_standard": "ICAO Annex 10 Vol II 5.2.1.5.8; SERA.14045. 'NEGATIVE I SAY AGAIN' is used after a wrong read-back (SERA.14075(d)).",
+      "icao_word": true,
+      "verified_by": ["ICAO Annex 10 Vol II (2016)", "UK Rules of the Air (SERA) 2024"]
+    },
+    {
+      "word": "STANDBY",
+      "spelling_note": "ICAO prints one word STANDBY; people also write 'stand by'.",
+      "meaning": "Wait and I will call you. It is neither a yes nor a no.",
+      "origin_or_standard": "ICAO Annex 10 Vol II 5.2.1.5.8 (note: the caller normally calls again if the delay is long); SERA.14045 GM7.",
+      "icao_word": true,
+      "verified_by": ["ICAO Annex 10 Vol II (2016)", "UK Rules of the Air (SERA) 2024"]
+    },
+    {
+      "word": "BREAK",
+      "spelling_note": "BREAK BREAK has a different meaning, see note.",
+      "meaning": "A separation between parts of one message, used where text and other parts would not otherwise be clearly apart. BREAK BREAK separates messages to different aircraft in a very busy environment.",
+      "origin_or_standard": "ICAO Annex 10 Vol II 5.2.1.5.8; SERA.14045 and GM1.",
+      "icao_word": true,
+      "verified_by": ["ICAO Annex 10 Vol II (2016)", "UK Rules of the Air (SERA) 2024"]
+    },
+    {
+      "word": "CORRECTION",
+      "spelling_note": "Plain word.",
+      "meaning": "I made an error in this message. The correct version follows. Say CORRECTION, repeat the last correct group, then give the right one.",
+      "origin_or_standard": "ICAO Annex 10 Vol II 5.2.1.5.8 and the correction rules; SERA.14045 and SERA.14075(c).",
+      "icao_word": true,
+      "verified_by": ["ICAO Annex 10 Vol II (2016)", "UK Rules of the Air (SERA) 2024"]
+    },
+    {
+      "word": "READ BACK",
+      "spelling_note": "Two words.",
+      "meaning": "Repeat all, or the part named, of my message back to me exactly as you received it.",
+      "origin_or_standard": "ICAO Annex 10 Vol II 5.2.1.5.8; SERA.14045.",
+      "icao_word": true,
+      "verified_by": ["ICAO Annex 10 Vol II (2016)", "UK Rules of the Air (SERA) 2024"]
+    },
+    {
+      "word": "RADIO CHECK",
+      "spelling_note": "Two words. The answer gives readability on a scale of 1 to 5 (1 unreadable, 2 readable now and then, 3 readable with difficulty, 4 readable, 5 perfectly readable).",
+      "meaning": "A request to test the radio link. The caller names the station, says who is calling, then RADIO CHECK and the frequency. The answer says how well it was heard.",
+      "origin_or_standard": "ICAO Annex 10 Vol II 5.2.1.8.1 to 5.2.1.8.4; SERA.14070. Related ICAO phrase HOW DO YOU READ asks for the readability.",
+      "icao_word": true,
+      "verified_by": ["ICAO Annex 10 Vol II (2016)", "UK Rules of the Air (SERA) 2024"]
+    },
+    {
+      "word": "WORDS TWICE",
+      "spelling_note": "Two words.",
+      "meaning": "As a request: communication is difficult, please send every word or group twice. As information: since communication is difficult, every word or group in this message will be sent twice.",
+      "origin_or_standard": "ICAO Annex 10 Vol II 5.2.1.5.8; SERA.14045.",
+      "icao_word": true,
+      "verified_by": ["ICAO Annex 10 Vol II (2016)", "UK Rules of the Air (SERA) 2024"]
+    },
+    {
+      "word": "STOP TRANSMITTING MAYDAY",
+      "spelling_note": "Aeronautical form of the silence order. Only the aircraft in distress or the station controlling the distress traffic may use it.",
+      "meaning": "Order to keep off the frequency during an aircraft distress.",
+      "origin_or_standard": "ICAO Annex 10 Vol II 5.3.2.3.1 and 5.3.2.3.2; SERA.14095.",
+      "icao_word": true,
+      "verified_by": ["ICAO Annex 10 Vol II (2016)", "UK Rules of the Air (SERA) 2024"]
+    },
+    {
+      "word": "COPY",
+      "spelling_note": "As in 'copy that'.",
+      "meaning": "Common usage for 'I received and understood you'. Not an ICAO procedure word.",
+      "origin_or_standard": "Common usage, not ICAO. The word does not appear in the ICAO phrase list of Annex 10 Vol II or in SERA.14045 (searched). It is not in the maritime texts opened either. Origin not researched. uncertain.",
+      "icao_word": false,
+      "verified_by": ["ICAO Annex 10 Vol II (2016) (absence)", "UK Rules of the Air (SERA) 2024 (absence)"]
+    }
+  ],
+  "distress_message_structure": {
+    "maritime_radiotelephony_itu": {
+      "edition": "ITU Radio Regulations, Edition of 2024, Volume 1, Article 32, Nos. 32.13C and 32.13D (WRC-12 text). Appendix 13 (Volume 2) not opened.",
+      "call_order": [
+        "MAYDAY, spoken three times",
+        "THIS IS",
+        "name of the vessel in distress, spoken three times",
+        "call sign or other identification",
+        "MMSI, only if the first alert was sent by DSC"
+      ],
+      "message_order": [
+        "MAYDAY",
+        "name of the vessel in distress",
+        "call sign or other identification",
+        "MMSI, only if the first alert was sent by DSC",
+        "position: latitude and longitude, or distance and direction from a known place if that is unknown or there is no time",
+        "nature of the distress",
+        "kind of help wanted",
+        "any other useful information"
+      ],
+      "verified_by": ["ITU Radio Regulations Vol 1 (Ed. 2024)", "US Pub. 102 (2003): older simplified form, three MAYDAYs, THIS IS, name three times, then position, nature, aid wanted"]
+    },
+    "aircraft_radiotelephony_icao": {
+      "edition": "ICAO Annex 10 Vol II (7th ed., July 2016) 5.3.2.1.1; SERA.14095.",
+      "order": [
+        "MAYDAY, preferably three times",
+        "name of the station called (if there is time)",
+        "identification of the aircraft",
+        "nature of the distress",
+        "intention of the pilot in command",
+        "present position, level and heading"
+      ],
+      "verified_by": ["ICAO Annex 10 Vol II (2016)", "UK Rules of the Air (SERA) 2024"]
+    },
+    "short_app_checklist": ["MAYDAY three times", "THIS IS and your name or call sign (name three times at sea)", "where you are (position)", "what is wrong (nature of distress)", "what help you need (kind of assistance)", "number of people and other useful details"],
+    "checklist_note": "The short list merges the ITU maritime order with the ICAO aircraft order for a general emergency. 'Number of people' comes from the 'any other useful information' line, not a separate printed element. IMO and IAMSAR texts were not opened. uncertain for those."
+  },
+  "other_calls": {
+    "urgency_call_itu": ["PAN PAN three times", "name of called station or ALL STATIONS, three times", "THIS IS", "own station name, three times", "call sign", "MMSI if applicable", "then the urgency message"],
+    "safety_call_itu": ["SECURITE three times", "name of called station or ALL STATIONS, three times", "THIS IS", "own station name, three times", "call sign", "MMSI if applicable", "then the safety message"],
+    "mayday_relay_itu": ["MAYDAY RELAY three times", "ALL STATIONS or coast station name, three times", "THIS IS", "name of the relaying station, three times", "call sign", "then a message repeating the original distress information"],
+    "end_of_distress_itu": ["MAYDAY", "ALL STATIONS, three times", "THIS IS", "sender's name three times and call sign", "time of the message", "name and call sign of the station that was in distress", "SEELONCE FEENEE"],
+    "verified_by": ["ITU Radio Regulations Vol 1 (Ed. 2024) Nos. 32.19E, 32.52, 33.12, 33.35"]
+  },
+  "distress_frequencies_note": {
+    "edition": "ITU Radio Regulations, Edition of 2024, Volume 1, footnotes of the frequency table: Nos. 5.108, 5.111, 5.200, 5.226, 5.256, 5.266; ICAO Annex 10 Vol II 5.3.1.5 note.",
+    "items": [
+      {"frequency": "156.8 MHz (VHF channel 16)", "text": "International distress, safety and calling frequency, maritime mobile VHF radiotelephony (No. 5.226 second paragraph; also Art. 32 No. 32.13B)."},
+      {"frequency": "156.525 MHz (VHF channel 70)", "text": "International distress, safety and calling frequency for digital selective calling (No. 5.226)."},
+      {"frequency": "2 182 kHz", "text": "International distress and calling frequency for radiotelephony (No. 5.108)."},
+      {"frequency": "121.5 MHz", "text": "Aeronautical emergency frequency (No. 5.200); ICAO Annex 10 Vol II 5.3.1.5 note names it for distress traffic."},
+      {"frequency": "243 MHz", "text": "Frequency for survival craft stations and equipment used for survival purposes (No. 5.256)."},
+      {"frequency": "406 to 406.1 MHz", "text": "Band for low power satellite emergency position-indicating radiobeacons (No. 5.266); not a voice frequency."}
+    ],
+    "caveat": "Only taken from the footnote text of the 2024 edition and the ICAO note. Article 31 (conditions of use) and Appendix 18 were not read in detail. Frequencies change; check the current edition before relying on them."
+  },
+  "sources": [
+    {"title": "Annex 10 to the Convention on International Civil Aviation, Aeronautical Telecommunications, Volume II, Communication Procedures including those with PANS status", "publisher": "ICAO", "edition": "Seventh Edition, July 2016 (consolidated copy, hosted by the Swiss Federal Office of Civil Aviation)", "url": "https://www.bazl.admin.ch/dam/de/sd-web/S16bWUG7eTRQ/AN10_V2_cons.pdf", "access_date": "2026-12-19", "note": "Sections 5.2.1.3, 5.2.1.4, 5.2.1.5.8, 5.2.1.8, 5.3 read as text. The phonetic table was read from text layer; letter order of the extraction is jumbled but the letter-word-pronunciation order is unambiguous."},
+    {"title": "UK Rules of the Air (SERA), UK Regulation (EU) No. 923/2012 Annex I, Section 14", "publisher": "UK Civil Aviation Authority", "edition": "Published August 2024 (first published 2023)", "url": "https://regulatorylibrary.caa.co.uk/923-2012-pdf/PDF.pdf", "access_date": "2026-12-19", "note": "SERA.14020, 14035, 14040, 14045, 14070, 14075, 14095."},
+    {"title": "Radio Regulations, Volume 1, Articles, Edition of 2024", "publisher": "International Telecommunication Union (copy hosted by arsi.info; the ITU-hosted copy was blocked)", "edition": "2024", "url": "https://arsi.info/wp-content/uploads/2025/03/2400594-RR-Vol-1-E-A5.pdf", "access_date": "2026-12-19", "note": "Articles 32 and 33, frequency footnotes 5.108 to 5.266."},
+    {"title": "Article 32 and 33 excerpt (course material of the Swedish radio operator certificate, PDF created 3 Feb 2018)", "publisher": "gg-kamratforening.se", "edition": "undated edition of the Radio Regulations", "url": "http://gg-kamratforening.se/roc/Manuals/ARTICLE%2032%20o%2033.pdf", "access_date": "2026-12-19", "note": "Secondary copy of ITU text; used only as a second check of SEELONCE MAYDAY and SEELONCE FEENEE."},
+    {"title": "Pub. 102 International Code of Signals for Visual, Sound, and Radio Communications, United States Edition", "publisher": "US National Imagery and Mapping Agency", "edition": "1969 edition, revised 2003", "url": "http://www.seasources.net/PDF/PUB102.pdf", "access_date": "2026-12-19", "note": "Letter and figure spelling tables, MAYDAY/PAN/SECURITE meanings, simplified distress procedure, arm-waving distress signal."},
+    {"title": "NATO phonetic alphabet", "publisher": "Wikipedia (English)", "edition": "accessed 2026-12-19", "url": "https://en.wikipedia.org/wiki/NATO_phonetic_alphabet", "access_date": "2026-12-19", "note": "Secondary. Used for history and the ITU digit words only."},
+    {"title": "Procedure word", "publisher": "Wikipedia (English)", "edition": "accessed 2026-12-19", "url": "https://en.wikipedia.org/wiki/Procedure_word", "access_date": "2026-12-19", "note": "Secondary. Over and out statement, uncited."},
+    {"title": "Roger Wilco, Over and Out", "publisher": "Deseret News staff, quoting Merriam-Webster editors", "edition": "21 September 1992", "url": "https://www.deseret.com/1992/9/21/19007732/roger-wilco-over-and-out", "access_date": "2026-12-19", "note": "Secondary. Over and out."}
+  ],
+  "disagreements": [
+    {
+      "topic": "Digits: ICAO words versus ITU/IMO figure code",
+      "sources": {"ICAO Annex 10 Vol II and SERA": "ZE-RO, WUN, TOO, TREE, FOW-er, FIFE, SIX, SEV-en, AIT, NIN-er", "ITU figure code as printed in US Pub. 102": "Nadazero, Unaone, Bissotwo, Terrathree, Kartefour, Pantafive, Soxisix, Setteseven, Oktoeight, Novenine"},
+      "resolution": "The app teaches the ICAO digits as the main set (they are what the brief expects). The ITU compound set is listed alongside and labelled maritime.",
+      "reason": "ICAO Annex 10 is an official text. The brief's statement that Appendix 14 uses plain digits could not be checked in Appendix 14 itself (Volume 2 not opened), and the Pub. 102 copy of the ITU table shows compound words, so this item stays marked uncertain for the ITU Appendix wording."
+    },
+    {
+      "topic": "Hotel pronunciation",
+      "sources": {"ICAO Annex 10 Vol II (2016) and UK SERA (2024)": "HO TELL", "US Pub. 102 (2003)": "HOH TELL"},
+      "resolution": "HO TELL.",
+      "reason": "ICAO is the standard, and both sounds are the same long o."
+    },
+    {
+      "topic": "Number of MAYDAYs",
+      "sources": {"ITU RR (2024)": "distress call has MAYDAY spoken three times", "ICAO Annex 10 and SERA": "preferably spoken three times"},
+      "resolution": "Teach three times, as ITU states, and note that ICAO says 'preferably'.",
+      "reason": "Both agree on three; only the force of the wording differs."
+    },
+    {
+      "topic": "Silence order",
+      "sources": {"ITU RR (2024), maritime": "SEELONCE MAYDAY and SEELONCE FEENEE", "ICAO Annex 10 / SERA, aviation": "STOP TRANSMITTING MAYDAY and DISTRESS TRAFFIC ENDED"},
+      "resolution": "Both listed with their service.",
+      "reason": "Different services use different words."
+    },
+    {
+      "topic": "Over and out",
+      "sources": {"ICAO Annex 10 / SERA": "defines OVER and OUT separately, never mentions the phrase", "Wikipedia and Deseret News (secondary)": "never used together"},
+      "resolution": "Teach: do not combine them. State the reason from the definitions and mark the explicit ICAO ban as not found.",
+      "reason": "No contradiction in substance; only the source of the rule is unclear."
+    },
+    {
+      "topic": "PRUDONCE",
+      "sources": {"ITU RR (2024) Articles 32 and 33": "absent", "Wikipedia (uncited)": "withdrawn at WRC-07"},
+      "resolution": "Not listed as a current word; kept in the file as 'uncertain, historic'.",
+      "reason": "Cannot confirm its old meaning from an opened primary source."
+    }
+  ],
+  "not_accessed": [
+    "ITU Radio Regulations Volume 2 Appendix 13 (distress and safety communications) and Appendix 14 (phonetic alphabet and figure code): ITU-hosted files blocked, the Volume 2 file was not found. Article 32 and 33 text and Pub. 102 were used instead.",
+    "ICAO Doc 9432 Manual of Radiotelephony, ACP 125, ICAO printed pronunciation posters: not opened.",
+    "FAA Pilot/Controller Glossary and AIM: HTTP 403.",
+    "IMO Standard Marine Communication Phrases, IAMSAR Volume III: not opened."
+  ],
+  "uncertain": [
+    "PRUDONCE meaning and withdrawal date.",
+    "Whether any ICAO or NATO document prints a literal 'never say over and out' rule.",
+    "Wording of ITU Appendix 14 (REV.WRC-23) and Appendix 13 themselves.",
+    "Origin of COPY."
+  ]
+}

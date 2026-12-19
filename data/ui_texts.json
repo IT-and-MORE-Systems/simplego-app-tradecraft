@@ -1,0 +1,770 @@
+{
+ "title": "UI texts of the App, English and German",
+ "texts": [
+  {
+   "key": "title",
+   "en": "Tradecraft",
+   "de": "Tradecraft"
+  },
+  {
+   "key": "status_1",
+   "en": "Offline ready",
+   "de": "Offline bereit"
+  },
+  {
+   "key": "status_2",
+   "en": "Works without network",
+   "de": "Funktioniert ohne Netz"
+  },
+  {
+   "key": "start_intro",
+   "en": "Signals and phrases for emergencies and field work.",
+   "de": "Signale und Sätze für Notfälle und Feldarbeit."
+  },
+  {
+   "key": "sec_hex",
+   "en": "Hex board",
+   "de": "Hex-Tafel"
+  },
+  {
+   "key": "sec_hex_line",
+   "en": "Send text by light, 16 characters",
+   "de": "Text per Licht senden, 16 Zeichen"
+  },
+  {
+   "key": "sec_tap",
+   "en": "Tap code",
+   "de": "Klopfcode"
+  },
+  {
+   "key": "sec_tap_line",
+   "en": "Letters as taps, 5 by 5",
+   "de": "Buchstaben als Klopfzeichen, 5 mal 5"
+  },
+  {
+   "key": "sec_ground",
+   "en": "Ground to air",
+   "de": "Boden-Luft-Zeichen"
+  },
+  {
+   "key": "sec_ground_line",
+   "en": "Ground symbols and body signals",
+   "de": "Bodenzeichen und Körpersignale"
+  },
+  {
+   "key": "sec_alpine",
+   "en": "Alpine distress",
+   "de": "Alpiner Notruf"
+  },
+  {
+   "key": "sec_alpine_line",
+   "en": "Six signals a minute, with timer",
+   "de": "Sechs Zeichen pro Minute, mit Zeitgeber"
+  },
+  {
+   "key": "sec_spell",
+   "en": "Spelling alphabet",
+   "de": "Buchstabiertafel"
+  },
+  {
+   "key": "sec_spell_line",
+   "en": "Alfa, Bravo and radio words",
+   "de": "Alfa, Bravo und Funkwörter"
+  },
+  {
+   "key": "sec_flags",
+   "en": "Semaphore and flags",
+   "de": "Winker und Flaggen"
+  },
+  {
+   "key": "sec_flags_line",
+   "en": "Flag alphabet and ship signals",
+   "de": "Winkeralphabet und Schiffssignale"
+  },
+  {
+   "key": "sec_phrases",
+   "en": "Emergency phrases",
+   "de": "Notfallsätze"
+  },
+  {
+   "key": "sec_phrases_line",
+   "en": "15 phrases in 30 languages",
+   "de": "15 Sätze in 30 Sprachen"
+  },
+  {
+   "key": "sec_morse",
+   "en": "Morse",
+   "de": "Morse"
+  },
+  {
+   "key": "sec_morse_line",
+   "en": "ITU table and practice",
+   "de": "ITU-Tabelle und Übung"
+  },
+  {
+   "key": "hex_send",
+   "en": "Send",
+   "de": "Senden"
+  },
+  {
+   "key": "hex_receive",
+   "en": "Receive",
+   "de": "Empfangen"
+  },
+  {
+   "key": "hex_how",
+   "en": "How it works",
+   "de": "So geht es"
+  },
+  {
+   "key": "hex_placeholder",
+   "en": "Type the text to send",
+   "de": "Text zum Senden eingeben"
+  },
+  {
+   "key": "hex_pace",
+   "en": "Pace",
+   "de": "Tempo"
+  },
+  {
+   "key": "hex_pace_value",
+   "en": "%d.%d per second",
+   "de": "%d,%d pro Sekunde"
+  },
+  {
+   "key": "hex_repeat",
+   "en": "Repeat",
+   "de": "Wiederholen"
+  },
+  {
+   "key": "hex_start",
+   "en": "Start",
+   "de": "Start"
+  },
+  {
+   "key": "hex_stop",
+   "en": "Stop",
+   "de": "Stopp"
+  },
+  {
+   "key": "hex_byte_of",
+   "en": "Byte %d of %d",
+   "de": "Byte %d von %d"
+  },
+  {
+   "key": "hex_marker_start",
+   "en": "START: all light",
+   "de": "START: alles leuchtet"
+  },
+  {
+   "key": "hex_marker_end",
+   "en": "END: all light twice",
+   "de": "ENDE: alles leuchtet zweimal"
+  },
+  {
+   "key": "hex_idle_hint",
+   "en": "Type a text, then start.",
+   "de": "Text eingeben, dann starten."
+  },
+  {
+   "key": "hex_too_long",
+   "en": "At most 64 bytes of text.",
+   "de": "Höchstens 64 Byte Text."
+  },
+  {
+   "key": "hex_tap_chars",
+   "en": "Tap the characters you see",
+   "de": "Tippe die Zeichen, die du siehst"
+  },
+  {
+   "key": "hex_got",
+   "en": "Received",
+   "de": "Empfangen"
+  },
+  {
+   "key": "hex_text",
+   "en": "Text",
+   "de": "Text"
+  },
+  {
+   "key": "hex_delete",
+   "en": "Delete last",
+   "de": "Letztes löschen"
+  },
+  {
+   "key": "hex_clear",
+   "en": "Clear",
+   "de": "Alles löschen"
+  },
+  {
+   "key": "hex_odd",
+   "en": "One character is missing to finish the last byte.",
+   "de": "Ein Zeichen fehlt, um das letzte Byte abzuschließen."
+  },
+  {
+   "key": "hex_invalid",
+   "en": "%d bytes are not valid text. They are marked.",
+   "de": "%d Bytes sind kein gültiger Text. Sie sind markiert."
+  },
+  {
+   "key": "hex_valid",
+   "en": "Valid text",
+   "de": "Gültiger Text"
+  },
+  {
+   "key": "hex_empty_rx",
+   "en": "Nothing received yet",
+   "de": "Noch nichts empfangen"
+  },
+  {
+   "key": "hex_how_1",
+   "en": "16 characters, 0 to F, stand on a ring: 0 at the top, then clockwise.",
+   "de": "16 Zeichen, 0 bis F, stehen auf einem Ring: 0 oben, dann im Uhrzeigersinn."
+  },
+  {
+   "key": "hex_how_2",
+   "en": "Two characters make one byte, the first one is the high half. Text is sent as UTF-8 bytes: A is 41, an umlaut is two bytes, an emoji is four.",
+   "de": "Zwei Zeichen ergeben ein Byte, das erste ist die obere Hälfte. Text wird als UTF-8-Bytes gesendet: A ist 41, ein Umlaut sind zwei Bytes, ein Emoji vier."
+  },
+  {
+   "key": "hex_how_3",
+   "en": "Before the text all 16 light once, after it twice. A short extra pause follows every byte.",
+   "de": "Vor dem Text leuchten alle 16 einmal, danach zweimal. Nach jedem Byte folgt eine kurze Zusatzpause."
+  },
+  {
+   "key": "hex_how_4",
+   "en": "Whoever watches writes the characters down or taps them under Receive. Invalid sequences are shown, never hidden.",
+   "de": "Wer zusieht, schreibt die Zeichen auf oder tippt sie unter Empfangen. Ungültige Folgen werden angezeigt, nie versteckt."
+  },
+  {
+   "key": "tap_send",
+   "en": "Send",
+   "de": "Senden"
+  },
+  {
+   "key": "tap_receive",
+   "en": "Receive",
+   "de": "Empfangen"
+  },
+  {
+   "key": "tap_train",
+   "en": "Trainer",
+   "de": "Training"
+  },
+  {
+   "key": "tap_placeholder",
+   "en": "Type the text to tap",
+   "de": "Text zum Klopfen eingeben"
+  },
+  {
+   "key": "tap_ck",
+   "en": "C and K share a cell. A K is sent as C.",
+   "de": "C und K teilen sich ein Feld. Ein K wird als C gesendet."
+  },
+  {
+   "key": "tap_rule",
+   "en": "Row, short pause, column. Longer pause between letters.",
+   "de": "Reihe, kurze Pause, Spalte. Längere Pause zwischen Buchstaben."
+  },
+  {
+   "key": "tap_play",
+   "en": "Play",
+   "de": "Abspielen"
+  },
+  {
+   "key": "tap_stop",
+   "en": "Stop",
+   "de": "Stopp"
+  },
+  {
+   "key": "tap_refused",
+   "en": "This character cannot be tapped. Letters only.",
+   "de": "Dieses Zeichen lässt sich nicht klopfen. Nur Buchstaben."
+  },
+  {
+   "key": "tap_pairs",
+   "en": "Taps",
+   "de": "Schläge"
+  },
+  {
+   "key": "tap_row",
+   "en": "Row",
+   "de": "Reihe"
+  },
+  {
+   "key": "tap_col",
+   "en": "Column",
+   "de": "Spalte"
+  },
+  {
+   "key": "tap_rx_hint",
+   "en": "Tap row, then column, for each letter",
+   "de": "Pro Buchstabe erst Reihe, dann Spalte tippen"
+  },
+  {
+   "key": "tap_space",
+   "en": "Word break",
+   "de": "Wortpause"
+  },
+  {
+   "key": "tap_delete",
+   "en": "Delete last",
+   "de": "Letztes löschen"
+  },
+  {
+   "key": "tap_ck_maybe",
+   "en": "C is shown for C or K",
+   "de": "C steht für C oder K"
+  },
+  {
+   "key": "tap_train_q",
+   "en": "Which letter is tapped?",
+   "de": "Welcher Buchstabe wird geklopft?"
+  },
+  {
+   "key": "tap_train_play",
+   "en": "Play the taps",
+   "de": "Schläge abspielen"
+  },
+  {
+   "key": "tap_train_tap",
+   "en": "Tap the cell",
+   "de": "Feld antippen"
+  },
+  {
+   "key": "tap_right",
+   "en": "Right",
+   "de": "Richtig"
+  },
+  {
+   "key": "tap_wrong",
+   "en": "Not quite. It was %s.",
+   "de": "Nicht ganz. Es war %s."
+  },
+  {
+   "key": "tap_next",
+   "en": "Next",
+   "de": "Weiter"
+  },
+  {
+   "key": "gnd_icao",
+   "en": "ICAO",
+   "de": "ICAO"
+  },
+  {
+   "key": "gnd_more",
+   "en": "More symbols",
+   "de": "Weitere Zeichen"
+  },
+  {
+   "key": "gnd_body",
+   "en": "Body signals",
+   "de": "Körpersignale"
+  },
+  {
+   "key": "gnd_icao_note",
+   "en": "The official ICAO code for survivors. Each symbol at least 2.5 m long.",
+   "de": "Der offizielle ICAO-Code für Überlebende. Jedes Zeichen mindestens 2,5 m lang."
+  },
+  {
+   "key": "gnd_more_note",
+   "en": "Older field-manual symbols and symbols that rescuers lay. Not part of the ICAO code for survivors.",
+   "de": "Ältere Feldhandbuch-Zeichen und Zeichen, die Retter legen. Nicht Teil des ICAO-Codes für Überlebende."
+  },
+  {
+   "key": "gnd_body_note",
+   "en": "Signals with arms, seen from the aircraft.",
+   "de": "Signale mit den Armen, vom Flugzeug aus gesehen."
+  },
+  {
+   "key": "gnd_to_aircraft",
+   "en": "You to the aircraft",
+   "de": "Du an das Luftfahrzeug"
+  },
+  {
+   "key": "gnd_from_aircraft",
+   "en": "Aircraft to you",
+   "de": "Luftfahrzeug an dich"
+  },
+  {
+   "key": "gnd_how",
+   "en": "How to lay it",
+   "de": "So legst du es"
+  },
+  {
+   "key": "gnd_confuse",
+   "en": "Do not confuse",
+   "de": "Nicht verwechseln"
+  },
+  {
+   "key": "gnd_motion",
+   "en": "Movement",
+   "de": "Bewegung"
+  },
+  {
+   "key": "gnd_close",
+   "en": "Close",
+   "de": "Schließen"
+  },
+  {
+   "key": "alp_distress",
+   "en": "Distress",
+   "de": "Notruf"
+  },
+  {
+   "key": "alp_answer",
+   "en": "Answer",
+   "de": "Antwort"
+  },
+  {
+   "key": "alp_start",
+   "en": "Start",
+   "de": "Start"
+  },
+  {
+   "key": "alp_stop",
+   "en": "Stop",
+   "de": "Stopp"
+  },
+  {
+   "key": "alp_ready",
+   "en": "Ready",
+   "de": "Bereit"
+  },
+  {
+   "key": "alp_signal_of",
+   "en": "Signal %d of %d",
+   "de": "Zeichen %d von %d"
+  },
+  {
+   "key": "alp_next_in",
+   "en": "Next in %d s",
+   "de": "Nächstes in %d s"
+  },
+  {
+   "key": "alp_pause",
+   "en": "Pause, %d s left",
+   "de": "Pause, noch %d s"
+  },
+  {
+   "key": "alp_rule_distress",
+   "en": "Six signals in one minute, one every 10 seconds. Then one minute of pause. Repeat until help comes.",
+   "de": "Sechs Zeichen in einer Minute, alle 10 Sekunden eines. Dann eine Minute Pause. Wiederholen, bis Hilfe kommt."
+  },
+  {
+   "key": "alp_rule_answer",
+   "en": "Three signals in one minute, one every 20 seconds. Then one minute of pause. This is the answer.",
+   "de": "Drei Zeichen in einer Minute, alle 20 Sekunden eines. Dann eine Minute Pause. So antwortet man."
+  },
+  {
+   "key": "alp_kinds",
+   "en": "A signal is a call, a whistle or a light. Here it is one flash.",
+   "de": "Ein Zeichen ist ein Ruf, ein Pfiff oder ein Licht. Hier ist es ein Blitz."
+  },
+  {
+   "key": "alp_not_call",
+   "en": "Alerts nobody by itself. No emergency call.",
+   "de": "Alarmiert niemanden von allein. Kein Notruf."
+  },
+  {
+   "key": "sp_spell",
+   "en": "Spell",
+   "de": "Buchstabieren"
+  },
+  {
+   "key": "sp_alphabet",
+   "en": "Alphabet",
+   "de": "Alphabet"
+  },
+  {
+   "key": "sp_words",
+   "en": "Radio words",
+   "de": "Funkwörter"
+  },
+  {
+   "key": "sp_placeholder",
+   "en": "Type a word or numbers",
+   "de": "Wort oder Zahlen eingeben"
+  },
+  {
+   "key": "sp_no_word",
+   "en": "no word for this character",
+   "de": "kein Wort für dieses Zeichen"
+  },
+  {
+   "key": "sp_digits",
+   "en": "Digits",
+   "de": "Ziffern"
+  },
+  {
+   "key": "sp_say",
+   "en": "say",
+   "de": "sprich"
+  },
+  {
+   "key": "sp_note",
+   "en": "ICAO spelling alphabet. Digits are said as shown.",
+   "de": "ICAO-Buchstabiertafel. Ziffern werden wie gezeigt gesprochen."
+  },
+  {
+   "key": "sp_not_icao",
+   "en": "Common use, not an ICAO word",
+   "de": "Üblich, aber kein ICAO-Wort"
+  },
+  {
+   "key": "fl_sema",
+   "en": "Semaphore",
+   "de": "Winker"
+  },
+  {
+   "key": "fl_flags",
+   "en": "Flags",
+   "de": "Flaggen"
+  },
+  {
+   "key": "fl_sema_note",
+   "en": "Seen from the front, as the receiver sees the signaller.",
+   "de": "Von vorn gesehen, so wie der Empfänger den Winker sieht."
+  },
+  {
+   "key": "fl_flags_note",
+   "en": "International Code of Signals, single letters.",
+   "de": "Internationales Signalbuch, Einzelbuchstaben."
+  },
+  {
+   "key": "fl_special",
+   "en": "Special signs",
+   "de": "Sonderzeichen"
+  },
+  {
+   "key": "fl_alone",
+   "en": "Alone it means",
+   "de": "Allein bedeutet es"
+  },
+  {
+   "key": "fl_also",
+   "en": "Also",
+   "de": "Außerdem"
+  },
+  {
+   "key": "fl_arms",
+   "en": "Arms",
+   "de": "Arme"
+  },
+  {
+   "key": "ph_language",
+   "en": "Language",
+   "de": "Sprache"
+  },
+  {
+   "key": "ph_choose",
+   "en": "Choose a language",
+   "de": "Sprache wählen"
+  },
+  {
+   "key": "ph_unchecked",
+   "en": "Not yet checked by a native speaker",
+   "de": "Noch nicht von Muttersprachlern geprüft"
+  },
+  {
+   "key": "ph_checked",
+   "en": "Checked by a native speaker",
+   "de": "Von Muttersprachlern geprüft"
+  },
+  {
+   "key": "ph_no_font",
+   "en": "This script is not in this build.",
+   "de": "Diese Schrift ist in dieser Version nicht enthalten."
+  },
+  {
+   "key": "ph_hold",
+   "en": "Hold up the screen and show it.",
+   "de": "Bildschirm hochhalten und zeigen."
+  },
+  {
+   "key": "ph_pronounce",
+   "en": "Pronunciation",
+   "de": "Aussprache"
+  },
+  {
+   "key": "ph_in_english",
+   "en": "In English",
+   "de": "Auf Deutsch"
+  },
+  {
+   "key": "ph_allergic_hint",
+   "en": "Say or show what you are allergic to.",
+   "de": "Sag oder zeige, wogegen du allergisch bist."
+  },
+  {
+   "key": "ph_script",
+   "en": "Script",
+   "de": "Schrift"
+  },
+  {
+   "key": "ph_help",
+   "en": "Help",
+   "de": "Hilfe"
+  },
+  {
+   "key": "ph_doctor",
+   "en": "Doctor",
+   "de": "Arzt"
+  },
+  {
+   "key": "ph_ambulance",
+   "en": "Ambulance",
+   "de": "Rettung"
+  },
+  {
+   "key": "ph_police",
+   "en": "Police",
+   "de": "Polizei"
+  },
+  {
+   "key": "ph_fire",
+   "en": "Fire",
+   "de": "Feuer"
+  },
+  {
+   "key": "ph_hospital",
+   "en": "Hospital",
+   "de": "Klinik"
+  },
+  {
+   "key": "ph_lost",
+   "en": "Lost",
+   "de": "Verirrt"
+  },
+  {
+   "key": "ph_hurt",
+   "en": "Hurt",
+   "de": "Verletzt"
+  },
+  {
+   "key": "ph_allergic",
+   "en": "Allergy",
+   "de": "Allergie"
+  },
+  {
+   "key": "ph_medicine",
+   "en": "Medicine",
+   "de": "Medizin"
+  },
+  {
+   "key": "ph_water",
+   "en": "Water",
+   "de": "Wasser"
+  },
+  {
+   "key": "ph_danger",
+   "en": "Danger",
+   "de": "Gefahr"
+  },
+  {
+   "key": "ph_someone",
+   "en": "Call someone",
+   "de": "Anrufen"
+  },
+  {
+   "key": "ph_understand",
+   "en": "No understand",
+   "de": "Nicht verstanden"
+  },
+  {
+   "key": "ph_thanks",
+   "en": "Thanks",
+   "de": "Danke"
+  },
+  {
+   "key": "mo_table",
+   "en": "Table",
+   "de": "Tabelle"
+  },
+  {
+   "key": "mo_key",
+   "en": "Key it",
+   "de": "Tasten"
+  },
+  {
+   "key": "mo_name",
+   "en": "Name it",
+   "de": "Benennen"
+  },
+  {
+   "key": "mo_table_note",
+   "en": "ITU-R M.1677-1. Tap a character to see it flash.",
+   "de": "ITU-R M.1677-1. Zeichen antippen und blinken sehen."
+  },
+  {
+   "key": "mo_rules",
+   "en": "Dot 1, dash 3, gaps 1, 3 and 7 units",
+   "de": "Punkt 1, Strich 3, Pausen 1, 3 und 7 Einheiten"
+  },
+  {
+   "key": "mo_key_q",
+   "en": "Key this character",
+   "de": "Taste dieses Zeichen"
+  },
+  {
+   "key": "mo_key_hint",
+   "en": "Short press is a dot, long is a dash.",
+   "de": "Kurz drücken ist ein Punkt, lang ein Strich."
+  },
+  {
+   "key": "mo_key_button",
+   "en": "Key",
+   "de": "Taste"
+  },
+  {
+   "key": "mo_show",
+   "en": "Show me",
+   "de": "Zeig es mir"
+  },
+  {
+   "key": "mo_next",
+   "en": "Next",
+   "de": "Weiter"
+  },
+  {
+   "key": "mo_right",
+   "en": "Correct",
+   "de": "Richtig"
+  },
+  {
+   "key": "mo_wrong",
+   "en": "Not quite. You keyed %s",
+   "de": "Nicht ganz. Du hast %s getastet"
+  },
+  {
+   "key": "mo_unknown",
+   "en": "No character has this pattern.",
+   "de": "Kein Zeichen hat dieses Muster."
+  },
+  {
+   "key": "mo_name_q",
+   "en": "Which character is this?",
+   "de": "Welches Zeichen ist das?"
+  },
+  {
+   "key": "mo_name_wrong",
+   "en": "No. It is %s.",
+   "de": "Nein. Es ist %s."
+  },
+  {
+   "key": "mo_unit",
+   "en": "Unit %d ms",
+   "de": "Einheit %d ms"
+  },
+  {
+   "key": "mo_flash_note",
+   "en": "Flashes at most 2.5 times a second.",
+   "de": "Blitzt höchstens 2,5 Mal pro Sekunde."
+  },
+  {
+   "key": "src_note",
+   "en": "Sources: see docs/SOURCES.md",
+   "de": "Quellen: siehe docs/SOURCES.md"
+  }
+ ]
+}
