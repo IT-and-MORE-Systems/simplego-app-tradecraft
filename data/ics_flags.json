@@ -1,0 +1,1311 @@
+{
+ "schema": 1,
+ "title": "International Code of Signals single-letter flags",
+ "box": {
+  "w": 300,
+  "h": 200,
+  "note": "y downwards, origin top-left, hoist = left, fly = right; flags are drawn into this box by fractions of width and height, so real flag aspect ratios are not preserved (Pub 102 chart flags are about 6:5; FOTW lists 1:1 to 4:3 for C-Z)"
+ },
+ "colours": [
+  "red",
+  "blue",
+  "yellow",
+  "white",
+  "black"
+ ],
+ "sources": [
+  {
+   "title": "International Code of Signals, Pub. 102, United States Edition 1969 (Revised 2003)",
+   "publisher": "National Imagery and Mapping Agency (US Government, public domain)",
+   "edition": "1969 ed., revised 2003",
+   "url": "https://archive.org/details/pub-102",
+   "accessed": "2026-12-19",
+   "used_for": "flag colour chart (front pages) measured by pixels; single-letter meanings, page 22"
+  },
+  {
+   "title": "File:ICS Alfa.svg ... File:ICS Zulu.svg",
+   "publisher": "Wikimedia Commons",
+   "edition": "current revisions",
+   "url": "https://commons.wikimedia.org/wiki/Category:International_Code_of_Signals_flags",
+   "accessed": "2026-12-19",
+   "used_for": "second design source; 7 files read as SVG source, 19 measured from rendered thumbnails"
+  },
+  {
+   "title": "International Code of Signals flags (xf-ics)",
+   "publisher": "Flags of the World (FOTW / Flagspot)",
+   "edition": "page last modified 2020-04-19",
+   "url": "https://www.fotw.info/flags/xf-ics.html",
+   "accessed": "2026-12-19",
+   "used_for": "text description of every letter flag, hoist/fly sides, meaning history"
+  },
+  {
+   "title": "International maritime signal flags",
+   "publisher": "Wikipedia",
+   "edition": "current revision",
+   "url": "https://en.wikipedia.org/wiki/International_maritime_signal_flags",
+   "accessed": "2026-12-19",
+   "used_for": "meanings and blazons; gives no hoist/fly sides"
+  },
+  {
+   "title": "International Code of Signals, 2005 Edition, Errata March 2022",
+   "publisher": "International Maritime Organization",
+   "edition": "fifth edition 2021 (ISBN 978-92-801-1738-7), errata March 2022",
+   "url": "https://wwwcdn.imo.org/localresources/en/publications/Documents/Supplements/English/IB994E_errata_February2022_PQ.pdf",
+   "accessed": "2026-12-19",
+   "used_for": "edition statement; confirms signal SO uses the single letter L (stop instantly)"
+  }
+ ],
+ "notes": "Meanings follow the US edition of the ICS (Pub 102, 1969 edition, revised 2003), page 22. The IMO text is the 1965-adopted, 1969-effective code with later amendments; the IMO 2005 edition (IA994E, amendments to MSC.73 of December 2000 incorporated according to catalogue entries) was NOT opened, so identical wording there is uncertain, but no source found shows a different single-letter meaning. Meaning changes over time: R had a meaning before 1969 (the way is off my ship) and has none now; A was a speed-trial signal and became diver down; B was explosives and became dangerous goods; G, P and Z gained fishing-vessel second meanings (hauling nets, nets fast on obstruction, shooting nets) and Z used to be a call to shore stations; J was a semaphore-message signal and became fire/leaking dangerous cargo; K and L swapped senses (K was stop your vessel, L was stop, I have something to communicate); M was doctor on board and became stopped, no way through the water; S was full speed astern and became operating astern propulsion; T was do not pass ahead and became pair trawling; Y was carrying mails and became dragging anchor (per FOTW 'became' notes). The ANBG signal-meaning web page still lists several of these old meanings; do not use it. The alphabet flags appear in this form since 1934 (FOTW).",
+ "flags": [
+  {
+   "letter": "A",
+   "name": "Alfa",
+   "meaning": "I have a diver down; keep well clear and pass at slow speed.",
+   "meaning_alt": null,
+   "shape": "swallowtail",
+   "design": [
+    {
+     "t": "rect",
+     "x": 0,
+     "y": 0,
+     "w": 300,
+     "h": 200,
+     "c": "white"
+    },
+    {
+     "t": "rect",
+     "x": 100,
+     "y": 0,
+     "w": 200,
+     "h": 200,
+     "c": "blue"
+    }
+   ],
+   "notch": [
+    300,
+    0,
+    200,
+    100,
+    300,
+    200
+   ],
+   "verified_by_design": [
+    "NGA Pub 102 colour chart (measured)",
+    "Wikimedia Commons ICS drawing (measured)",
+    "FOTW ICS page text"
+   ],
+   "verified_by_meaning": [
+    "NGA Pub 102 p.22 (1969 ed., rev. 2003)",
+    "FOTW ICS page",
+    "Wikipedia International maritime signal flags"
+   ],
+   "proportion_note": "split hoist/fly about 1/3 : 2/3 in the Pub 102 chart (Commons drawing: 1/2); notch depth 1/3 of the length as given in the task spec"
+  },
+  {
+   "letter": "B",
+   "name": "Bravo",
+   "meaning": "I am loading, unloading or carrying dangerous goods.",
+   "meaning_alt": null,
+   "shape": "swallowtail",
+   "design": [
+    {
+     "t": "rect",
+     "x": 0,
+     "y": 0,
+     "w": 300,
+     "h": 200,
+     "c": "red"
+    }
+   ],
+   "notch": [
+    300,
+    0,
+    200,
+    100,
+    300,
+    200
+   ],
+   "verified_by_design": [
+    "NGA Pub 102 colour chart (measured)",
+    "Wikimedia Commons ICS drawing (measured)",
+    "FOTW ICS page text"
+   ],
+   "verified_by_meaning": [
+    "NGA Pub 102 p.22 (1969 ed., rev. 2003)",
+    "FOTW ICS page",
+    "Wikipedia International maritime signal flags"
+   ],
+   "proportion_note": "notch depth 1/3 of the length (Pub 102 chart); Commons drawing shows 1/4"
+  },
+  {
+   "letter": "C",
+   "name": "Charlie",
+   "meaning": "Yes (affirmative); the previous group is to be read as a yes.",
+   "meaning_alt": null,
+   "shape": "rect",
+   "design": [
+    {
+     "t": "rect",
+     "x": 0,
+     "y": 0,
+     "w": 300,
+     "h": 200,
+     "c": "blue"
+    },
+    {
+     "t": "rect",
+     "x": 0,
+     "y": 40,
+     "w": 300,
+     "h": 120,
+     "c": "white"
+    },
+    {
+     "t": "rect",
+     "x": 0,
+     "y": 80,
+     "w": 300,
+     "h": 40,
+     "c": "red"
+    }
+   ],
+   "verified_by_design": [
+    "NGA Pub 102 colour chart (measured)",
+    "Wikimedia Commons ICS drawing (measured)",
+    "FOTW ICS page text"
+   ],
+   "verified_by_meaning": [
+    "NGA Pub 102 p.22 (1969 ed., rev. 2003)",
+    "FOTW ICS page",
+    "Wikipedia International maritime signal flags"
+   ]
+  },
+  {
+   "letter": "D",
+   "name": "Delta",
+   "meaning": "Keep clear of me; I am manoeuvring with difficulty.",
+   "meaning_alt": null,
+   "shape": "rect",
+   "design": [
+    {
+     "t": "rect",
+     "x": 0,
+     "y": 0,
+     "w": 300,
+     "h": 200,
+     "c": "yellow"
+    },
+    {
+     "t": "rect",
+     "x": 0,
+     "y": 50,
+     "w": 300,
+     "h": 100,
+     "c": "blue"
+    }
+   ],
+   "verified_by_design": [
+    "NGA Pub 102 colour chart (measured)",
+    "Wikimedia Commons ICS drawing (measured)",
+    "FOTW ICS page text"
+   ],
+   "verified_by_meaning": [
+    "NGA Pub 102 p.22 (1969 ed., rev. 2003)",
+    "FOTW ICS page",
+    "Wikipedia International maritime signal flags"
+   ],
+   "proportion_note": "bands 1:2:1 (Pub 102 chart and FOTW); Commons drawing shows 1:3:1"
+  },
+  {
+   "letter": "E",
+   "name": "Echo",
+   "meaning": "I am altering my course to starboard.",
+   "meaning_alt": null,
+   "shape": "rect",
+   "design": [
+    {
+     "t": "rect",
+     "x": 0,
+     "y": 0,
+     "w": 300,
+     "h": 200,
+     "c": "blue"
+    },
+    {
+     "t": "rect",
+     "x": 0,
+     "y": 100,
+     "w": 300,
+     "h": 100,
+     "c": "red"
+    }
+   ],
+   "verified_by_design": [
+    "NGA Pub 102 colour chart (measured)",
+    "Wikimedia Commons ICS drawing (measured)",
+    "FOTW ICS page text"
+   ],
+   "verified_by_meaning": [
+    "NGA Pub 102 p.22 (1969 ed., rev. 2003)",
+    "FOTW ICS page",
+    "Wikipedia International maritime signal flags"
+   ]
+  },
+  {
+   "letter": "F",
+   "name": "Foxtrot",
+   "meaning": "I am disabled; communicate with me.",
+   "meaning_alt": null,
+   "shape": "rect",
+   "design": [
+    {
+     "t": "rect",
+     "x": 0,
+     "y": 0,
+     "w": 300,
+     "h": 200,
+     "c": "white"
+    },
+    {
+     "t": "poly",
+     "p": [
+      150,
+      0,
+      300,
+      100,
+      150,
+      200,
+      0,
+      100
+     ],
+     "c": "red"
+    }
+   ],
+   "verified_by_design": [
+    "NGA Pub 102 colour chart (measured)",
+    "Wikimedia Commons ICS drawing (measured)",
+    "FOTW ICS page text"
+   ],
+   "verified_by_meaning": [
+    "NGA Pub 102 p.22 (1969 ed., rev. 2003)",
+    "FOTW ICS page",
+    "Wikipedia International maritime signal flags"
+   ]
+  },
+  {
+   "letter": "G",
+   "name": "Golf",
+   "meaning": "I require a pilot.",
+   "meaning_alt": "Fishing vessels working close together on the fishing grounds: I am hauling nets.",
+   "shape": "rect",
+   "design": [
+    {
+     "t": "rect",
+     "x": 0,
+     "y": 0,
+     "w": 300,
+     "h": 200,
+     "c": "yellow"
+    },
+    {
+     "t": "rect",
+     "x": 50,
+     "y": 0,
+     "w": 50,
+     "h": 200,
+     "c": "blue"
+    },
+    {
+     "t": "rect",
+     "x": 150,
+     "y": 0,
+     "w": 50,
+     "h": 200,
+     "c": "blue"
+    },
+    {
+     "t": "rect",
+     "x": 250,
+     "y": 0,
+     "w": 50,
+     "h": 200,
+     "c": "blue"
+    }
+   ],
+   "verified_by_design": [
+    "NGA Pub 102 colour chart (measured)",
+    "Wikimedia Commons ICS drawing (measured)",
+    "FOTW ICS page text"
+   ],
+   "verified_by_meaning": [
+    "NGA Pub 102 p.22 (1969 ed., rev. 2003)",
+    "FOTW ICS page",
+    "Wikipedia International maritime signal flags"
+   ]
+  },
+  {
+   "letter": "H",
+   "name": "Hotel",
+   "meaning": "I have a pilot on board.",
+   "meaning_alt": null,
+   "shape": "rect",
+   "design": [
+    {
+     "t": "rect",
+     "x": 0,
+     "y": 0,
+     "w": 300,
+     "h": 200,
+     "c": "white"
+    },
+    {
+     "t": "rect",
+     "x": 150,
+     "y": 0,
+     "w": 150,
+     "h": 200,
+     "c": "red"
+    }
+   ],
+   "verified_by_design": [
+    "NGA Pub 102 colour chart (measured)",
+    "Wikimedia Commons ICS drawing (measured)",
+    "FOTW ICS page text"
+   ],
+   "verified_by_meaning": [
+    "NGA Pub 102 p.22 (1969 ed., rev. 2003)",
+    "FOTW ICS page",
+    "Wikipedia International maritime signal flags"
+   ]
+  },
+  {
+   "letter": "I",
+   "name": "India",
+   "meaning": "I am altering my course to port.",
+   "meaning_alt": null,
+   "shape": "rect",
+   "design": [
+    {
+     "t": "rect",
+     "x": 0,
+     "y": 0,
+     "w": 300,
+     "h": 200,
+     "c": "yellow"
+    },
+    {
+     "t": "circle",
+     "cx": 150,
+     "cy": 100,
+     "r": 55,
+     "c": "black"
+    }
+   ],
+   "verified_by_design": [
+    "NGA Pub 102 colour chart (measured)",
+    "Wikimedia Commons ICS drawing (measured)",
+    "FOTW ICS page text"
+   ],
+   "verified_by_meaning": [
+    "NGA Pub 102 p.22 (1969 ed., rev. 2003)",
+    "FOTW ICS page",
+    "Wikipedia International maritime signal flags"
+   ],
+   "proportion_note": "disc diameter about 0.55 of the height (Pub 102 chart); drawn as a true circle"
+  },
+  {
+   "letter": "J",
+   "name": "Juliett",
+   "meaning": "I am on fire and carry dangerous cargo, so keep well clear; or I am leaking dangerous cargo.",
+   "meaning_alt": null,
+   "shape": "rect",
+   "design": [
+    {
+     "t": "rect",
+     "x": 0,
+     "y": 0,
+     "w": 300,
+     "h": 200,
+     "c": "blue"
+    },
+    {
+     "t": "rect",
+     "x": 0,
+     "y": 67,
+     "w": 300,
+     "h": 66,
+     "c": "white"
+    }
+   ],
+   "verified_by_design": [
+    "NGA Pub 102 colour chart (measured)",
+    "Wikimedia Commons ICS drawing (measured)",
+    "FOTW ICS page text"
+   ],
+   "verified_by_meaning": [
+    "NGA Pub 102 p.22 (1969 ed., rev. 2003)",
+    "FOTW ICS page",
+    "Wikipedia International maritime signal flags"
+   ]
+  },
+  {
+   "letter": "K",
+   "name": "Kilo",
+   "meaning": "I wish to communicate with you.",
+   "meaning_alt": null,
+   "shape": "rect",
+   "design": [
+    {
+     "t": "rect",
+     "x": 0,
+     "y": 0,
+     "w": 300,
+     "h": 200,
+     "c": "yellow"
+    },
+    {
+     "t": "rect",
+     "x": 150,
+     "y": 0,
+     "w": 150,
+     "h": 200,
+     "c": "blue"
+    }
+   ],
+   "verified_by_design": [
+    "NGA Pub 102 colour chart (measured)",
+    "Wikimedia Commons ICS drawing (measured)",
+    "FOTW ICS page text"
+   ],
+   "verified_by_meaning": [
+    "NGA Pub 102 p.22 (1969 ed., rev. 2003)",
+    "FOTW ICS page",
+    "Wikipedia International maritime signal flags"
+   ],
+   "meaning_note": "also has a special meaning as a landing signal for small boats with crews or persons in distress (SOLAS 1974 V/16, noted in Pub 102)"
+  },
+  {
+   "letter": "L",
+   "name": "Lima",
+   "meaning": "You should stop your vessel at once.",
+   "meaning_alt": null,
+   "shape": "rect",
+   "design": [
+    {
+     "t": "rect",
+     "x": 0,
+     "y": 0,
+     "w": 300,
+     "h": 200,
+     "c": "yellow"
+    },
+    {
+     "t": "rect",
+     "x": 150,
+     "y": 0,
+     "w": 150,
+     "h": 100,
+     "c": "black"
+    },
+    {
+     "t": "rect",
+     "x": 0,
+     "y": 100,
+     "w": 150,
+     "h": 100,
+     "c": "black"
+    }
+   ],
+   "verified_by_design": [
+    "NGA Pub 102 colour chart (measured)",
+    "Wikimedia Commons ICS drawing (measured)",
+    "FOTW ICS page text"
+   ],
+   "verified_by_meaning": [
+    "NGA Pub 102 p.22 (1969 ed., rev. 2003)",
+    "FOTW ICS page",
+    "Wikipedia International maritime signal flags"
+   ]
+  },
+  {
+   "letter": "M",
+   "name": "Mike",
+   "meaning": "My vessel is stopped and is making no way through the water.",
+   "meaning_alt": null,
+   "shape": "rect",
+   "design": [
+    {
+     "t": "rect",
+     "x": 0,
+     "y": 0,
+     "w": 300,
+     "h": 200,
+     "c": "blue"
+    },
+    {
+     "t": "poly",
+     "p": [
+      0,
+      0,
+      72,
+      0,
+      300,
+      152,
+      300,
+      200,
+      228,
+      200,
+      0,
+      48
+     ],
+     "c": "white"
+    },
+    {
+     "t": "poly",
+     "p": [
+      300,
+      0,
+      228,
+      0,
+      0,
+      152,
+      0,
+      200,
+      72,
+      200,
+      300,
+      48
+     ],
+     "c": "white"
+    }
+   ],
+   "verified_by_design": [
+    "NGA Pub 102 colour chart (measured)",
+    "Wikimedia Commons ICS drawing (measured)",
+    "FOTW ICS page text"
+   ],
+   "verified_by_meaning": [
+    "NGA Pub 102 p.22 (1969 ed., rev. 2003)",
+    "FOTW ICS page",
+    "Wikipedia International maritime signal flags"
+   ],
+   "proportion_note": "band width about 0.24 of the box (Pub 102 about 0.21, Commons 0.26)"
+  },
+  {
+   "letter": "N",
+   "name": "November",
+   "meaning": "No (negative); the previous group is to be read as a no. Visual or sound only; by voice or radio say NO.",
+   "meaning_alt": null,
+   "shape": "rect",
+   "design": [
+    {
+     "t": "rect",
+     "x": 0,
+     "y": 0,
+     "w": 300,
+     "h": 200,
+     "c": "white"
+    },
+    {
+     "t": "rect",
+     "x": 0,
+     "y": 0,
+     "w": 75,
+     "h": 50,
+     "c": "blue"
+    },
+    {
+     "t": "rect",
+     "x": 150,
+     "y": 0,
+     "w": 75,
+     "h": 50,
+     "c": "blue"
+    },
+    {
+     "t": "rect",
+     "x": 75,
+     "y": 50,
+     "w": 75,
+     "h": 50,
+     "c": "blue"
+    },
+    {
+     "t": "rect",
+     "x": 225,
+     "y": 50,
+     "w": 75,
+     "h": 50,
+     "c": "blue"
+    },
+    {
+     "t": "rect",
+     "x": 0,
+     "y": 100,
+     "w": 75,
+     "h": 50,
+     "c": "blue"
+    },
+    {
+     "t": "rect",
+     "x": 150,
+     "y": 100,
+     "w": 75,
+     "h": 50,
+     "c": "blue"
+    },
+    {
+     "t": "rect",
+     "x": 75,
+     "y": 150,
+     "w": 75,
+     "h": 50,
+     "c": "blue"
+    },
+    {
+     "t": "rect",
+     "x": 225,
+     "y": 150,
+     "w": 75,
+     "h": 50,
+     "c": "blue"
+    }
+   ],
+   "verified_by_design": [
+    "NGA Pub 102 colour chart (measured)",
+    "Wikimedia Commons ICS drawing (measured)",
+    "FOTW ICS page text"
+   ],
+   "verified_by_meaning": [
+    "NGA Pub 102 p.22 (1969 ed., rev. 2003)",
+    "FOTW ICS page",
+    "Wikipedia International maritime signal flags"
+   ]
+  },
+  {
+   "letter": "O",
+   "name": "Oscar",
+   "meaning": "Man overboard.",
+   "meaning_alt": null,
+   "shape": "rect",
+   "design": [
+    {
+     "t": "rect",
+     "x": 0,
+     "y": 0,
+     "w": 300,
+     "h": 200,
+     "c": "yellow"
+    },
+    {
+     "t": "tri",
+     "p": [
+      0,
+      0,
+      300,
+      0,
+      300,
+      200
+     ],
+     "c": "red"
+    }
+   ],
+   "verified_by_design": [
+    "NGA Pub 102 colour chart (measured)",
+    "Wikimedia Commons ICS drawing (measured)",
+    "FOTW ICS page text"
+   ],
+   "verified_by_meaning": [
+    "NGA Pub 102 p.22 (1969 ed., rev. 2003)",
+    "FOTW ICS page",
+    "Wikipedia International maritime signal flags"
+   ],
+   "meaning_note": "the same flag in yellow and red is also the hand flag of semaphore, which is a different use"
+  },
+  {
+   "letter": "P",
+   "name": "Papa",
+   "meaning": "In harbour: all persons should report on board, the vessel is about to put to sea.",
+   "meaning_alt": "At sea, fishing vessels: my nets have caught on an obstruction. By sound only: I require a pilot.",
+   "shape": "rect",
+   "design": [
+    {
+     "t": "rect",
+     "x": 0,
+     "y": 0,
+     "w": 300,
+     "h": 200,
+     "c": "blue"
+    },
+    {
+     "t": "rect",
+     "x": 66,
+     "y": 57,
+     "w": 168,
+     "h": 86,
+     "c": "white"
+    }
+   ],
+   "verified_by_design": [
+    "NGA Pub 102 colour chart (measured)",
+    "Wikimedia Commons ICS drawing (measured)",
+    "FOTW ICS page text"
+   ],
+   "verified_by_meaning": [
+    "NGA Pub 102 p.22 (1969 ed., rev. 2003)",
+    "FOTW ICS page",
+    "Wikipedia International maritime signal flags"
+   ],
+   "proportion_note": "white rectangle about 0.56 x 0.43 of the box (Pub 102 chart); Commons drawing shows a centred 1/3 x 1/3; FOTW says a small square: size uncertain"
+  },
+  {
+   "letter": "Q",
+   "name": "Quebec",
+   "meaning": "My vessel is healthy and I request free pratique.",
+   "meaning_alt": null,
+   "shape": "rect",
+   "design": [
+    {
+     "t": "rect",
+     "x": 0,
+     "y": 0,
+     "w": 300,
+     "h": 200,
+     "c": "yellow"
+    }
+   ],
+   "verified_by_design": [
+    "NGA Pub 102 colour chart (measured)",
+    "Wikimedia Commons ICS drawing (measured)",
+    "FOTW ICS page text"
+   ],
+   "verified_by_meaning": [
+    "NGA Pub 102 p.22 (1969 ed., rev. 2003)",
+    "FOTW ICS page",
+    "Wikipedia International maritime signal flags"
+   ]
+  },
+  {
+   "letter": "R",
+   "name": "Romeo",
+   "meaning": null,
+   "meaning_alt": null,
+   "shape": "rect",
+   "design": [
+    {
+     "t": "rect",
+     "x": 0,
+     "y": 0,
+     "w": 300,
+     "h": 200,
+     "c": "red"
+    },
+    {
+     "t": "rect",
+     "x": 120,
+     "y": 0,
+     "w": 60,
+     "h": 200,
+     "c": "yellow"
+    },
+    {
+     "t": "rect",
+     "x": 0,
+     "y": 80,
+     "w": 300,
+     "h": 40,
+     "c": "yellow"
+    }
+   ],
+   "verified_by_design": [
+    "NGA Pub 102 colour chart (measured)",
+    "Wikimedia Commons ICS drawing (measured)",
+    "FOTW ICS page text"
+   ],
+   "verified_by_meaning": [
+    "NGA Pub 102 p.22 (letter R absent)",
+    "FOTW ICS page (no current meaning)",
+    "Wikipedia International maritime signal flags (no ICS single-flag meaning)"
+   ],
+   "proportion_note": "cross arms 1/5 of the box (Pub 102 about 0.21, Commons 0.2)",
+   "meaning_note": "no single-letter meaning in the 1969 text; before 1969 it meant that the way was off the ship (historic only, do not show as current)"
+  },
+  {
+   "letter": "S",
+   "name": "Sierra",
+   "meaning": "I am operating astern propulsion.",
+   "meaning_alt": null,
+   "shape": "rect",
+   "design": [
+    {
+     "t": "rect",
+     "x": 0,
+     "y": 0,
+     "w": 300,
+     "h": 200,
+     "c": "white"
+    },
+    {
+     "t": "rect",
+     "x": 66,
+     "y": 57,
+     "w": 168,
+     "h": 86,
+     "c": "blue"
+    }
+   ],
+   "verified_by_design": [
+    "NGA Pub 102 colour chart (measured)",
+    "Wikimedia Commons ICS drawing (measured)",
+    "FOTW ICS page text"
+   ],
+   "verified_by_meaning": [
+    "NGA Pub 102 p.22 (1969 ed., rev. 2003)",
+    "FOTW ICS page",
+    "Wikipedia International maritime signal flags"
+   ],
+   "proportion_note": "blue rectangle about 0.56 x 0.43 of the box (Pub 102 chart); Commons drawing shows a centred 1/3 x 1/3; FOTW says a small square: size uncertain",
+   "meaning_note": "also has a special meaning as a landing signal for small boats with crews or persons in distress (SOLAS 1974 V/16, noted in Pub 102)"
+  },
+  {
+   "letter": "T",
+   "name": "Tango",
+   "meaning": "Keep clear of me; I am engaged in pair trawling.",
+   "meaning_alt": null,
+   "shape": "rect",
+   "design": [
+    {
+     "t": "rect",
+     "x": 0,
+     "y": 0,
+     "w": 300,
+     "h": 200,
+     "c": "red"
+    },
+    {
+     "t": "rect",
+     "x": 100,
+     "y": 0,
+     "w": 100,
+     "h": 200,
+     "c": "white"
+    },
+    {
+     "t": "rect",
+     "x": 200,
+     "y": 0,
+     "w": 100,
+     "h": 200,
+     "c": "blue"
+    }
+   ],
+   "verified_by_design": [
+    "NGA Pub 102 colour chart (measured)",
+    "Wikimedia Commons ICS drawing (measured)",
+    "FOTW ICS page text"
+   ],
+   "verified_by_meaning": [
+    "NGA Pub 102 p.22 (1969 ed., rev. 2003)",
+    "FOTW ICS page",
+    "Wikipedia International maritime signal flags"
+   ],
+   "proportion_note": "equal thirds (FOTW, Commons); the Pub 102 chart measures about 0.39:0.27:0.34, treated as drawing error"
+  },
+  {
+   "letter": "U",
+   "name": "Uniform",
+   "meaning": "You are running into danger.",
+   "meaning_alt": null,
+   "shape": "rect",
+   "design": [
+    {
+     "t": "rect",
+     "x": 0,
+     "y": 0,
+     "w": 300,
+     "h": 200,
+     "c": "white"
+    },
+    {
+     "t": "rect",
+     "x": 0,
+     "y": 0,
+     "w": 150,
+     "h": 100,
+     "c": "red"
+    },
+    {
+     "t": "rect",
+     "x": 150,
+     "y": 100,
+     "w": 150,
+     "h": 100,
+     "c": "red"
+    }
+   ],
+   "verified_by_design": [
+    "NGA Pub 102 colour chart (measured)",
+    "Wikimedia Commons ICS drawing (measured)",
+    "FOTW ICS page text"
+   ],
+   "verified_by_meaning": [
+    "NGA Pub 102 p.22 (1969 ed., rev. 2003)",
+    "FOTW ICS page",
+    "Wikipedia International maritime signal flags"
+   ]
+  },
+  {
+   "letter": "V",
+   "name": "Victor",
+   "meaning": "I require assistance.",
+   "meaning_alt": null,
+   "shape": "rect",
+   "design": [
+    {
+     "t": "rect",
+     "x": 0,
+     "y": 0,
+     "w": 300,
+     "h": 200,
+     "c": "white"
+    },
+    {
+     "t": "poly",
+     "p": [
+      0,
+      0,
+      72,
+      0,
+      300,
+      152,
+      300,
+      200,
+      228,
+      200,
+      0,
+      48
+     ],
+     "c": "red"
+    },
+    {
+     "t": "poly",
+     "p": [
+      300,
+      0,
+      228,
+      0,
+      0,
+      152,
+      0,
+      200,
+      72,
+      200,
+      300,
+      48
+     ],
+     "c": "red"
+    }
+   ],
+   "verified_by_design": [
+    "NGA Pub 102 colour chart (measured)",
+    "Wikimedia Commons ICS drawing (measured)",
+    "FOTW ICS page text"
+   ],
+   "verified_by_meaning": [
+    "NGA Pub 102 p.22 (1969 ed., rev. 2003)",
+    "FOTW ICS page",
+    "Wikipedia International maritime signal flags"
+   ],
+   "proportion_note": "band width about 0.24 of the box (Pub 102 about 0.21, Commons 0.26)"
+  },
+  {
+   "letter": "W",
+   "name": "Whiskey",
+   "meaning": "I require medical assistance.",
+   "meaning_alt": null,
+   "shape": "rect",
+   "design": [
+    {
+     "t": "rect",
+     "x": 0,
+     "y": 0,
+     "w": 300,
+     "h": 200,
+     "c": "blue"
+    },
+    {
+     "t": "rect",
+     "x": 50,
+     "y": 33,
+     "w": 200,
+     "h": 134,
+     "c": "white"
+    },
+    {
+     "t": "rect",
+     "x": 100,
+     "y": 67,
+     "w": 100,
+     "h": 66,
+     "c": "red"
+    }
+   ],
+   "verified_by_design": [
+    "NGA Pub 102 colour chart (measured)",
+    "Wikimedia Commons ICS drawing (measured)",
+    "FOTW ICS page text"
+   ],
+   "verified_by_meaning": [
+    "NGA Pub 102 p.22 (1969 ed., rev. 2003)",
+    "FOTW ICS page",
+    "Wikipedia International maritime signal flags"
+   ],
+   "proportion_note": "bands 1:1:2:1:1 (Pub 102 chart); Commons drawing shows 1:1:1:1:1: proportion uncertain"
+  },
+  {
+   "letter": "X",
+   "name": "X-ray",
+   "meaning": "Stop carrying out your intentions and watch for my signals.",
+   "meaning_alt": null,
+   "shape": "rect",
+   "design": [
+    {
+     "t": "rect",
+     "x": 0,
+     "y": 0,
+     "w": 300,
+     "h": 200,
+     "c": "white"
+    },
+    {
+     "t": "rect",
+     "x": 110,
+     "y": 0,
+     "w": 80,
+     "h": 200,
+     "c": "blue"
+    },
+    {
+     "t": "rect",
+     "x": 0,
+     "y": 70,
+     "w": 300,
+     "h": 60,
+     "c": "blue"
+    }
+   ],
+   "verified_by_design": [
+    "NGA Pub 102 colour chart (measured)",
+    "Wikimedia Commons ICS drawing (measured)",
+    "FOTW ICS page text"
+   ],
+   "verified_by_meaning": [
+    "NGA Pub 102 p.22 (1969 ed., rev. 2003)",
+    "FOTW ICS page",
+    "Wikipedia International maritime signal flags"
+   ],
+   "proportion_note": "cross arms about 0.27 of the length and 0.31 of the height (Pub 102 chart); Commons drawing shows 0.2: proportion uncertain"
+  },
+  {
+   "letter": "Y",
+   "name": "Yankee",
+   "meaning": "I am dragging my anchor.",
+   "meaning_alt": null,
+   "shape": "rect",
+   "design": [
+    {
+     "t": "rect",
+     "x": 0,
+     "y": 0,
+     "w": 300,
+     "h": 200,
+     "c": "yellow"
+    },
+    {
+     "t": "poly",
+     "p": [
+      50,
+      0,
+      100,
+      0,
+      0,
+      100,
+      0,
+      50
+     ],
+     "c": "red"
+    },
+    {
+     "t": "poly",
+     "p": [
+      150,
+      0,
+      200,
+      0,
+      0,
+      200,
+      0,
+      150
+     ],
+     "c": "red"
+    },
+    {
+     "t": "poly",
+     "p": [
+      250,
+      0,
+      300,
+      0,
+      100,
+      200,
+      50,
+      200
+     ],
+     "c": "red"
+    },
+    {
+     "t": "poly",
+     "p": [
+      300,
+      50,
+      300,
+      100,
+      200,
+      200,
+      150,
+      200
+     ],
+     "c": "red"
+    },
+    {
+     "t": "poly",
+     "p": [
+      300,
+      150,
+      300,
+      200,
+      250,
+      200
+     ],
+     "c": "red"
+    }
+   ],
+   "verified_by_design": [
+    "NGA Pub 102 colour chart (measured)",
+    "Wikimedia Commons ICS drawing (measured)",
+    "FOTW ICS page text"
+   ],
+   "verified_by_meaning": [
+    "NGA Pub 102 p.22 (1969 ed., rev. 2003)",
+    "FOTW ICS page",
+    "Wikipedia International maritime signal flags"
+   ],
+   "proportion_note": "ten equal stripes at 45 degrees, rising from lower hoist to upper fly; first (top hoist corner) yellow, last (bottom fly corner) red"
+  },
+  {
+   "letter": "Z",
+   "name": "Zulu",
+   "meaning": "I require a tug.",
+   "meaning_alt": "Fishing vessels working close together on the fishing grounds: I am shooting nets.",
+   "shape": "rect",
+   "design": [
+    {
+     "t": "rect",
+     "x": 0,
+     "y": 0,
+     "w": 300,
+     "h": 200,
+     "c": "yellow"
+    },
+    {
+     "t": "tri",
+     "p": [
+      0,
+      0,
+      150,
+      100,
+      0,
+      200
+     ],
+     "c": "black"
+    },
+    {
+     "t": "tri",
+     "p": [
+      300,
+      0,
+      300,
+      200,
+      150,
+      100
+     ],
+     "c": "blue"
+    },
+    {
+     "t": "tri",
+     "p": [
+      0,
+      200,
+      150,
+      100,
+      300,
+      200
+     ],
+     "c": "red"
+    }
+   ],
+   "verified_by_design": [
+    "NGA Pub 102 colour chart (measured)",
+    "Wikimedia Commons ICS drawing (measured)",
+    "FOTW ICS page text"
+   ],
+   "verified_by_meaning": [
+    "NGA Pub 102 p.22 (1969 ed., rev. 2003)",
+    "FOTW ICS page",
+    "Wikipedia International maritime signal flags"
+   ]
+  }
+ ],
+ "disagreements": [
+  {
+   "item": "D band widths",
+   "sources": "Pub 102 chart and FOTW 1:2:1; Commons drawing 1:3:1",
+   "resolution": "used 1:2:1 (two sources, one of them the public domain chart)"
+  },
+  {
+   "item": "A hoist/fly split and B/A notch depth",
+   "sources": "Pub 102 chart about 1/3 white and notch 1/3 of length; Commons drawing 1/2 white and notch 1/4",
+   "resolution": "used the Pub 102 chart; colours and sides agree in all sources"
+  },
+  {
+   "item": "P, S centre rectangle",
+   "sources": "Pub 102 about 0.56 x 0.43 of the flag; Commons 1/3 x 1/3",
+   "resolution": "used Pub 102; size uncertain, colours certain"
+  },
+  {
+   "item": "W nested bands",
+   "sources": "Pub 102 1:1:2:1:1; Commons 1:1:1:1:1",
+   "resolution": "used Pub 102; proportion uncertain, colours certain"
+  },
+  {
+   "item": "X cross arm width",
+   "sources": "Pub 102 about 0.27 x 0.31; Commons 0.2",
+   "resolution": "used Pub 102; uncertain"
+  },
+  {
+   "item": "T band widths",
+   "sources": "Pub 102 chart measured 0.39:0.27:0.34; FOTW and Commons equal thirds",
+   "resolution": "used equal thirds; chart outlines distort the measurement"
+  },
+  {
+   "item": "Y stripe ends",
+   "sources": "FOTW says it starts and ends with yellow; Pub 102 chart and Commons show ten stripes with yellow at the top hoist corner and red at the bottom fly corner (ten alternating stripes cannot start and end with the same colour)",
+   "resolution": "used Pub 102 and Commons"
+  },
+  {
+   "item": "meanings older than 1969",
+   "sources": "ANBG page lists pre-1969 meanings for A, B, J, K, L, M, R, S, T, Y, Z",
+   "resolution": "used Pub 102 1969 text, FOTW and Wikipedia"
+  }
+ ]
+}

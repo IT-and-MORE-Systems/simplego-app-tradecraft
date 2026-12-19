@@ -1,0 +1,434 @@
+{
+ "schema": 1,
+ "title": "Flag semaphore alphabet (8-direction system)",
+ "convention": {
+  "angles": "degrees clockwise from straight up; 0 = up, 90 = horizontal toward the RIGHT SIDE OF THE PICTURE, 180 = straight down, 270 = horizontal toward the LEFT SIDE OF THE PICTURE",
+  "viewpoint": "as the figure is seen by the RECEIVER, who looks at the signaller from the front; the signaller's own right arm therefore appears on the picture's left",
+  "arms_order": "arms = [a_picture_left, a_picture_right]; the pair is an unordered set for recognition; for letters with one arm vertical the other arm decides the slot; for letters with both arms on one side the slot follows the ANBG text (signaller's right arm = picture left)",
+  "directions": "eight directions in steps of 45 degrees: 0, 45, 90, 135, 180, 225, 270, 315",
+  "structure": "A-G keep one arm hanging down (180) and move the other arm through 225, 270, 315, 0, 45, 90, 135 in that order; the later rows keep one arm fixed at a position and move the other arm; this was checked for every letter",
+  "conversion_notes": "ANBG text is written from the signaller's side (right arm = picture left): low right arm = 225, out = 270, high = 315, left arm low = 135, out = 90, high = 45, 'across the body' means the arm points to the other side of the picture. Lang 2023 uses octagon vertex k at k*45 degrees counterclockwise from east, converted by angle = 90 - 45k (mod 360). Commons drawings are receiver-view images, angles measured from the rendered flags"
+ },
+ "sources": [
+  {
+   "title": "Upper Diagonal Matrix for Flag Signals",
+   "publisher": "W. Lang, Karlsruhe Institute of Technology (preprint)",
+   "edition": "2023-09-13",
+   "url": "https://www.itp.kit.edu/~wl/EISpub/FlagSignals.pdf",
+   "accessed": "2026-12-19",
+   "viewpoint": "unordered vertex pairs on an octagon, handedness declared irrelevant; its figure is drawn like the receiver view (consistent with Commons for A-U)"
+  },
+  {
+   "title": "Semaphore Flag Signalling System",
+   "publisher": "Australian National Botanic Gardens (J. Croft)",
+   "edition": "no date on page",
+   "url": "https://anbg.gov.au/flags/semaphore.html",
+   "accessed": "2026-12-19",
+   "viewpoint": "signaller's side (LH/RH), converted"
+  },
+  {
+   "title": "File:Semaphore Alpha.svg ... Semaphore Uniform.svg (A-U measured; V-Z not opened) and the Flag semaphore article",
+   "publisher": "Wikimedia Commons / Wikipedia",
+   "edition": "current revision",
+   "url": "https://en.wikipedia.org/wiki/Flag_semaphore",
+   "accessed": "2026-12-19",
+   "viewpoint": "receiver view (article states: as they would appear when facing the signalperson)"
+  },
+  {
+   "title": "Semaphore (scoutwiki)",
+   "publisher": "ScoutWiki",
+   "edition": "current",
+   "url": "https://en.scoutwiki.org/Semaphore",
+   "accessed": "2026-12-19",
+   "viewpoint": "receiver view; used only for the viewpoint statement and the digit/shift facts"
+  }
+ ],
+ "letters": {
+  "A": {
+   "arms": [
+    225,
+    180
+   ],
+   "verified_by": [
+    "Lang 2023 (KIT)",
+    "ANBG semaphore page",
+    "Wikimedia Commons semaphore drawings"
+   ],
+   "digit": "1"
+  },
+  "B": {
+   "arms": [
+    270,
+    180
+   ],
+   "verified_by": [
+    "Lang 2023 (KIT)",
+    "ANBG semaphore page",
+    "Wikimedia Commons semaphore drawings"
+   ],
+   "digit": "2"
+  },
+  "C": {
+   "arms": [
+    315,
+    180
+   ],
+   "verified_by": [
+    "Lang 2023 (KIT)",
+    "ANBG semaphore page",
+    "Wikimedia Commons semaphore drawings"
+   ],
+   "digit": "3"
+  },
+  "D": {
+   "arms": [
+    0,
+    180
+   ],
+   "verified_by": [
+    "Lang 2023 (KIT)",
+    "ANBG semaphore page",
+    "Wikimedia Commons semaphore drawings"
+   ],
+   "digit": "4",
+   "note": "the same pair is correct with the two arms swapped; slot order is arbitrary"
+  },
+  "E": {
+   "arms": [
+    180,
+    45
+   ],
+   "verified_by": [
+    "Lang 2023 (KIT)",
+    "ANBG semaphore page",
+    "Wikimedia Commons semaphore drawings"
+   ],
+   "digit": "5"
+  },
+  "F": {
+   "arms": [
+    180,
+    90
+   ],
+   "verified_by": [
+    "Lang 2023 (KIT)",
+    "ANBG semaphore page",
+    "Wikimedia Commons semaphore drawings"
+   ],
+   "digit": "6"
+  },
+  "G": {
+   "arms": [
+    180,
+    135
+   ],
+   "verified_by": [
+    "Lang 2023 (KIT)",
+    "ANBG semaphore page",
+    "Wikimedia Commons semaphore drawings"
+   ],
+   "digit": "7"
+  },
+  "H": {
+   "arms": [
+    270,
+    225
+   ],
+   "verified_by": [
+    "Lang 2023 (KIT)",
+    "ANBG semaphore page",
+    "Wikimedia Commons semaphore drawings"
+   ],
+   "digit": "8",
+   "note": "both arms are on the same side of the picture; which arm is in which slot follows the ANBG text (signaller's right arm first); the unordered pair is what all sources agree on"
+  },
+  "I": {
+   "arms": [
+    315,
+    225
+   ],
+   "verified_by": [
+    "Lang 2023 (KIT)",
+    "ANBG semaphore page",
+    "Wikimedia Commons semaphore drawings"
+   ],
+   "digit": "9",
+   "note": "both arms are on the same side of the picture; which arm is in which slot follows the ANBG text (signaller's right arm first); the unordered pair is what all sources agree on"
+  },
+  "J": {
+   "arms": [
+    0,
+    90
+   ],
+   "verified_by": [
+    "Lang 2023 (KIT)",
+    "ANBG semaphore page",
+    "Wikimedia Commons semaphore drawings"
+   ],
+   "also": "letters shift sign (alphabetic)"
+  },
+  "K": {
+   "arms": [
+    225,
+    0
+   ],
+   "verified_by": [
+    "Lang 2023 (KIT)",
+    "ANBG semaphore page",
+    "Wikimedia Commons semaphore drawings"
+   ],
+   "digit": "0"
+  },
+  "L": {
+   "arms": [
+    225,
+    45
+   ],
+   "verified_by": [
+    "Lang 2023 (KIT)",
+    "ANBG semaphore page",
+    "Wikimedia Commons semaphore drawings"
+   ]
+  },
+  "M": {
+   "arms": [
+    225,
+    90
+   ],
+   "verified_by": [
+    "Lang 2023 (KIT)",
+    "ANBG semaphore page",
+    "Wikimedia Commons semaphore drawings"
+   ]
+  },
+  "N": {
+   "arms": [
+    225,
+    135
+   ],
+   "verified_by": [
+    "Lang 2023 (KIT)",
+    "ANBG semaphore page",
+    "Wikimedia Commons semaphore drawings"
+   ]
+  },
+  "O": {
+   "arms": [
+    270,
+    315
+   ],
+   "verified_by": [
+    "Lang 2023 (KIT)",
+    "ANBG semaphore page",
+    "Wikimedia Commons semaphore drawings"
+   ],
+   "note": "both arms are on the same side of the picture; which arm is in which slot follows the ANBG text (signaller's right arm first); the unordered pair is what all sources agree on"
+  },
+  "P": {
+   "arms": [
+    270,
+    0
+   ],
+   "verified_by": [
+    "Lang 2023 (KIT)",
+    "ANBG semaphore page",
+    "Wikimedia Commons semaphore drawings"
+   ]
+  },
+  "Q": {
+   "arms": [
+    270,
+    45
+   ],
+   "verified_by": [
+    "Lang 2023 (KIT)",
+    "ANBG semaphore page",
+    "Wikimedia Commons semaphore drawings"
+   ]
+  },
+  "R": {
+   "arms": [
+    270,
+    90
+   ],
+   "verified_by": [
+    "Lang 2023 (KIT)",
+    "ANBG semaphore page",
+    "Wikimedia Commons semaphore drawings"
+   ]
+  },
+  "S": {
+   "arms": [
+    270,
+    135
+   ],
+   "verified_by": [
+    "Lang 2023 (KIT)",
+    "ANBG semaphore page",
+    "Wikimedia Commons semaphore drawings"
+   ]
+  },
+  "T": {
+   "arms": [
+    315,
+    0
+   ],
+   "verified_by": [
+    "Lang 2023 (KIT)",
+    "ANBG semaphore page",
+    "Wikimedia Commons semaphore drawings"
+   ]
+  },
+  "U": {
+   "arms": [
+    315,
+    45
+   ],
+   "verified_by": [
+    "Lang 2023 (KIT)",
+    "ANBG semaphore page",
+    "Wikimedia Commons semaphore drawings"
+   ]
+  },
+  "V": {
+   "arms": [
+    0,
+    135
+   ],
+   "verified_by": [
+    "Lang 2023 (KIT)",
+    "ANBG semaphore page"
+   ],
+   "note": "Commons drawing not opened for this letter, so two sources only"
+  },
+  "W": {
+   "arms": [
+    45,
+    90
+   ],
+   "verified_by": [
+    "Lang 2023 (KIT)",
+    "ANBG semaphore page"
+   ],
+   "note": "both arms are on the same side of the picture; which arm is in which slot follows the ANBG text (signaller's right arm first); the unordered pair is what all sources agree on; Commons drawing not opened for this letter, so two sources only"
+  },
+  "X": {
+   "arms": [
+    45,
+    135
+   ],
+   "verified_by": [
+    "Lang 2023 (KIT)",
+    "ANBG semaphore page"
+   ],
+   "note": "both arms are on the same side of the picture; which arm is in which slot follows the ANBG text (signaller's right arm first); the unordered pair is what all sources agree on; Commons drawing not opened for this letter, so two sources only"
+  },
+  "Y": {
+   "arms": [
+    315,
+    90
+   ],
+   "verified_by": [
+    "Lang 2023 (KIT)",
+    "ANBG semaphore page"
+   ],
+   "note": "Commons drawing not opened for this letter, so two sources only"
+  },
+  "Z": {
+   "arms": [
+    135,
+    90
+   ],
+   "verified_by": [
+    "Lang 2023 (KIT)",
+    "ANBG semaphore page"
+   ],
+   "note": "both arms are on the same side of the picture; which arm is in which slot follows the ANBG text (signaller's right arm first); the unordered pair is what all sources agree on; Commons drawing not opened for this letter, so two sources only"
+  }
+ },
+ "digits": {
+  "rule": "After the numerals sign, 1-9 reuse the signs of A-I and 0 reuses K; J is not a digit, it is the letters sign",
+  "map": {
+   "A": "1",
+   "B": "2",
+   "C": "3",
+   "D": "4",
+   "E": "5",
+   "F": "6",
+   "G": "7",
+   "H": "8",
+   "I": "9",
+   "K": "0"
+  }
+ },
+ "specials": {
+  "rest_space": {
+   "arms": [
+    180,
+    180
+   ],
+   "verified_by": [
+    "Lang 2023 (KIT)"
+   ],
+   "note": "both arms down; also used as word space; only one numeric source, ANBG does not describe it"
+  },
+  "letters_shift": {
+   "arms": [
+    0,
+    90
+   ],
+   "same_as": "J",
+   "verified_by": [
+    "Lang 2023 (KIT)",
+    "ANBG semaphore page",
+    "Flag semaphore article caption"
+   ]
+  },
+  "numerals_shift": {
+   "arms": [
+    0,
+    45
+   ],
+   "verified_by": [
+    "Lang 2023 (KIT)",
+    "ANBG semaphore page"
+   ]
+  },
+  "annul": {
+   "arms": [
+    315,
+    135
+   ],
+   "meaning": "disregard the previous signal",
+   "verified_by": [
+    "Lang 2023 (KIT)",
+    "ANBG semaphore page"
+   ]
+  },
+  "error": {
+   "arms": null,
+   "verified_by": [
+    "ANBG semaphore page"
+   ],
+   "note": "uncertain: ANBG describes error as both arms raised and lowered together (a movement, no fixed pair); the Wikipedia caption mentions E sent repeatedly; a separate error/attention drawing exists but was not opened"
+  }
+ },
+ "disagreements": [
+  {
+   "item": "I",
+   "sources": "ANBG text says: left arm across low, right arm up (that equals K); Lang 2023 and the Commons drawing give picture-left 315 and 225 (both arms on the left of the picture)",
+   "resolution": "used 315/225; the ANBG entry reads as a typo for 'right arm high'; two independent sources agree and the pair must differ from K"
+  },
+  {
+   "item": "D",
+   "sources": "ANBG lists both 'LH down RH up' and 'LH up RH down'",
+   "resolution": "same set {0,180}, no conflict"
+  }
+ ],
+ "uncertain": [
+  "error sign geometry",
+  "rest sign has one numeric source only",
+  "letters V-Z: Commons drawings not opened (thumbnail fetches were rate limited), two sources only",
+  "slot order for letters with both arms on one side (H, I, O, W, X, Z) rests on the ANBG text alone"
+ ]
+}
