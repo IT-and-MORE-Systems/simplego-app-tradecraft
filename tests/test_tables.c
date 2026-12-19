@@ -96,7 +96,7 @@ static void ground(void)
         if (sscanf(line, "%79s %15s %63s", id, set, kw) != 3) { CHECK(0); continue; }
         const tc_ground_t *g = NULL;
         for (size_t i = 0; i < tc_ground_count; i++) if (strcmp(tc_ground[i].id, id) == 0) g = &tc_ground[i];
-        char name[128];
+        char name[256];
         snprintf(name, sizeof name, "%s is in the table", id);
         ROW_BOOL(name, true, g != NULL);
         if (!g) continue;
