@@ -18,7 +18,11 @@ add_library(tc_core STATIC
     core/src/tc_tap.c
     core/src/tc_morse.c
     core/src/tc_alpine.c
-    core/src/tc_tables.c)
+    core/src/tc_tables.c
+    core/src/tc_texts.c
+    core/src/tc_i18n.c
+    core/src/tc_phrases.c
+    core/src/tc_app.c)
 target_include_directories(tc_core PUBLIC core/include)
 if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang")
     target_compile_options(tc_core PRIVATE -Wall -Wextra -Wshadow -Wconversion -Wno-sign-conversion -Werror)
@@ -30,7 +34,7 @@ if(TC_BUILD_TESTS)
         tests/test_main.c tests/test_util.c
         tests/test_hex.c tests/test_hex_player.c tests/test_tap.c
         tests/test_morse.c tests/test_morse_practice.c tests/test_alpine.c
-        tests/test_flash.c tests/test_stubs.c)
+        tests/test_flash.c tests/test_tables.c tests/test_i18n.c tests/test_app.c)
     target_link_libraries(tc_tests PRIVATE tc_core)
     target_compile_definitions(tc_tests PRIVATE __USE_MINGW_ANSI_STDIO=1
         TC_VECTOR_DIR="${CMAKE_CURRENT_SOURCE_DIR}/tests/vectors")
@@ -38,4 +42,9 @@ if(TC_BUILD_TESTS)
         target_compile_options(tc_tests PRIVATE -Wall -Wextra)
     endif()
     add_test(NAME core COMMAND tc_tests --table ${CMAKE_BINARY_DIR}/test-table.md)
+endif()
+
+if(TC_BUILD_UI)
+    add_subdirectory(ui)
+    add_subdirectory(ports/pc)
 endif()

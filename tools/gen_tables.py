@@ -13,6 +13,8 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, 'data')
 OUT = os.path.join(ROOT, 'core', 'src', 'tc_tables.c')
+OUT_TEXTS_C = os.path.join(ROOT, 'core', 'src', 'tc_texts.c')
+OUT_TEXTS_H = os.path.join(ROOT, 'core', 'include', 'tc_texts.h')
 
 
 def load(name):
@@ -55,19 +57,150 @@ def gen():
         w('    {0x%04X, %s},  /* %s */' % (ord(e['c']), cstr(e['code']), e['c'].encode('unicode_escape').decode()))
     w('};')
     w('const size_t tc_morse_count = %d;\n' % len(m['entries']))
+
+    ph = load('phrases.json')
+    ids = ph['phrase_ids']
+    w('#include "tc_phrases.h"\n')
+    w('const char *const tc_phrase_ids[TC_PHRASE_COUNT] = {')
+    for i in ids:
+        w('    %s,' % cstr(i))
+    w('};\n')
+    script_enum = {'Latin': 'LATIN', 'Greek': 'GREEK', 'Cyrillic': 'CYRILLIC', 'Arabic': 'ARABIC',
+                   'Hebrew': 'HEBREW', 'Han': 'HAN', 'Japanese': 'JAPANESE', 'Hangul': 'HANGUL',
+                   'Devanagari': 'DEVANAGARI', 'Thai': 'THAI'}
+    w('const tc_plang_t tc_plangs[] = {')
+    for l in ph['languages']:
+        assert [k for k in ids if k not in l['phrases']] == [], l['code']
+        w('    { %s, %s, %s, %s,' % (cstr(l['code']), cstr(l['name_en']), cstr(l['name_de']), cstr(l['name_native'])))
+        w('      TC_SCRIPT_%s, %s, %s, %s,' % (script_enum[l['script']], 'true' if l['dir'] == 'rtl' else 'false',
+                                             'true' if l.get('native_speaker_checked') else 'false', cstr(l['confidence'])))
+        w('      { %s },' % ', '.join(cstr(l['phrases'][k]) for k in ids))
+        rom = l.get('romanisation')
+        w('      { %s } },' % (', '.join(cstr(rom[k]) if rom and rom.get(k) else 'NULL' for k in ids)))
+    w('};')
+    w('const size_t tc_plang_total = %d;\n' % len(ph['languages']))
+
+    rw = load('radio_words.json')
+    w('const tc_spell_t tc_spell_letters[] = {')
+    for e in rw['spelling_alphabet']['letters']:
+        w('    {%s, %s, %s},' % ("'%s'" % e['letter'], cstr(e['word']), cstr(e['pronunciation'])))
+    w('};')
+    w('const size_t tc_spell_letter_count = %d;' % len(rw['spelling_alphabet']['letters']))
+    w('const tc_digit_t tc_spell_digits[] = {')
+    for e in rw['digits']['items']:
+        w('    {%s, %s, %s},' % ("'%s'" % e['digit'], cstr(e['written_form']), cstr(e['icao_pronunciation'])))
+    w('};')
+    w('const size_t tc_spell_digit_count = %d;\n' % len(rw['digits']['items']))
+
+    uc = load('ui_content.json')
+    known = {p['word'] for p in rw['procedure_words']}
+    kinds = {'icao': 'TC_WORD_ICAO', 'itu': 'TC_WORD_ITU', 'common': 'TC_WORD_COMMON', 'avoid': 'TC_WORD_AVOID'}
+    w('const tc_radio_word_t tc_radio_words[] = {')
+    for e in uc['radio_words']:
+        assert e['key'] in known, 'radio word not in the research data: ' + e['key']
+        w('    {%s, %s, %s, %s},' % (cstr(e['word']), kinds[e['kind']], cstr(e['en']), cstr(e['de'])))
+    w('};')
+    w('const size_t tc_radio_word_count = %d;\n' % len(uc['radio_words']))
+
+    ga = load('ground_air.json')
+    items = []
+    # field-manual symbols that repeat an ICAO symbol are not listed twice; two glyphs
+    # that only one source shows are not shown (a wrong symbol is worse than none)
+    skip = {'fm_arrow_proceeding_this_direction', 'fm_n_no', 'fm_y_yes',
+            'fm_split_bar_require_signal_lamp_radio', 'fm_corners_aircraft_seriously_damaged'}
+    for s in ga['symbols']:
+        if s['id'] in skip:
+            continue
+        items.append((s['id'], 0 if s['set'] == 'icao' else 1, s['strokes'], len(s['verified_by'])))
+    for s in ga['rescue_unit_symbols']['items']:
+        if not s.get('strokes'):
+            continue          # the research found no glyph for it: not shown
+        items.append((s['id'], 2, s['strokes'], len(s['verified_by'])))
+    polys = []
+    w('/* polylines of the ground symbols */')
+    for i, (gid, st, strokes, n) in enumerate(items):
+        flat = []
+        for line in strokes:
+            for x, y in line:
+                assert 0 <= x <= 100 and 0 <= y <= 100
+                flat += [x, y]
+            flat += [-1, 0]
+        flat += [-2, 0]
+        w('static const int8_t gnd_poly_%d[] = {%s};' % (i, ', '.join(str(v) for v in flat)))
+    w('const tc_ground_t tc_ground[] = {')
+    setn = ['TC_GND_ICAO', 'TC_GND_FIELD_MANUAL', 'TC_GND_RESCUERS']
+    for i, (gid, st, strokes, n) in enumerate(items):
+        c = uc['ground'][gid]
+        o = lambda k: cstr(c[k]) if k in c else 'NULL'
+        w('    {%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, gnd_poly_%d, %d},' % (
+            cstr(gid), setn[st], cstr(c['label_en']), cstr(c['label_de']), cstr(c['en']), cstr(c['de']),
+            o('lay_en'), o('lay_de'), o('conf_en'), o('conf_de'), i, n))
+    extra = set(uc['ground']) - {i[0] for i in items}
+    assert not extra, 'ui_content has ground ids without data: %s' % extra
+    w('};')
+    w('const size_t tc_ground_count = %d;\n' % len(items))
+
+    bs = load('body_signals.json')
+    bymap = {b['id']: b for b in bs['survivor_to_aircraft']}
+    body_ids = [k for k in uc['body'] if not k.startswith('aircraft_')]
+    w('const tc_body_t tc_body[] = {')
+    for k in body_ids:
+        b = bymap[k]
+        assert b['drawable'] and b['figure']['left_arm'] is not None, k
+        c = uc['body'][k]
+        w('    {%s, %s, %s, %s, %s, %s, %s, %d, %d},' % (cstr(k), cstr(c['label_en']), cstr(c['label_de']), cstr(c['en']),
+            cstr(c['de']), cstr(c['motion_en']), cstr(c['motion_de']), b['figure']['left_arm'], b['figure']['right_arm']))
+    w('};')
+    w('const size_t tc_body_count = %d;' % len(body_ids))
+    air = {a['id'] for a in bs['aircraft_to_survivor']}
+    rep = [k for k in uc['body'] if k.startswith('aircraft_')]
+    for k in rep:
+        assert k in air, k
+    w('const tc_aircraft_reply_t tc_aircraft_replies[] = {')
+    for k in rep:
+        w('    {%s, %s, %s},' % (cstr(k), cstr(uc['body'][k]['en']), cstr(uc['body'][k]['de'])))
+    w('};')
+    w('const size_t tc_aircraft_reply_count = %d;\n' % len(rep))
     return '\n'.join(L) + '\n'
 
 
+def gen_texts():
+    t = load('ui_texts.json')['texts']
+    keys = [x['key'] for x in t]
+    assert len(set(keys)) == len(keys), 'duplicate text key'
+    h = ['/* GENERATED by tools/gen_tables.py from data/ui_texts.json: do not edit.',
+         ' * SPDX-License-Identifier: AGPL-3.0-only */', '#ifndef TC_TEXTS_H', '#define TC_TEXTS_H', '',
+         'typedef enum {']
+    for k in keys:
+        h.append('    TC_T_%s,' % k.upper())
+    h += ['    TC_T_COUNT', '} tc_text_id_t;', '', '#endif', '']
+    c = ['/* GENERATED by tools/gen_tables.py from data/ui_texts.json: do not edit.',
+         ' * SPDX-License-Identifier: AGPL-3.0-only */', '', '#include "tc_i18n.h"', '',
+         'const tc_text_row_t tc_text_rows[TC_T_COUNT] = {']
+    for x in t:
+        c.append('    [TC_T_%s] = {%s, %s, %s},' % (x['key'].upper(), cstr(x['key']), cstr(x['en']), cstr(x['de'])))
+    c += ['};', '']
+    return '\n'.join(h), '\n'.join(c)
+
+
+def outputs():
+    th, tcc = gen_texts()
+    return [(OUT, gen()), (OUT_TEXTS_H, th), (OUT_TEXTS_C, tcc)]
+
+
 def main():
-    text = gen()
+    outs = outputs()
     if '--check' in sys.argv:
-        with open(OUT, encoding='utf-8', newline='') as f:
-            if f.read() != text:
-                print('core/src/tc_tables.c is stale: run tools/gen_tables.py', file=sys.stderr)
-                return 1
-        return 0
-    with open(OUT, 'w', encoding='utf-8', newline='\n') as f:
-        f.write(text)
+        bad = 0
+        for path, text in outs:
+            with open(path, encoding='utf-8', newline='') as f:
+                if f.read() != text:
+                    print('%s is stale: run tools/gen_tables.py' % os.path.relpath(path, ROOT), file=sys.stderr)
+                    bad = 1
+        return bad
+    for path, text in outs:
+        with open(path, 'w', encoding='utf-8', newline='\n') as f:
+            f.write(text)
     return 0
 
 
