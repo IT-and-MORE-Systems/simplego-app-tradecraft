@@ -22,6 +22,7 @@ add_library(tc_core STATIC
     core/src/tc_texts.c
     core/src/tc_i18n.c
     core/src/tc_phrases.c
+    core/src/tc_flags.c
     core/src/tc_app.c)
 target_include_directories(tc_core PUBLIC core/include)
 if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang")

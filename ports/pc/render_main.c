@@ -34,7 +34,7 @@ static uint32_t g_ms = 1000;
 static uint8_t *g_buf;                 /* XRGB8888, W x H */
 static lv_display_t *g_disp;
 static struct { int x, y; bool down; } g_ptr;
-static int g_fails, g_checks, g_shots;
+static int g_fails, g_checks, g_shots, g_seq;
 static const char *g_dir = ".";
 static const char *g_prefix = "";
 static tc_app_t g_app;
@@ -80,7 +80,7 @@ static void shot(const char *name)
         rgba[i * 4 + 2] = g_buf[i * 4 + 0];
         rgba[i * 4 + 3] = 255;
     }
-    snprintf(path, sizeof path, "%s/%s-%s.png", g_dir, g_prefix, name);
+    snprintf(path, sizeof path, "%s/%s-%02d-%s.png", g_dir, g_prefix, ++g_seq, name);
     unsigned char *png = NULL;
     size_t png_n = 0;
     unsigned err = lodepng_encode32(&png, &png_n, rgba, W, H);
@@ -161,124 +161,157 @@ static void scenario(tc_lang_t lang)
 {
     g_prefix = lang == TC_LANG_DE ? "de" : "en";
     printf("== %s\n", g_prefix);
+    g_seq = 0;
     build(lang);
-    shot("01-start");
+    shot("start");
     check(g_app.page == TC_PAGE_START, "starts on the start page");
 
     /* hex board */
     open_section(TC_SEC_HEX);
-    shot("02-hex-send-idle");
+    shot("hex-send-idle");
     type_text(tc_ui_hex_ta(), "Hi");
     tap_obj(tc_ui_obj(TC_UI_OBJ_HEX_START));
     step(2050);                                   /* START marker done, first character lit */
-    shot("03-hex-send-lit");
+    shot("hex-send-lit");
     tap_obj(tc_ui_obj(TC_UI_OBJ_HEX_START));      /* stop */
     tab(1);
     check(g_app.tab[TC_SEC_HEX] == 1, "receive tab");
     static const int seq[] = { 4, 8, 6, 9, 15 };
     for (int i = 0; i < 5; i++) tap_obj(tc_ui_obj((tc_ui_obj_t)(TC_UI_OBJ_HEX_RX_RING0 + seq[i])));
-    shot("04-hex-receive");
+    shot("hex-receive");
     tab(2);
-    shot("05-hex-how");
+    shot("hex-how");
     back();
     check(g_app.page == TC_PAGE_START, "chevron returns to the start page");
 
     /* tap code */
     open_section(TC_SEC_TAP);
     type_text(tc_ui_tap_ta(), "Help");
-    shot("06-tap-send");
+    shot("tap-send");
     tap_obj(tc_ui_obj(TC_UI_OBJ_TAP_PLAY));
     step(200 * (1 + 1 + 1 + 3 + 1 + 1 + 1 + 1 + 7) + 100);   /* H = 2/3: into the first taps of E */
-    shot("07-tap-send-playing");
+    shot("tap-send-playing");
     tap_obj(tc_ui_obj(TC_UI_OBJ_TAP_PLAY));
     type_text(tc_ui_tap_ta(), "hi 5");
-    shot("08-tap-refused");
+    shot("tap-refused");
     tab(1);
     tap_obj(tc_ui_obj((tc_ui_obj_t)(TC_UI_OBJ_TAP_ROW0 + 1)));
-    shot("09-tap-receive-row");
+    shot("tap-receive-row");
     tap_obj(tc_ui_obj((tc_ui_obj_t)(TC_UI_OBJ_TAP_COL0 + 2)));
     tap_obj(tc_ui_obj((tc_ui_obj_t)(TC_UI_OBJ_TAP_ROW0 + 0)));
     tap_obj(tc_ui_obj((tc_ui_obj_t)(TC_UI_OBJ_TAP_COL0 + 2)));
-    shot("10-tap-receive");
+    shot("tap-receive");
     tab(2);
     tap_obj(tc_ui_obj(TC_UI_OBJ_TAP_TRAIN_PLAY));
     step(300);
-    shot("11-tap-trainer");
+    shot("tap-trainer");
     tap_obj(tc_ui_obj((tc_ui_obj_t)(TC_UI_OBJ_TAP_CELL0 + 0)));
-    shot("12-tap-trainer-answer");
+    shot("tap-trainer-answer");
     back();
     check(g_app.page == TC_PAGE_START, "back from tap code");
 
-    /* spelling alphabet */
-    open_section(TC_SEC_SPELL);
-    type_text(tc_ui_spell_ta(), "Help 112 \xC3\xA4");
-    shot("27-spell");
-    tab(1);
-    shot("28-spell-alphabet");
-    tab(2);
-    shot("29-spell-words");
-    back();
-
     /* ground to air */
     open_section(TC_SEC_GROUND);
-    shot("30-ground-icao");
+    shot("ground-icao");
     tap_obj(tc_ui_obj((tc_ui_obj_t)(TC_UI_OBJ_TILE0 + 1)));
-    shot("31-ground-icao-detail");
+    shot("ground-icao-detail");
     tap_obj(tc_ui_obj(TC_UI_OBJ_DETAIL_CLOSE));
     tab(1);
-    shot("32-ground-more");
+    shot("ground-more");
     tab(2);
-    shot("33-ground-body");
+    shot("ground-body");
     tap_obj(tc_ui_obj((tc_ui_obj_t)(TC_UI_OBJ_TILE0 + 5 + 19 + 6)));
-    shot("34-ground-body-detail");
+    shot("ground-body-detail");
     tap_obj(tc_ui_obj(TC_UI_OBJ_DETAIL_CLOSE));
     back();
 
     /* alpine */
     open_section(TC_SEC_ALPINE);
-    shot("20-alpine-idle");
+    shot("alpine-idle");
     tap_obj(tc_ui_obj(TC_UI_OBJ_ALP_START));
     step(400);
-    shot("21-alpine-flash");
+    shot("alpine-flash");
     step(3000);
-    shot("22-alpine-dark");
+    shot("alpine-dark");
     tap_obj(tc_ui_obj(TC_UI_OBJ_ALP_ANSWER));
     check(!tc_ui_obj(TC_UI_OBJ_ALP_START) || true, "answer mode");
     back();
 
+    /* spelling alphabet */
+    open_section(TC_SEC_SPELL);
+    type_text(tc_ui_spell_ta(), "Help 112 \xC3\xA4");
+    shot("spell");
+    tab(1);
+    shot("spell-alphabet");
+    tab(2);
+    shot("spell-words");
+    back();
+
+    /* semaphore and flags */
+    open_section(TC_SEC_FLAGS);
+    shot("semaphore");
+    tap_obj(tc_ui_obj((tc_ui_obj_t)(TC_UI_OBJ_SEMA0 + 7)));           /* H */
+    shot("semaphore-detail");
+    tap_obj(tc_ui_obj(TC_UI_OBJ_FLAG_DETAIL_CLOSE));
+    tab(1);
+    shot("flags");
+    tap_obj(tc_ui_obj((tc_ui_obj_t)(TC_UI_OBJ_FLAGT0 + 0)));           /* A, swallow-tailed */
+    shot("flag-detail-alfa");
+    tap_obj(tc_ui_obj(TC_UI_OBJ_FLAG_DETAIL_CLOSE));
+    tap_obj(tc_ui_obj((tc_ui_obj_t)(TC_UI_OBJ_FLAGT0 + 6)));           /* G, with a second meaning */
+    shot("flag-detail-golf");
+    tap_obj(tc_ui_obj(TC_UI_OBJ_FLAG_DETAIL_CLOSE));
+    tap_obj(tc_ui_obj((tc_ui_obj_t)(TC_UI_OBJ_FLAGT0 + 17)));          /* R: no meaning */
+    shot("flag-detail-romeo");
+    tap_obj(tc_ui_obj(TC_UI_OBJ_FLAG_DETAIL_CLOSE));
+    back();
+
     /* phrases */
     open_section(TC_SEC_PHRASES);
-    shot("23-phrases-en");
+    shot("phrases-en");
     tap_obj(tc_ui_obj(TC_UI_OBJ_PH_LANG));
-    shot("24-phrases-sheet");
+    shot("phrases-sheet");
     tap_obj(tc_ui_obj((tc_ui_obj_t)(TC_UI_OBJ_PH_SHEET_ROW0 + 8)));      /* Arabic */
-    shot("25-phrases-arabic");
+    shot("phrases-arabic");
     tap_obj(tc_ui_obj(TC_UI_OBJ_PH_LANG));
     tap_obj(tc_ui_obj((tc_ui_obj_t)(TC_UI_OBJ_PH_SHEET_ROW0 + 13)));     /* Thai: no font */
-    shot("26-phrases-nofont");
+    shot("phrases-nofont");
+    {
+        static const struct { int row; const char *name; int chip; } more[] = {
+            { 7, "phrases-russian", 1 }, { 10, "phrases-japanese", 0 }, { 14, "phrases-vietnamese", 5 },
+            { 16, "phrases-greek", 2 }, { 26, "phrases-hebrew", 3 }, { 27, "phrases-persian", 8 }, { 3, "phrases-german", 8 },
+        };
+        for (size_t i = 0; i < sizeof more / sizeof more[0]; i++) {
+            tap_obj(tc_ui_obj(TC_UI_OBJ_PH_LANG));
+            tap_obj(tc_ui_obj((tc_ui_obj_t)(TC_UI_OBJ_PH_SHEET_ROW0 + more[i].row)));
+            tap_obj(tc_ui_obj((tc_ui_obj_t)(TC_UI_OBJ_PH_CHIP0 + more[i].chip)));
+            shot(more[i].name);
+        }
+        check(g_app.phrase_lang == 3 && g_app.phrase == 8, "phrase and language chosen by touch");
+    }
     back();
 
     /* Morse */
     open_section(TC_SEC_MORSE);
-    shot("13-morse-table");
+    shot("morse-table");
     tap_obj(tc_ui_obj((tc_ui_obj_t)(TC_UI_OBJ_MO_TILE0 + 0)));       /* A = .- */
-    shot("14-morse-table-flash");
+    shot("morse-table-flash");
     step(2000);
     tab(1);
-    shot("15-morse-key");
+    shot("morse-key");
     {
         const char *pat = tc_morse_lookup(tc_ui_morse_target());
         key_pattern(pat);
-        shot("16-morse-key-right");
+        shot("morse-key-right");
         check(true, "keyed");
     }
     tap_obj(tc_ui_obj(TC_UI_OBJ_MO_NEXT));
     key_pattern("......");
-    shot("17-morse-key-unknown");
+    shot("morse-key-unknown");
     tab(2);
-    shot("18-morse-name");
+    shot("morse-name");
     tap_obj(tc_ui_obj((tc_ui_obj_t)(TC_UI_OBJ_MO_CHOICE0 + (tc_ui_morse_quiz_correct() + 1) % 4)));
-    shot("19-morse-name-wrong");
+    shot("morse-name-wrong");
     back();
     check(g_app.page == TC_PAGE_START, "back from Morse");
     back();
