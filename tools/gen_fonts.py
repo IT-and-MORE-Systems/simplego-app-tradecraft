@@ -42,7 +42,7 @@ GROUPS = {
 }
 # presentation forms the Arabic shaping of LVGL produces (Forms-B, and the
 # Persian letters of Forms-A), plus the Arabic question mark
-ARABIC_FORMS = list(range(0xFE70, 0xFF00)) + list(range(0xFB56, 0xFB96)) + [0x061F, 0x200C]
+ARABIC_FORMS = list(range(0xFE70, 0xFF00)) + list(range(0xFB50, 0xFC00)) + [0x061F, 0x200C]
 
 
 def run(conv, args):

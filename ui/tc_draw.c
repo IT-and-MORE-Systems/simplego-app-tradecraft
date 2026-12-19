@@ -94,7 +94,7 @@ static void figure_draw(lv_layer_t *layer, const lv_area_t *a, const pic_t *p)
         double ex = sx + L * sin(r), ey = sy - L * cos(r);
         line(layer, sx, sy, ex, ey, p->color, w);
         if (p->flags) {                                      /* a semaphore flag: square, red and yellow */
-            double f = S * 0.30, dx = sin(r), dy = -cos(r), px = -dy, py = dx;
+            double f = S * 0.21, dx = sin(r), dy = -cos(r), px = -dy, py = dx;
             double hx = ex, hy2 = ey, tx = ex + dx * f, ty = ey + dy * f;
             double c1x = hx + px * f / 2, c1y = hy2 + py * f / 2, c2x = hx - px * f / 2, c2y = hy2 - py * f / 2;
             double c3x = tx - px * f / 2, c3y = ty - py * f / 2, c4x = tx + px * f / 2, c4y = ty + py * f / 2;
@@ -156,4 +156,80 @@ lv_obj_t *mk_figure(lv_obj_t *parent, int x, int y, int size, int arm_l, int arm
 {
     pic_t t = { 1, NULL, arm_l, arm_r, color, width, flags };
     return mk_pic(parent, x, y, size, &t);
+}
+
+/* ---- signal flags ------------------------------------------------------------------ */
+
+typedef struct { const tc_flag_t *f; uint32_t notch_bg; } flag_pic_t;
+
+static uint32_t flag_rgb(int c)
+{
+    switch (c) {
+    case TC_COL_RED: return 0xC8102E;
+    case TC_COL_BLUE: return 0x003DA5;
+    case TC_COL_YELLOW: return 0xFFD100;
+    case TC_COL_WHITE: return 0xF5F5F5;
+    default: return 0x101010;
+    }
+}
+
+static void flag_draw(lv_event_t *e)
+{
+    lv_layer_t *layer = lv_event_get_layer(e);
+    lv_obj_t *o = lv_event_get_target_obj(e);
+    const flag_pic_t *fp = lv_obj_get_user_data(o);
+    if (!fp) return;
+    lv_area_t a;
+    lv_obj_get_coords(o, &a);
+    double w = a.x2 - a.x1 + 1, h = a.y2 - a.y1 + 1, sx = w / 300.0, sy = h / 200.0;
+    for (unsigned i = 0; i < fp->f->n_prims; i++) {
+        const tc_prim_t *p = &fp->f->prims[i];
+        uint32_t col = flag_rgb(p->colour);
+        if (p->kind == TC_PRIM_RECT) {
+            lv_draw_rect_dsc_t d;
+            lv_draw_rect_dsc_init(&d);
+            d.bg_color = lv_color_hex(col);
+            d.bg_opa = LV_OPA_COVER;
+            lv_area_t r = { (int32_t)(a.x1 + p->v[0] * sx + 0.5), (int32_t)(a.y1 + p->v[1] * sy + 0.5),
+                            (int32_t)(a.x1 + (p->v[0] + p->v[2]) * sx - 0.5), (int32_t)(a.y1 + (p->v[1] + p->v[3]) * sy - 0.5) };
+            lv_draw_rect(layer, &d, &r);
+        } else if (p->kind == TC_PRIM_CIRCLE) {
+            lv_draw_rect_dsc_t d;
+            lv_draw_rect_dsc_init(&d);
+            d.bg_color = lv_color_hex(col);
+            d.bg_opa = LV_OPA_COVER;
+            d.radius = LV_RADIUS_CIRCLE;
+            double r = p->v[2] * (sx < sy ? sx : sy);
+            lv_area_t ar = { (int32_t)(a.x1 + p->v[0] * sx - r), (int32_t)(a.y1 + p->v[1] * sy - r),
+                             (int32_t)(a.x1 + p->v[0] * sx + r), (int32_t)(a.y1 + p->v[1] * sy + r) };
+            lv_draw_rect(layer, &d, &ar);
+        } else {
+            int pts = p->n / 2;
+            for (int k = 1; k + 1 < pts; k++)            /* fan of triangles: our polygons are convex */
+                tri(layer, a.x1 + p->v[0] * sx, a.y1 + p->v[1] * sy, a.x1 + p->v[2 * k] * sx, a.y1 + p->v[2 * k + 1] * sy,
+                    a.x1 + p->v[2 * k + 2] * sx, a.y1 + p->v[2 * k + 3] * sy, col);
+        }
+    }
+    if (fp->f->swallowtail)
+        tri(layer, a.x1 + 300 * sx + 1, a.y1 - 1, a.x1 + 200 * sx, a.y1 + 100 * sy, a.x1 + 300 * sx + 1, a.y1 + 200 * sy + 1, fp->notch_bg);
+}
+
+static void flag_delete(lv_event_t *e)
+{
+    lv_obj_t *o = lv_event_get_target_obj(e);
+    void *u = lv_obj_get_user_data(o);
+    if (u) lv_free(u);
+    lv_obj_set_user_data(o, NULL);
+}
+
+lv_obj_t *mk_flag(lv_obj_t *parent, int x, int y, int w, int h, const tc_flag_t *f, uint32_t notch_bg)
+{
+    lv_obj_t *o = mk_box(parent, x, y, w, h);
+    flag_pic_t *p = lv_malloc(sizeof(flag_pic_t));
+    p->f = f;
+    p->notch_bg = notch_bg;
+    lv_obj_set_user_data(o, p);
+    lv_obj_add_event_cb(o, flag_draw, LV_EVENT_DRAW_MAIN, NULL);
+    lv_obj_add_event_cb(o, flag_delete, LV_EVENT_DELETE, NULL);
+    return o;
 }

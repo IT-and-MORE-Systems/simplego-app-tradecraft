@@ -12,6 +12,7 @@
 
 #include "tc_fonts.h"
 #include "tc_images.h"
+#include "tc_flags.h"
 #include "tc_tables.h"
 #include "tc_theme.h"
 #include "tc_ui.h"
@@ -40,7 +41,8 @@ typedef struct {
     lv_obj_t *pane[TC_SEC_COUNT][TC_TABS_MAX];
     lv_obj_t *tab[TC_TABS_MAX], *tab_ul;
     lv_obj_t *tab_hit[TC_TABS_MAX];
-    lv_obj_t *detail;                    /* overlay shared by the grids */
+    lv_obj_t *detail;                    /* overlay of the ground section */
+    lv_obj_t *flag_detail;               /* overlay of the flags section */
     lv_obj_t *obj[TC_UI_OBJ_COUNT];
 } tc_ui_t;
 
@@ -71,6 +73,7 @@ void show(lv_obj_t *o, bool on);
 /* tc_draw.c */
 void pattern_set(lv_obj_t *box, const char *code, int unit, int gap, uint32_t color, bool centre);
 lv_obj_t *mk_symbol(lv_obj_t *parent, int x, int y, int size, const int8_t *poly, uint32_t color, int width);
+lv_obj_t *mk_flag(lv_obj_t *parent, int x, int y, int w, int h, const tc_flag_t *f, uint32_t notch_bg);
 lv_obj_t *mk_figure(lv_obj_t *parent, int x, int y, int size, int arm_l, int arm_r, uint32_t color, int width, bool flags);
 
 /* ---- sections: build once, refresh on every change, tick while visible ---- */

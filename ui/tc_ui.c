@@ -384,6 +384,7 @@ void tc_ui_refresh(void)
     show(UI.start, start);
     for (int s = 0; s < TC_SEC_COUNT; s++) show(UI.page[s], s == page);
     if (UI.detail) show(UI.detail, false);
+    if (UI.flag_detail) show(UI.flag_detail, false);
 
     refresh_header();
     refresh_tabs();

@@ -46,8 +46,9 @@ typedef enum {
     TC_UI_OBJ_PH_LANG = TC_UI_OBJ_MO_TILE0 + 36, TC_UI_OBJ_PH_CHIP0,        /* + 15 */
     TC_UI_OBJ_PH_SHEET_ROW0 = TC_UI_OBJ_PH_CHIP0 + 15,                      /* + 30 */
     TC_UI_OBJ_TILE0 = TC_UI_OBJ_PH_SHEET_ROW0 + 30,                          /* generic grid tiles + 40 */
-    TC_UI_OBJ_DETAIL_CLOSE = TC_UI_OBJ_TILE0 + 40,
-    TC_UI_OBJ_COUNT
+    TC_UI_OBJ_DETAIL_CLOSE = TC_UI_OBJ_TILE0 + 40, TC_UI_OBJ_FLAG_DETAIL_CLOSE,
+    TC_UI_OBJ_SEMA0, TC_UI_OBJ_FLAGT0 = TC_UI_OBJ_SEMA0 + 30,      /* semaphore tiles (26 + 3 special), flag tiles (26) */
+    TC_UI_OBJ_COUNT = TC_UI_OBJ_FLAGT0 + 30
 } tc_ui_obj_t;
 lv_obj_t *tc_ui_obj(tc_ui_obj_t which);
 lv_obj_t *tc_ui_hex_ta(void);
