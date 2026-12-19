@@ -1,0 +1,7 @@
+# Ground-to-air code for survivors, ICAO Annex 12 Appendix (typed by hand).
+# <id> <set> <keywords that the English meaning must contain, separated by |>
+icao_v_require_assistance icao help
+icao_x_require_medical_assistance icao medical
+icao_n_no_negative icao No
+icao_y_yes_affirmative icao Yes
+icao_arrow_proceeding_this_direction icao direction

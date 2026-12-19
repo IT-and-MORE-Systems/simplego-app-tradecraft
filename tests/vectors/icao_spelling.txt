@@ -1,0 +1,40 @@
+# ICAO radiotelephony spelling alphabet, official spellings (ICAO Annex 10 Vol II 5.2.1.3,
+# ITU Radio Regulations App. 14): typed by hand, not generated from our tables.
+# Format: <letter> <word>
+A Alfa
+B Bravo
+C Charlie
+D Delta
+E Echo
+F Foxtrot
+G Golf
+H Hotel
+I India
+J Juliett
+K Kilo
+L Lima
+M Mike
+N November
+O Oscar
+P Papa
+Q Quebec
+R Romeo
+S Sierra
+T Tango
+U Uniform
+V Victor
+W Whiskey
+X X-ray
+Y Yankee
+Z Zulu
+# digits as written for speaking in English (ICAO Annex 10 Vol II 5.2.1.4.3.1)
+0 Zero
+1 Wun
+2 Too
+3 Tree
+4 Fower
+5 Fife
+6 Six
+7 Seven
+8 Eight
+9 Niner
