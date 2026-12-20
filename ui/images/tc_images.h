@@ -25,5 +25,14 @@ LV_IMAGE_DECLARE(tc_img_sec_spell); /* 32 x 32 */
 LV_IMAGE_DECLARE(tc_img_sec_tap); /* 32 x 32 */
 LV_IMAGE_DECLARE(tc_img_stop); /* 32 x 32 */
 LV_IMAGE_DECLARE(tc_img_sun); /* 32 x 32 */
+LV_IMAGE_DECLARE(tc_dock_img_chev_l); /* 10 x 18 */
+LV_IMAGE_DECLARE(tc_dock_img_chev_r); /* 10 x 18 */
+LV_IMAGE_DECLARE(tc_dock_img_go_disc); /* 114 x 114 */
+LV_IMAGE_DECLARE(tc_dock_img_go_label); /* 66 x 66 */
+LV_IMAGE_DECLARE(tc_dock_img_handle_l); /* 116 x 92 */
+LV_IMAGE_DECLARE(tc_dock_img_handle_r); /* 116 x 92 */
+LV_IMAGE_DECLARE(tc_dock_img_icon_bell); /* 40 x 40 */
+LV_IMAGE_DECLARE(tc_dock_img_icon_moon); /* 40 x 40 */
+LV_IMAGE_DECLARE(tc_dock_img_sky); /* 480 x 92 */
 
 #endif

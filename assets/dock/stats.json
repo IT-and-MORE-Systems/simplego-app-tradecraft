@@ -1,0 +1,25 @@
+{
+ "go_image": 114,
+ "go_margin": 24,
+ "go_rim_measured": 2.5,
+ "go_word_ink_w": 29.8,
+ "go_word_ink_h": 14.6,
+ "handle_image": [
+  116,
+  92
+ ],
+ "handle_margin": 24,
+ "stars": 28,
+ "stars_per_480x104": 31.7,
+ "share_small_0.7_1.3": 0.75,
+ "share_mid_1.4_2.2": 0.179,
+ "share_big_2.4_3.2": 0.071,
+ "share_white": 0.5,
+ "share_D6E2FF": 0.286,
+ "share_BED2FF": 0.107,
+ "share_FFECC8": 0.107,
+ "alpha_min": 0.45,
+ "alpha_max": 0.95,
+ "size_min": 0.75,
+ "size_max": 2.92
+}

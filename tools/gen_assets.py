@@ -4,6 +4,7 @@
 """Convert the PNG assets into LVGL 9 image descriptors (C arrays).
 
   assets/icons/<n>.png   -> ui/images/tc_img_<n>.c    A8 (tinted at run time)
+  assets/dock/<n>.png    -> ui/images/tc_dock_img_<n>.c  ARGB8888 (the Dock mock, tools/gen_dock.py)
   and ui/images/tc_images.h
 
     python tools/gen_icons.py && python tools/gen_assets.py
@@ -68,6 +69,14 @@ def a8(path):
     return w, h, im[..., 3].astype(np.uint8).tobytes()
 
 
+
+def argb8888(path):
+    im = np.asarray(Image.open(path).convert("RGBA"))
+    h, w, _ = im.shape
+    bgra = im[..., [2, 1, 0, 3]].astype(np.uint8)
+    return w, h, bgra.tobytes()
+
+
 def main():
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     out = os.path.join(root, "ui", "images")
@@ -84,6 +93,18 @@ def main():
             f.write(HEADER.format(src="assets/icons/" + fn))
             f.write(c_array(base, data))
             f.write(dsc(base, "LV_COLOR_FORMAT_A8", w, h, w))
+        names.append((base, w, h))
+
+    dock = os.path.join(root, "assets", "dock")
+    for fn in sorted(os.listdir(dock)) if os.path.isdir(dock) else []:
+        if not fn.endswith(".png"):
+            continue
+        base = "tc_dock_img_" + fn[:-4]
+        w, h, data = argb8888(os.path.join(dock, fn))
+        with open(os.path.join(out, base + ".c"), "w", newline="\n") as f:
+            f.write(HEADER.format(src="assets/dock/" + fn))
+            f.write(c_array(base, data))
+            f.write(dsc(base, "LV_COLOR_FORMAT_ARGB8888", w, h, w * 4))
         names.append((base, w, h))
 
     with open(os.path.join(out, "tc_images.h"), "w", newline="\n") as f:
