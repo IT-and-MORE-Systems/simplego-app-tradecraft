@@ -21,11 +21,15 @@
 #include "lvgl.h"
 
 #include "tc_app.h"
+#include "tc_dock_mock.h"
 #include "tc_theme.h"
 #include "tc_ui.h"
+#include "tc_fonts.h"
 #include "tc_hex.h"
 #include "tc_morse.h"
 #include "tc_phrases.h"
+#include "tc_utf8.h"
+#include "misc/lv_text_ap.h"
 
 #define W TC_SCREEN_W
 #define H TC_SCREEN_H
@@ -157,12 +161,148 @@ static void tab(int t)
 
 static void back(void) { tap_obj(tc_ui_obj(TC_UI_OBJ_CHEVRON)); }
 
+
+/* ---- the Dock mock against the Dock reference ---------------------------------------- */
+static FILE *g_dockmd;
+
+static uint32_t px(int x, int y)
+{
+    const uint8_t *p = g_buf + ((size_t)y * W + (size_t)x) * 4;
+    return ((uint32_t)p[2] << 16) | ((uint32_t)p[1] << 8) | p[0];
+}
+
+static bool near_col(uint32_t a, uint32_t b, int tol)
+{
+    for (int k = 0; k < 24; k += 8) {
+        int d = (int)((a >> k) & 255) - (int)((b >> k) & 255);
+        if (d < 0) d = -d;
+        if (d > tol) return false;
+    }
+    return true;
+}
+
+static void dock_row(const char *name, const char *ref, const char *ours, bool ok)
+{
+    check(ok, name);
+    if (g_dockmd) fprintf(g_dockmd, "| %s | %s | %s | %s |\n", name, ref, ours, ok ? "pass" : "FAIL");
+}
+
+static void dock_checks(void)
+{
+    char path[512], b[64];
+    snprintf(path, sizeof path, "%s/dock-check.md", g_dir);
+    g_dockmd = fopen(path, "w");
+    if (g_dockmd) fputs("| Value | Reference (u = px) | Ours | Result |\n|---|---|---|---|\n", g_dockmd);
+    lv_refr_now(NULL);
+    tc_dock_geo_t g;
+    tc_dock_mock_geometry(&g);
+#define AW(a) ((a).x2 - (a).x1 + 1)
+#define AH(a) ((a).y2 - (a).y1 + 1)
+#define NUM(name, ref, val) do { snprintf(b, sizeof b, "%d", (int)(val)); char r_[16]; snprintf(r_, sizeof r_, "%d", (int)(ref)); dock_row(name, r_, b, (int)(val) == (int)(ref)); } while (0)
+    int top = g.dock.y1;
+    NUM("Dock height", 92, AH(g.dock));
+    NUM("Dock starts under the App area at y", 708, top);
+    NUM("Hairline height", 1, AH(g.hairline));
+    snprintf(b, sizeof b, "#%06X", px(20, top));
+    dock_row("Hairline colour", "#1E1E21", b, near_col(px(20, top), 0x1E1E21, 2));
+    /* the ground: the most common colour in a quiet part of the sky */
+    uint32_t best = 0; int bestn = 0;
+    static uint32_t seen[64]; static int cnt[64]; int ns = 0;
+    for (int y = top + 2; y < top + 90; y++)
+        for (int x = 60; x < 150; x++) {
+            uint32_t c = px(x, y); int k;
+            for (k = 0; k < ns; k++) if (seen[k] == c) break;
+            if (k == ns && ns < 64) { seen[ns] = c; cnt[ns++] = 0; }
+            if (k < 64) { cnt[k]++; if (cnt[k] > bestn) { bestn = cnt[k]; best = c; } }
+        }
+    snprintf(b, sizeof b, "#%06X", best);
+    dock_row("Ground of the sky (most common colour)", "#06070A", b, near_col(best, 0x06070A, 0));
+    NUM("GO diameter", 66, AW(g.go));
+    NUM("GO top inside the Dock", 13, g.go.y1 - top);
+    NUM("GO centre line inside the Dock", 46, (g.go.y1 + g.go.y2 + 1) / 2 - top);
+    NUM("GO centre x", 240, (g.go.x1 + g.go.x2 + 1) / 2);
+    snprintf(b, sizeof b, "#%06X", px(240, g.go.y1 + 1));
+    dock_row("GO rim colour (1 px inside the top edge)", "#D4AF37", b, near_col(px(240, g.go.y1 + 1), 0xD4AF37, 10));
+    snprintf(b, sizeof b, "#%06X", px(240, g.go.y1 + 6));
+    dock_row("GO fill near the top (gradient start #2A2416 fading to #0F0F11)", "dark gold #2A2416 to #0F0F11", b,
+             near_col(px(240, g.go.y1 + 6), 0x2A2416, 0x10) || near_col(px(240, g.go.y1 + 6), 0x1E1B14, 0x12));
+    uint32_t lit = 0; int lit_sum = 0;
+    for (int y = g.go.y1 + 14; y < g.go.y2 - 14; y++)
+        for (int x = g.go.x1 + 14; x < g.go.x2 - 14; x++) {
+            uint32_t c = px(x, y); int sm = (int)(c & 255) + (int)((c >> 8) & 255) + (int)((c >> 16) & 255);
+            if (sm > lit_sum) { lit_sum = sm; lit = c; }
+        }
+    snprintf(b, sizeof b, "#%06X", lit);
+    dock_row("GO word, brightest pixel", "#FFF3C4", b, near_col(lit, 0xFFF3C4, 24));
+    for (int i = 0; i < 6; i++) {
+        char nm[96], rf[32];
+        snprintf(nm, sizeof nm, "Chevron %d: size", i + 1);
+        snprintf(b, sizeof b, "%d x %d", AW(g.chev[i]), AH(g.chev[i]));
+        dock_row(nm, "10 x 18", b, AW(g.chev[i]) == 10 && AH(g.chev[i]) == 18);
+        static const int want_top[1] = { 37 };
+        snprintf(nm, sizeof nm, "Chevron %d: top / centre line", i + 1);
+        snprintf(b, sizeof b, "%d / %d", g.chev[i].y1 - top, (g.chev[i].y1 + g.chev[i].y2 + 1) / 2 - top);
+        dock_row(nm, "37 / 46", b, g.chev[i].y1 - top == want_top[0] && (g.chev[i].y1 + g.chev[i].y2 + 1) / 2 - top == 46);
+        static const int want_opa[6] = { 51, 115, 204, 204, 115, 51 };
+        snprintf(nm, sizeof nm, "Chevron %d: opacity (of 255)", i + 1);
+        snprintf(rf, sizeof rf, "%d", want_opa[i]);
+        snprintf(b, sizeof b, "%d", g.chev_opa[i]);
+        dock_row(nm, rf, b, g.chev_opa[i] == want_opa[i]);
+    }
+    NUM("Gap between the left chevrons and GO", 10, g.go.x1 - 1 - g.chev[2].x2);
+    NUM("Gap between GO and the right chevrons", 10, g.chev[3].x1 - 1 - g.go.x2);
+    NUM("Chevron step", 12, g.chev[1].x1 - g.chev[0].x1);
+    for (int s = 0; s < 2; s++) {
+        const char *side = s ? "right" : "left";
+        char nm[96];
+        snprintf(nm, sizeof nm, "Handle (%s): box size", side);
+        snprintf(b, sizeof b, "%d x %d", AW(g.handle[s]), AH(g.handle[s]));
+        dock_row(nm, "68 x 44", b, AW(g.handle[s]) == 68 && AH(g.handle[s]) == 44);
+        snprintf(nm, sizeof nm, "Handle (%s): visible on the screen", side);
+        int vis = s ? W - g.handle[s].x1 : g.handle[s].x2 + 1;
+        snprintf(b, sizeof b, "%d", vis);
+        dock_row(nm, "42", b, vis == 42);
+        snprintf(nm, sizeof nm, "Handle (%s): top / centre line", side);
+        snprintf(b, sizeof b, "%d / %d", g.handle[s].y1 - top, (g.handle[s].y1 + g.handle[s].y2 + 1) / 2 - top);
+        dock_row(nm, "24 / 46", b, g.handle[s].y1 - top == 24 && (g.handle[s].y1 + g.handle[s].y2 + 1) / 2 - top == 46);
+        snprintf(nm, sizeof nm, "Icon (%s): glyph box", side);
+        snprintf(b, sizeof b, "%d x %d", AW(g.icon[s]), AH(g.icon[s]));
+        dock_row(nm, "24 x 24", b, AW(g.icon[s]) == 24 && AH(g.icon[s]) == 24);
+        snprintf(nm, sizeof nm, "Icon (%s): centre from the box's inner edge", side);
+        int cx = (g.icon[s].x1 + g.icon[s].x2 + 1) / 2;
+        int from = s ? cx - g.handle[s].x1 : g.handle[s].x2 + 1 - cx;
+        snprintf(b, sizeof b, "%d", from);
+        dock_row(nm, "25", b, from == 25);
+        snprintf(nm, sizeof nm, "Icon (%s): on the centre line 46", side);
+        snprintf(b, sizeof b, "%d", (g.icon[s].y1 + g.icon[s].y2 + 1) / 2 - top);
+        dock_row(nm, "46", b, (g.icon[s].y1 + g.icon[s].y2 + 1) / 2 - top == 46);
+    }
+    int hx = g.handle[1].x1 + 1, hy = (g.handle[1].y1 + g.handle[1].y2) / 2;
+    snprintf(b, sizeof b, "#%06X", px(hx, hy));
+    dock_row("Handle border colour (2 u, gold)", "#D4AF37", b, near_col(px(hx, hy), 0xD4AF37, 10));
+    snprintf(b, sizeof b, "#%06X", px(g.handle[1].x1 + 22, g.handle[1].y1 + 3));
+    dock_row("Handle fill at the top", "#2A2416", b, near_col(px(g.handle[1].x1 + 22, g.handle[1].y1 + 3), 0x2A2416, 8));
+    snprintf(b, sizeof b, "#%06X", px(g.handle[1].x1 + 22, g.handle[1].y2 - 3));
+    dock_row("Handle fill at the bottom", "#14120C", b, near_col(px(g.handle[1].x1 + 22, g.handle[1].y2 - 3), 0x14120C, 8));
+    uint32_t ic = 0; int ic_sum = 0;
+    for (int y = g.icon[1].y1; y <= g.icon[1].y2; y++)
+        for (int x = g.icon[1].x1; x <= g.icon[1].x2; x++) {
+            uint32_t c = px(x, y); int sm = (int)(c & 255) + (int)((c >> 8) & 255) + (int)((c >> 16) & 255);
+            if (sm > ic_sum) { ic_sum = sm; ic = c; }
+        }
+    snprintf(b, sizeof b, "#%06X", ic);
+    dock_row("Icon colour (brightest pixel of the moon)", "#FFF3C4", b, near_col(ic, 0xFFF3C4, 24));
+    if (g_dockmd) fclose(g_dockmd);
+    g_dockmd = NULL;
+}
+
 static void scenario(tc_lang_t lang)
 {
     g_prefix = lang == TC_LANG_DE ? "de" : "en";
     printf("== %s\n", g_prefix);
     g_seq = 0;
     build(lang);
+    if (lang == TC_LANG_EN) dock_checks();
     shot("start");
     check(g_app.page == TC_PAGE_START, "starts on the start page");
 
@@ -318,8 +458,89 @@ static void scenario(tc_lang_t lang)
     check(g_closed == 1, "chevron on the start page closes the App");
 }
 
+/* the characters LVGL really draws for the Arabic-script languages: the contextual forms
+ * that its shaper produces. tools/gen_fonts.py keeps exactly these in the Arabic fonts. */
+static int arabic_forms(const char *out_path)
+{
+    lv_init();
+    static uint32_t set[1024];
+    int n = 0;
+    for (size_t i = 0; i < tc_phrase_lang_count(); i++) {
+        const tc_plang_t *L = tc_phrase_lang(i);
+        if (L->script != TC_SCRIPT_ARABIC) continue;
+        const char *texts[TC_PHRASE_COUNT + 1];
+        for (int k = 0; k < TC_PHRASE_COUNT; k++) texts[k] = L->phrase[k];
+        texts[TC_PHRASE_COUNT] = L->name_native;
+        for (int k = 0; k <= TC_PHRASE_COUNT; k++) {
+            size_t need = lv_text_ap_strlen(texts[k]);
+            char *shaped = malloc(need + 8);
+            lv_text_ap_proc(texts[k], shaped);
+            size_t pos = 0, len = strlen(shaped);
+            uint32_t cp;
+            while (pos < len && tc_utf8_next(shaped, len, &pos, &cp) == TC_U8_OK) {
+                int j;
+                for (j = 0; j < n; j++) if (set[j] == cp) break;
+                if (j == n && n < 1024) set[n++] = cp;
+            }
+            free(shaped);
+        }
+    }
+    for (int a = 0; a < n; a++)
+        for (int b = a + 1; b < n; b++)
+            if (set[b] < set[a]) { uint32_t t = set[a]; set[a] = set[b]; set[b] = t; }
+    FILE *f = fopen(out_path, "w");
+    if (!f) return 1;
+    fprintf(f, "# Code points that LVGL 9.6.0 draws for Arabic and Persian (after its shaping of every phrase\n"
+               "# and language name). Made by: tc_render --arabic-forms FILE. Used by tools/gen_fonts.py.\n");
+    for (int i = 0; i < n; i++) fprintf(f, "%04X\n", (unsigned)set[i]);
+    fclose(f);
+    printf("%d code points\n", n);
+    return 0;
+}
+
+/* every character of every phrase and language name that the build can show must have a glyph */
+static void font_coverage(void)
+{
+    g_prefix = "fonts";
+    int missing = 0, checked = 0;
+    for (size_t i = 0; i < tc_phrase_lang_count(); i++) {
+        const tc_plang_t *L = tc_phrase_lang(i);
+        const lv_font_t *f44 = NULL, *f22 = NULL;
+        switch (L->script) {
+        case TC_SCRIPT_LATIN: case TC_SCRIPT_GREEK: case TC_SCRIPT_CYRILLIC: f44 = &tc_font_phr_latin_44; f22 = &tc_font_phr_latin_22; break;
+        case TC_SCRIPT_ARABIC: f44 = &tc_font_phr_arabic_44; f22 = &tc_font_phr_arabic_22; break;
+        case TC_SCRIPT_HEBREW: f44 = &tc_font_phr_hebrew_44; f22 = &tc_font_phr_hebrew_22; break;
+        case TC_SCRIPT_JAPANESE: f44 = &tc_font_phr_japanese_44; f22 = &tc_font_phr_japanese_22; break;
+        default: break;
+        }
+        if (!f44) continue;                                  /* no font in this build: the screen says so */
+        for (int k = 0; k <= TC_PHRASE_COUNT; k++) {
+            const char *t = k < TC_PHRASE_COUNT ? L->phrase[k] : L->name_native;
+            const lv_font_t *f = k < TC_PHRASE_COUNT ? f44 : f22;
+            char *shaped = NULL;
+            if (L->script == TC_SCRIPT_ARABIC) {
+                shaped = malloc(lv_text_ap_strlen(t) + 8);
+                lv_text_ap_proc(t, shaped);
+                t = shaped;
+            }
+            size_t pos = 0, len = strlen(t);
+            uint32_t cp;
+            while (pos < len && tc_utf8_next(t, len, &pos, &cp) == TC_U8_OK) {
+                if (cp == ' ' || cp == 0x200C || cp == 0xA0) continue;
+                lv_font_glyph_dsc_t d;
+                checked++;
+                if (!lv_font_get_glyph_dsc(f, &d, cp, 0)) { missing++; printf("  missing glyph U+%04X in %s phrase %d\n", (unsigned)cp, L->code, k); }
+            }
+            free(shaped);
+        }
+    }
+    check(checked > 1000, "font coverage: characters checked");
+    check(missing == 0, "font coverage: every character of every phrase and name has a glyph");
+}
+
 int main(int argc, char **argv)
 {
+    if (argc > 2 && strcmp(argv[1], "--arabic-forms") == 0) return arabic_forms(argv[2]);
     if (argc > 1) g_dir = argv[1];
 #ifdef _WIN32
     _mkdir(g_dir);
@@ -342,6 +563,7 @@ int main(int argc, char **argv)
     scenario(TC_LANG_EN);
     scenario(TC_LANG_DE);
 
+    font_coverage();
     printf("%d checks, %d failed, %d pictures\n", g_checks, g_fails, g_shots);
     return g_fails ? 1 : 0;
 }
