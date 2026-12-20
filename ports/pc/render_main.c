@@ -30,6 +30,7 @@
 #include "tc_phrases.h"
 #include "tc_utf8.h"
 #include "misc/lv_text_ap.h"
+#include "misc/lv_bidi_private.h"
 
 #define W TC_SCREEN_W
 #define H TC_SCREEN_H
@@ -409,6 +410,16 @@ static void scenario(tc_lang_t lang)
     /* phrases */
     open_section(TC_SEC_PHRASES);
     shot("phrases-en");
+    {   /* every phrase button label fits its button (no clipped text) in both languages */
+        int clipped = 0;
+        for (int i = 0; i < TC_PHRASE_COUNT; i++) {
+            lv_obj_t *b = tc_ui_obj((tc_ui_obj_t)(TC_UI_OBJ_PH_CHIP0 + i));
+            lv_obj_t *lb = lv_obj_get_child(b, 0);
+            lv_obj_update_layout(lb);
+            if (lv_obj_get_width(lb) > lv_obj_get_width(b) - 12) { clipped++; printf("  chip %d label width %d of %d\n", i, (int)lv_obj_get_width(lb), (int)lv_obj_get_width(b) - 12); }
+        }
+        check(clipped == 0, "phrase buttons: no label wider than its button");
+    }
     tap_obj(tc_ui_obj(TC_UI_OBJ_PH_LANG));
     shot("phrases-sheet");
     tap_obj(tc_ui_obj((tc_ui_obj_t)(TC_UI_OBJ_PH_SHEET_ROW0 + 8)));      /* Arabic */
@@ -538,10 +549,172 @@ static void font_coverage(void)
     check(missing == 0, "font coverage: every character of every phrase and name has a glyph");
 }
 
+/* contact sheets of every phrase card of the right-to-left languages, for looking at the punctuation */
+static void rtl_sheet(const char *dir)
+{
+    g_dir = dir;
+    build(TC_LANG_EN);
+    open_section(TC_SEC_PHRASES);
+    static const char *codes[3] = { "ar", "fa", "he" };
+    for (int c = 0; c < 3; c++) {
+        size_t li = tc_phrase_lang_find(codes[c]);
+        tap_obj(tc_ui_obj(TC_UI_OBJ_PH_LANG));
+        tap_obj(tc_ui_obj((tc_ui_obj_t)(TC_UI_OBJ_PH_SHEET_ROW0 + (int)li)));
+        const int cw = 420, ch = 175;
+        uint32_t *sheet = calloc((size_t)cw * 3 * ch * 5, 4);
+        for (int k = 0; k < TC_PHRASE_COUNT; k++) {
+            tap_obj(tc_ui_obj((tc_ui_obj_t)(TC_UI_OBJ_PH_CHIP0 + k)));
+            lv_refr_now(NULL);
+            for (int y = 0; y < ch; y++)
+                for (int x = 0; x < cw; x++) {
+                    const uint8_t *p = g_buf + ((size_t)(152 + y) * W + (size_t)(30 + x)) * 4;
+                    sheet[((size_t)((k / 3) * ch + y)) * (size_t)(cw * 3) + (size_t)((k % 3) * cw + x)] =
+                        0xFF000000u | ((uint32_t)p[0] << 16) | ((uint32_t)p[1] << 8) | p[2];
+                }
+        }
+        unsigned char *png = NULL; size_t n = 0;
+        uint8_t *rgba = (uint8_t *)sheet;
+        lodepng_encode32(&png, &n, rgba, (unsigned)(cw * 3), (unsigned)(ch * 5));
+        char path[512];
+        snprintf(path, sizeof path, "%s/rtl-%s.png", dir, codes[c]);
+        FILE *f = fopen(path, "wb");
+        if (f) { fwrite(png, 1, n, f); fclose(f); }
+        lv_free(png);
+        free(sheet);
+        printf("wrote %s\n", path);
+    }
+}
+
+/* Right to left text: the visual order of every phrase must be the logical order reversed (our
+ * phrases are pure Arabic, Persian or Hebrew letters, spaces and punctuation), so a final
+ * "!", "?", "." or the gap "..." sits at the LEFT end of the line, as a reader expects. */
+static void reverse_cps(const char *in, char *out)
+{
+    size_t len = strlen(in), pos = 0, n = 0;
+    uint32_t cps[512];
+    uint32_t cp;
+    while (pos < len && n < 512 && tc_utf8_next(in, len, &pos, &cp) == TC_U8_OK) cps[n++] = cp;
+    size_t o = 0;
+    for (size_t i = n; i > 0; i--) o += tc_utf8_encode(cps[i - 1], out + o);
+    out[o] = 0;
+}
+
+static void rtl_punctuation(void)
+{
+    g_prefix = "rtl";
+    int bad = 0, total = 0, punct = 0;
+    for (size_t i = 0; i < tc_phrase_lang_count(); i++) {
+        const tc_plang_t *L = tc_phrase_lang(i);
+        if (!L->rtl) continue;
+        for (int k = 0; k <= TC_PHRASE_COUNT; k++) {
+            const char *t = k < TC_PHRASE_COUNT ? L->phrase[k] : L->name_native;
+            char shaped[1024], vis[1024], want[1024];
+            if (L->script == TC_SCRIPT_ARABIC) lv_text_ap_proc(t, shaped);
+            else snprintf(shaped, sizeof shaped, "%s", t);
+            lv_bidi_process(shaped, vis, lv_bidi_detect_base_dir(shaped));
+            reverse_cps(shaped, want);
+            total++;
+            if (strcmp(vis, want) != 0) {
+                bad++;
+                printf("  RTL order differs: %s phrase %d logical \"%s\"\n", L->code, k, t);
+            }
+            size_t len = strlen(shaped), pos = 0, last = 0;
+            uint32_t cp = 0;
+            while (pos < len) { last = pos; if (tc_utf8_next(shaped, len, &pos, &cp) != TC_U8_OK) break; }
+            if (cp == '.' || cp == '!' || cp == '?' || cp == 0x061F) punct++;
+        }
+    }
+    check(total == 3 * (TC_PHRASE_COUNT + 1) - 0 || total >= 40, "rtl: all phrases of the right-to-left languages looked at");
+    check(punct >= 35, "rtl: most phrases end with punctuation that is tested");
+    check(bad == 0, "rtl: visual order is the logical order reversed, so final punctuation is at the left end");
+}
+
+/* ---- right-to-left punctuation, looked at in the real picture --------------------------------
+ * A phrase is drawn twice, centred: whole, and without its final punctuation. The picture of the
+ * second one must fit into the picture of the first one at its RIGHT end (the letters are read
+ * from the right, so the final mark has to stand at the left end). */
+#define IW 440
+#define IH 90
+static uint8_t g_ink[IH][IW];
+
+static void grab_ink(const lv_font_t *f, const char *text, int *x0, int *x1)
+{
+    lv_obj_t *box = lv_obj_create(lv_screen_active());
+    lv_obj_remove_style_all(box);
+    lv_obj_set_pos(box, 20, 100);
+    lv_obj_set_size(box, IW, IH);
+    lv_obj_set_style_bg_color(box, lv_color_black(), 0);
+    lv_obj_set_style_bg_opa(box, LV_OPA_COVER, 0);
+    lv_obj_t *l = lv_label_create(box);
+    lv_obj_set_width(l, IW);
+    lv_label_set_long_mode(l, LV_LABEL_LONG_CLIP);
+    lv_obj_set_style_text_font(l, f, 0);
+    lv_obj_set_style_text_color(l, lv_color_white(), 0);
+    lv_obj_set_style_text_align(l, LV_TEXT_ALIGN_CENTER, 0);
+    lv_label_set_text(l, text);
+    lv_obj_center(l);
+    lv_refr_now(NULL);
+    *x0 = IW; *x1 = -1;
+    for (int y = 0; y < IH; y++)
+        for (int x = 0; x < IW; x++) {
+            const uint8_t *p = g_buf + ((size_t)(100 + y) * W + (size_t)(20 + x)) * 4;
+            g_ink[y][x] = (p[0] + p[1] + p[2]) > 270;
+            if (g_ink[y][x]) { if (x < *x0) *x0 = x; if (x > *x1) *x1 = x; }
+        }
+    lv_obj_delete(box);
+}
+
+static void rtl_picture(void)
+{
+    g_prefix = "rtl";
+    static uint8_t a[IH][IW];
+    int tested = 0, bad = 0;
+    for (size_t i = 0; i < tc_phrase_lang_count(); i++) {
+        const tc_plang_t *L = tc_phrase_lang(i);
+        if (!L->rtl) continue;
+        const lv_font_t *f = L->script == TC_SCRIPT_ARABIC ? &tc_font_phr_arabic_44 : &tc_font_phr_hebrew_44;
+        for (int k = 0; k < TC_PHRASE_COUNT; k++) {
+            char whole[256], bare[256];
+            snprintf(whole, sizeof whole, "%s", L->phrase[k]);
+            snprintf(bare, sizeof bare, "%s", whole);
+            size_t n = strlen(bare);
+            int cut = 0;
+            while (n > 0) {                                     /* strip the final marks: . ! ? ؟ and the gap */
+                if (bare[n - 1] == '.' || bare[n - 1] == '!' || bare[n - 1] == '?') { bare[--n] = 0; cut++; continue; }
+                if (n >= 2 && (unsigned char)bare[n - 2] == 0xD8 && (unsigned char)bare[n - 1] == 0x9F) { n -= 2; bare[n] = 0; cut++; continue; }
+                break;
+            }
+            if (!cut) continue;
+            while (n > 0 && bare[n - 1] == ' ') bare[--n] = 0;
+            int ax0, ax1, bx0, bx1;
+            grab_ink(f, whole, &ax0, &ax1);
+            memcpy(a, g_ink, sizeof a);
+            grab_ink(f, bare, &bx0, &bx1);
+            int wa = ax1 - ax0 + 1, wb = bx1 - bx0 + 1;
+            if (wa >= IW - 8 || wb < 4 || wa <= wb) continue;          /* does not fit one line: the order test covers it */
+            int best = -1; long best_err = 1L << 30;
+            for (int o = 0; o <= wa - wb; o++) {
+                long err = 0;
+                for (int y = 0; y < IH; y++)
+                    for (int x = 0; x < wb; x++) err += (a[y][ax0 + o + x] != g_ink[y][bx0 + x]);
+                if (err < best_err) { best_err = err; best = o; }
+            }
+            long ink = 0;
+            for (int y = 0; y < IH; y++) for (int x = bx0; x <= bx1; x++) ink += g_ink[y][x];
+            tested++;
+            bool left = best >= (wa - wb) - 3 && best_err * 10 < ink;   /* the bare phrase sits at the right end */
+            if (!left) { bad++; printf("  RTL picture: %s phrase %d: final mark is not at the left end (offset %d of %d, error %ld of %ld)\n", L->code, k, best, wa - wb, best_err, ink); }
+        }
+    }
+    check(tested >= 20, "rtl picture: enough one-line phrases drawn and compared");
+    check(bad == 0, "rtl picture: the final ! ? . or the gap is drawn at the LEFT end of the line");
+}
+
 int main(int argc, char **argv)
 {
     if (argc > 2 && strcmp(argv[1], "--arabic-forms") == 0) return arabic_forms(argv[2]);
-    if (argc > 1) g_dir = argv[1];
+    bool want_rtl = argc > 2 && strcmp(argv[1], "--rtl-sheet") == 0;
+    if (argc > 1 && argv[1][0] != '-') g_dir = argv[1];
 #ifdef _WIN32
     _mkdir(g_dir);
 #else
@@ -560,10 +733,13 @@ int main(int argc, char **argv)
     lv_indev_set_type(in, LV_INDEV_TYPE_POINTER);
     lv_indev_set_read_cb(in, ptr_read);
 
+    if (want_rtl) { rtl_sheet(argv[2]); return 0; }
     scenario(TC_LANG_EN);
     scenario(TC_LANG_DE);
 
     font_coverage();
+    rtl_punctuation();
+    rtl_picture();
     printf("%d checks, %d failed, %d pictures\n", g_checks, g_fails, g_shots);
     return g_fails ? 1 : 0;
 }

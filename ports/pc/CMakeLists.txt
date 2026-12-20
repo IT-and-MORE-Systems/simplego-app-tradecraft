@@ -2,7 +2,7 @@
 # Copyright (c) 2026 IT and More Systems (SimpleGo)
 add_executable(tc_render render_main.c)
 target_link_libraries(tc_render PRIVATE tc_ui)
-target_include_directories(tc_render PRIVATE ${TC_LVGL_SRC}/src ${TC_LVGL_SRC}/src/libs/lodepng)
+target_include_directories(tc_render PRIVATE ${TC_LVGL_SRC}/src ${TC_LVGL_SRC}/src/misc ${TC_LVGL_SRC}/src/libs/lodepng)
 target_compile_definitions(tc_render PRIVATE __USE_MINGW_ANSI_STDIO=1)
 
 if(TC_BUILD_TESTS)
