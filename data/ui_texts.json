@@ -153,13 +153,13 @@
   },
   {
    "key": "hex_marker_start",
-   "en": "START: all light",
-   "de": "START: alles leuchtet"
+   "en": "START: all 16 light up",
+   "de": "START: alle 16 leuchten"
   },
   {
    "key": "hex_marker_end",
-   "en": "END: all light twice",
-   "de": "ENDE: alles leuchtet zweimal"
+   "en": "END: all 16 light up twice",
+   "de": "ENDE: alle 16 leuchten zweimal"
   },
   {
    "key": "hex_idle_hint",
@@ -175,16 +175,6 @@
    "key": "hex_tap_chars",
    "en": "Tap the characters you see",
    "de": "Tippe die Zeichen, die du siehst"
-  },
-  {
-   "key": "hex_got",
-   "en": "Received",
-   "de": "Empfangen"
-  },
-  {
-   "key": "hex_text",
-   "en": "Text",
-   "de": "Text"
   },
   {
    "key": "hex_delete",
@@ -282,11 +272,6 @@
    "de": "Dieses Zeichen lässt sich nicht klopfen. Nur Buchstaben."
   },
   {
-   "key": "tap_pairs",
-   "en": "Taps",
-   "de": "Schläge"
-  },
-  {
    "key": "tap_row",
    "en": "Row",
    "de": "Reihe"
@@ -377,11 +362,6 @@
    "de": "Signale mit den Armen, vom Flugzeug aus gesehen."
   },
   {
-   "key": "gnd_to_aircraft",
-   "en": "You to the aircraft",
-   "de": "Du an das Luftfahrzeug"
-  },
-  {
    "key": "gnd_from_aircraft",
    "en": "Aircraft to you",
    "de": "Luftfahrzeug an dich"
@@ -390,11 +370,6 @@
    "key": "gnd_how",
    "en": "How to lay it",
    "de": "So legst du es"
-  },
-  {
-   "key": "gnd_confuse",
-   "en": "Do not confuse",
-   "de": "Nicht verwechseln"
   },
   {
    "key": "gnd_motion",
@@ -492,16 +467,6 @@
    "de": "kein Wort für dieses Zeichen"
   },
   {
-   "key": "sp_digits",
-   "en": "Digits",
-   "de": "Ziffern"
-  },
-  {
-   "key": "sp_say",
-   "en": "say",
-   "de": "sprich"
-  },
-  {
    "key": "sp_note",
    "en": "ICAO spelling alphabet. Digits are said as shown.",
    "de": "ICAO-Buchstabiertafel. Ziffern werden wie gezeigt gesprochen."
@@ -537,26 +502,6 @@
    "de": "Sonderzeichen"
   },
   {
-   "key": "fl_alone",
-   "en": "Alone it means",
-   "de": "Allein bedeutet es"
-  },
-  {
-   "key": "fl_also",
-   "en": "Also",
-   "de": "Außerdem"
-  },
-  {
-   "key": "fl_arms",
-   "en": "Arms",
-   "de": "Arme"
-  },
-  {
-   "key": "ph_language",
-   "en": "Language",
-   "de": "Sprache"
-  },
-  {
    "key": "ph_choose",
    "en": "Choose a language",
    "de": "Sprache wählen"
@@ -577,29 +522,9 @@
    "de": "Diese Schrift ist noch nicht verfügbar."
   },
   {
-   "key": "ph_hold",
-   "en": "Hold up the screen and show it.",
-   "de": "Bildschirm hochhalten und zeigen."
-  },
-  {
-   "key": "ph_pronounce",
-   "en": "Pronunciation",
-   "de": "Aussprache"
-  },
-  {
-   "key": "ph_in_english",
-   "en": "In English",
-   "de": "Auf Deutsch"
-  },
-  {
    "key": "ph_allergic_hint",
    "en": "Say or show what you are allergic to.",
    "de": "Sag oder zeige, wogegen du allergisch bist."
-  },
-  {
-   "key": "ph_script",
-   "en": "Script",
-   "de": "Schrift"
   },
   {
    "key": "ph_help",
@@ -614,7 +539,7 @@
   {
    "key": "ph_ambulance",
    "en": "Ambulance",
-   "de": "Rettung"
+   "de": "Krankenwagen"
   },
   {
    "key": "ph_police",
@@ -629,17 +554,17 @@
   {
    "key": "ph_hospital",
    "en": "Hospital",
-   "de": "Klinik"
+   "de": "Krankenhaus"
   },
   {
    "key": "ph_lost",
-   "en": "Lost",
-   "de": "Verirrt"
+   "en": "I'm lost",
+   "de": "Ich bin verirrt"
   },
   {
    "key": "ph_hurt",
-   "en": "Hurt",
-   "de": "Verletzt"
+   "en": "I'm hurt",
+   "de": "Ich bin verletzt"
   },
   {
    "key": "ph_allergic",
@@ -649,7 +574,7 @@
   {
    "key": "ph_medicine",
    "en": "Medicine",
-   "de": "Medizin"
+   "de": "Medikamente"
   },
   {
    "key": "ph_water",
@@ -664,12 +589,12 @@
   {
    "key": "ph_someone",
    "en": "Call someone",
-   "de": "Anrufen"
+   "de": "Bitte anrufen"
   },
   {
    "key": "ph_understand",
-   "en": "No understand",
-   "de": "Nicht verstanden"
+   "en": "I don't understand",
+   "de": "Ich verstehe nicht"
   },
   {
    "key": "ph_thanks",
@@ -712,11 +637,6 @@
    "de": "Kurz drücken ist ein Punkt, lang ein Strich."
   },
   {
-   "key": "mo_key_button",
-   "en": "Key",
-   "de": "Taste"
-  },
-  {
    "key": "mo_show",
    "en": "Show me",
    "de": "Zeig es mir"
@@ -755,16 +675,6 @@
    "key": "mo_unit",
    "en": "Unit %d ms",
    "de": "Einheit %d ms"
-  },
-  {
-   "key": "mo_flash_note",
-   "en": "Flashes at most 2.5 times a second.",
-   "de": "Blitzt höchstens 2,5 Mal pro Sekunde."
-  },
-  {
-   "key": "src_note",
-   "en": "Sources: see docs/SOURCES.md",
-   "de": "Quellen: siehe docs/SOURCES.md"
   },
   {
    "key": "fl_no_meaning",
@@ -810,11 +720,6 @@
    "key": "fl_rest_text",
    "en": "Both arms down: rest, also the space between words.",
    "de": "Beide Arme unten: Ruhe, auch der Wortabstand."
-  },
-  {
-   "key": "fl_flag_of",
-   "en": "Flag %s",
-   "de": "Flagge %s"
   },
   {
    "key": "fl_alt_note",

@@ -92,7 +92,7 @@ void tc_ui_phrases_build(lv_obj_t *pane[])
         lv_obj_add_event_cb(chip[i], chip_click, LV_EVENT_CLICKED, (void *)(intptr_t)i);
         UI.obj[TC_UI_OBJ_PH_CHIP0 + i] = chip[i];
         lv_obj_t *l = lv_obj_get_child(chip[i], 0);
-        lv_obj_set_style_text_font(l, &tc_font_inter_500_15, 0);
+        lv_obj_set_style_text_font(l, &tc_font_inter_500_14, 0);
     }
 
     /* the language sheet: covers the whole App area under the header */
@@ -132,7 +132,7 @@ void tc_ui_phrases_refresh(void)
     /* language chip */
     lv_label_set_text(lang_native, f.built_in ? L->name_native : L->name_en);
     lv_obj_set_style_text_font(lang_native, f.built_in ? f.name : &tc_font_inter_600_20, 0);
-    lv_label_set_text(lang_name, de ? L->name_de : L->name_en);
+    lv_label_set_text(lang_name, strcmp(L->name_native, de ? L->name_de : L->name_en) ? (de ? L->name_de : L->name_en) : "");
     lv_obj_update_layout(lang_native);
     lv_obj_set_pos(lang_native, 22, (52 - lv_obj_get_height(lang_native)) / 2 - 1);
     at_right(lang_name, CONTENT_W - 56, 25);
@@ -203,7 +203,7 @@ void tc_ui_phrases_refresh(void)
         lv_obj_set_style_text_font(row_native[i], sf.built_in ? sf.name : &tc_font_inter_500_20, 0);
         lv_obj_set_style_text_color(row_native[i], TC_COL(sel ? TC_C_GOLD_TOP : (sf.built_in ? TC_C_TEXT : TC_C_TEXT_DISABLED)), 0);
         at_left(row_native[i], TC_MARGIN, 27);
-        lv_label_set_text(row_name[i], sf.built_in ? (de ? X->name_de : X->name_en) : "");
+        lv_label_set_text(row_name[i], sf.built_in && strcmp(X->name_native, de ? X->name_de : X->name_en) ? (de ? X->name_de : X->name_en) : "");
         at_right(row_name[i], TC_SCREEN_W - TC_MARGIN - (sel ? 34 : 0), 27);
         char m[64];
         snprintf(m, sizeof m, "%s", sf.built_in ? "" : tr(TC_T_PH_NO_FONT));

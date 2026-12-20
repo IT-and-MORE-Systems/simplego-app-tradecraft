@@ -57,4 +57,23 @@ void test_i18n(void)
     ROW_STR("status 2 (English)", "Works without network", tc_tr(TC_LANG_EN, TC_T_STATUS_2));
     ROW_STR("status 1 (German)", "Offline bereit", tc_tr(TC_LANG_DE, TC_T_STATUS_1));
     ROW_STR("out of range id", "", tc_tr(TC_LANG_EN, (tc_text_id_t)TC_T_COUNT));
+
+    /* the labels of the 15 phrase buttons, typed by hand: each says what the phrase says */
+    static const struct { tc_text_id_t id; const char *en, *de; } chip[] = {
+        { TC_T_PH_HELP, "Help", "Hilfe" }, { TC_T_PH_DOCTOR, "Doctor", "Arzt" },
+        { TC_T_PH_AMBULANCE, "Ambulance", "Krankenwagen" }, { TC_T_PH_POLICE, "Police", "Polizei" },
+        { TC_T_PH_FIRE, "Fire", "Feuer" }, { TC_T_PH_HOSPITAL, "Hospital", "Krankenhaus" },
+        { TC_T_PH_LOST, "I'm lost", "Ich bin verirrt" }, { TC_T_PH_HURT, "I'm hurt", "Ich bin verletzt" },
+        { TC_T_PH_ALLERGIC, "Allergy", "Allergie" }, { TC_T_PH_MEDICINE, "Medicine", "Medikamente" },
+        { TC_T_PH_WATER, "Water", "Wasser" }, { TC_T_PH_DANGER, "Danger", "Gefahr" },
+        { TC_T_PH_SOMEONE, "Call someone", "Bitte anrufen" },
+        { TC_T_PH_UNDERSTAND, "I don't understand", "Ich verstehe nicht" }, { TC_T_PH_THANKS, "Thanks", "Danke" },
+    };
+    for (size_t i = 0; i < sizeof chip / sizeof chip[0]; i++) {
+        char name[64];
+        snprintf(name, sizeof name, "phrase button %zu (English)", i + 1);
+        ROW_STR(name, chip[i].en, tc_tr(TC_LANG_EN, chip[i].id));
+        snprintf(name, sizeof name, "phrase button %zu (German)", i + 1);
+        ROW_STR(name, chip[i].de, tc_tr(TC_LANG_DE, chip[i].id));
+    }
 }
