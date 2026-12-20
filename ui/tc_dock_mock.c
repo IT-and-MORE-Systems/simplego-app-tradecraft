@@ -2,142 +2,101 @@
  * Copyright (c) 2026 IT and More Systems (SimpleGo)
  *
  * MOCK OF THE HOST'S DOCK: see tc_dock_mock.h. Not part of the App.
+ * Numbers are those of the Dock reference (1 u = 1 px on the 480 px screen).
  */
 #include "tc_dock_mock.h"
 
 #include "tc_images.h"
-#include "tc_fonts.h"
 #include "tc_theme.h"
 
-#define GO_D        84
-#define GO_CY       (TC_AREA_H + TC_DOCK_H / 2)
+#define DOCK_W        480
+#define DOCK_H        TC_DOCK_H                   /* 92 */
+#define DOCK_CY       (DOCK_H / 2)                /* 46: the one centre line */
+#define GO_D          66
+#define GO_TOP        (DOCK_CY - GO_D / 2)        /* 13 */
+#define GO_X          ((DOCK_W - GO_D) / 2)       /* 207 */
+#define GO_M          24                          /* glow margin of the disc image */
+#define CHEV_W        10
+#define CHEV_H        18
+#define CHEV_TOP      (DOCK_CY - CHEV_H / 2)      /* 37 */
+#define CHEV_STEP     12
+#define CHEV_GAP      10                          /* between the chevrons and GO */
+#define H_W           68
+#define H_H           44
+#define H_VIS         42
+#define H_TOP         (DOCK_CY - H_H / 2)         /* 24 */
+#define H_M           24                          /* glow margin of the handle image */
+#define IC_REST       25                          /* icon centre from the box's inner edge */
+#define IC_BOX        40                          /* 24 u glyph + 8 u glow on each side */
 
-static lv_obj_t *s_arc;
-static tc_dock_cbs_t s_cbs;
+static tc_dock_geo_t s_geo;
 
-lv_obj_t *tc_dock_mock_bg(lv_obj_t *parent)
-{
-    lv_obj_t *bg = lv_obj_create(parent);
-    lv_obj_remove_style_all(bg);
-    lv_obj_set_size(bg, TC_SCREEN_W, TC_DOCK_H);
-    lv_obj_set_pos(bg, 0, TC_AREA_H);
-    lv_obj_set_style_bg_color(bg, TC_COL(TC_C_BACKGROUND), 0);
-    lv_obj_set_style_bg_opa(bg, LV_OPA_COVER, 0);
-    lv_obj_set_style_border_color(bg, TC_COL(TC_C_LINE), 0);
-    lv_obj_set_style_border_width(bg, 1, 0);
-    lv_obj_set_style_border_side(bg, LV_BORDER_SIDE_TOP, 0);
-    lv_obj_remove_flag(bg, LV_OBJ_FLAG_SCROLLABLE | LV_OBJ_FLAG_CLICKABLE);
-    return bg;
-}
-
-static lv_obj_t *tinted(lv_obj_t *parent, const lv_image_dsc_t *src, uint32_t color, int size, int opa)
+static lv_obj_t *img(lv_obj_t *parent, const lv_image_dsc_t *src, int x, int y)
 {
     lv_obj_t *im = lv_image_create(parent);
     lv_image_set_src(im, src);
-    lv_obj_set_style_image_recolor(im, TC_COL(color), 0);
-    lv_obj_set_style_image_recolor_opa(im, LV_OPA_COVER, 0);
-    lv_obj_set_style_image_opa(im, (lv_opa_t)opa, 0);
-    if (size != (int)src->header.w) lv_image_set_scale(im, (uint32_t)(256 * size / src->header.w));
-    lv_obj_remove_flag(im, LV_OBJ_FLAG_CLICKABLE);
+    lv_obj_set_pos(im, x, y);
+    lv_obj_remove_flag(im, LV_OBJ_FLAG_CLICKABLE | LV_OBJ_FLAG_SCROLLABLE);
     return im;
 }
 
-static lv_obj_t *handle(lv_obj_t *parent, bool left, const lv_image_dsc_t *icon)
+static lv_area_t area(int x, int y, int w, int h)
 {
-    lv_obj_t *h = lv_obj_create(parent);
-    lv_obj_remove_style_all(h);
-    lv_obj_set_size(h, 68, 44);
-    lv_obj_set_pos(h, left ? -26 : TC_SCREEN_W - 42, GO_CY - 22);
-    lv_obj_set_style_radius(h, 22, 0);
-    lv_obj_set_style_bg_color(h, TC_COL(TC_C_GOLD_FILL), 0);
-    lv_obj_set_style_bg_opa(h, LV_OPA_COVER, 0);
-    lv_obj_set_style_border_color(h, TC_COL(TC_C_GOLD), 0);
-    lv_obj_set_style_border_opa(h, LV_OPA_70, 0);
-    lv_obj_set_style_border_width(h, 2, 0);
-    lv_obj_set_style_shadow_color(h, TC_COL(TC_C_GOLD), 0);
-    lv_obj_set_style_shadow_opa(h, LV_OPA_20, 0);
-    lv_obj_set_style_shadow_width(h, 14, 0);
-    lv_obj_remove_flag(h, LV_OBJ_FLAG_SCROLLABLE);
-    lv_obj_t *im = tinted(h, icon, TC_C_GOLD_TOP, 26, 255);
-    lv_obj_align(im, left ? LV_ALIGN_LEFT_MID : LV_ALIGN_RIGHT_MID, left ? 36 : -36, 0);
-    return h;
+    lv_area_t a = { x, y, x + w - 1, y + h - 1 };
+    return a;
 }
 
-static void go_event(lv_event_t *e)
+void tc_dock_mock_create(lv_obj_t *parent)
 {
-    lv_event_code_t c = lv_event_get_code(e);
-    if (c == LV_EVENT_PRESSED && s_cbs.go_down) s_cbs.go_down(s_cbs.ctx);
-    if ((c == LV_EVENT_RELEASED || c == LV_EVENT_PRESS_LOST) && s_cbs.go_up) s_cbs.go_up(s_cbs.ctx);
-}
+    const int top = TC_AREA_H;                     /* the Dock starts under the App area */
+    s_geo.dock = area(0, top, DOCK_W, DOCK_H);
 
-void tc_dock_mock_controls(lv_obj_t *parent, const tc_dock_cbs_t *cbs)
-{
-    s_cbs = *cbs;
-    handle(parent, true, &tc_img_bell);
-    handle(parent, false, &tc_img_moon);
+    /* the sky: one fixed, seeded star field drawn at the real resolution */
+    img(parent, &tc_dock_img_sky, 0, top);
+    lv_obj_t *hair = lv_obj_create(parent);        /* hairline 1 u #1E1E21 on top */
+    lv_obj_remove_style_all(hair);
+    lv_obj_set_pos(hair, 0, top);
+    lv_obj_set_size(hair, DOCK_W, 1);
+    lv_obj_set_style_bg_color(hair, lv_color_hex(0x1E1E21), 0);
+    lv_obj_set_style_bg_opa(hair, LV_OPA_COVER, 0);
+    lv_obj_remove_flag(hair, LV_OBJ_FLAG_CLICKABLE | LV_OBJ_FLAG_SCROLLABLE);
+    s_geo.hairline = area(0, top, DOCK_W, 1);
 
-    /* chevrons: three on each side, fading outwards */
-    static const int opa[3] = { 255, 170, 90 };
-    for (int k = 0; k < 3; k++) {
-        lv_obj_t *r = tinted(parent, &tc_img_chevron_right, TC_C_GOLD, 22, opa[k]);
-        lv_obj_set_pos(r, TC_SCREEN_W / 2 + GO_D / 2 + 12 + k * 11 - 1, GO_CY - 12);
-        lv_obj_t *l = tinted(parent, &tc_img_chevron_right, TC_C_GOLD, 22, opa[k]);
-        lv_image_set_rotation(l, 1800);
-        lv_obj_set_pos(l, TC_SCREEN_W / 2 - GO_D / 2 - 12 - 22 - k * 11 + 1, GO_CY - 12);
+    /* chevrons: 10 x 18, 2 u apart, 10 u from GO, fading outwards (the Phone's 51, 115, 204) */
+    static const int opa[6] = { 51, 115, 204, 204, 115, 51 };
+    for (int i = 0; i < 3; i++) {
+        int xl = GO_X - CHEV_GAP - 3 * CHEV_STEP + 2 + i * CHEV_STEP;
+        int xr = GO_X + GO_D + CHEV_GAP + i * CHEV_STEP;
+        lv_obj_t *l = img(parent, &tc_dock_img_chev_l, xl, top + CHEV_TOP);
+        lv_obj_set_style_image_opa(l, (lv_opa_t)opa[i], 0);
+        lv_obj_t *r = img(parent, &tc_dock_img_chev_r, xr, top + CHEV_TOP);
+        lv_obj_set_style_image_opa(r, (lv_opa_t)opa[3 + i], 0);
+        s_geo.chev[i] = area(xl, top + CHEV_TOP, CHEV_W, CHEV_H);
+        s_geo.chev[3 + i] = area(xr, top + CHEV_TOP, CHEV_W, CHEV_H);
+        s_geo.chev_opa[i] = opa[i];
+        s_geo.chev_opa[3 + i] = opa[3 + i];
     }
 
-    /* GO */
-    lv_obj_t *go = lv_obj_create(parent);
-    lv_obj_remove_style_all(go);
-    lv_obj_set_size(go, GO_D, GO_D);
-    lv_obj_set_pos(go, TC_SCREEN_W / 2 - GO_D / 2, GO_CY - GO_D / 2);
-    lv_obj_set_style_radius(go, LV_RADIUS_CIRCLE, 0);
-    lv_obj_set_style_bg_color(go, TC_COL(TC_C_GOLD_FILL), 0);
-    lv_obj_set_style_bg_opa(go, LV_OPA_COVER, 0);
-    lv_obj_set_style_border_color(go, TC_COL(TC_C_GOLD), 0);
-    lv_obj_set_style_border_width(go, 3, 0);
-    lv_obj_set_style_shadow_color(go, TC_COL(TC_C_GOLD), 0);
-    lv_obj_set_style_shadow_opa(go, LV_OPA_30, 0);
-    lv_obj_set_style_shadow_width(go, 26, 0);
-    lv_obj_remove_flag(go, LV_OBJ_FLAG_SCROLLABLE);
-    lv_obj_add_flag(go, LV_OBJ_FLAG_CLICKABLE);
-    lv_obj_add_event_cb(go, go_event, LV_EVENT_ALL, NULL);
-    lv_obj_t *t = lv_label_create(go);
-    lv_label_set_text(t, "GO");
-    lv_obj_set_style_text_font(t, &tc_font_inter_600_21, 0);
-    lv_obj_set_style_text_color(t, TC_COL(TC_C_GOLD_LIGHT), 0);
-    lv_obj_set_style_text_letter_space(t, 1, 0);
-    lv_obj_center(t);
-    lv_obj_remove_flag(t, LV_OBJ_FLAG_CLICKABLE);
+    /* GO: the disc with rim, gradient and glow, and the word */
+    img(parent, &tc_dock_img_go_disc, GO_X - GO_M, top + GO_TOP - GO_M);
+    img(parent, &tc_dock_img_go_label, GO_X, top + GO_TOP);
+    s_geo.go = area(GO_X, top + GO_TOP, GO_D, GO_D);
 
-    /* the hold ring, a little outside the button */
-    s_arc = lv_arc_create(parent);
-    lv_obj_set_size(s_arc, GO_D + 8, GO_D + 8);
-    lv_obj_set_pos(s_arc, TC_SCREEN_W / 2 - (GO_D + 8) / 2, GO_CY - (GO_D + 8) / 2);
-    lv_arc_set_rotation(s_arc, 270);
-    lv_arc_set_bg_angles(s_arc, 0, 360);
-    lv_arc_set_range(s_arc, 0, 1000);
-    lv_arc_set_value(s_arc, 0);
-    lv_obj_remove_style(s_arc, NULL, LV_PART_KNOB);
-    lv_obj_remove_flag(s_arc, LV_OBJ_FLAG_CLICKABLE);
-    lv_obj_set_style_arc_width(s_arc, 3, LV_PART_MAIN);
-    lv_obj_set_style_arc_opa(s_arc, LV_OPA_TRANSP, LV_PART_MAIN);
-    lv_obj_set_style_arc_width(s_arc, 3, LV_PART_INDICATOR);
-    lv_obj_set_style_arc_color(s_arc, TC_COL(TC_C_GOLD_TOP), LV_PART_INDICATOR);
-    lv_obj_set_style_arc_rounded(s_arc, true, LV_PART_INDICATOR);
-    lv_obj_add_flag(s_arc, LV_OBJ_FLAG_HIDDEN);
+    /* the side handles: half pills flush to the screen edge, 42 u visible */
+    int xr_box = DOCK_W - H_VIS;                   /* 438 */
+    int xl_box = H_VIS - H_W;                      /* -26 */
+    img(parent, &tc_dock_img_handle_r, xr_box - H_M, top + H_TOP - H_M);
+    img(parent, &tc_dock_img_handle_l, xl_box - H_M, top + H_TOP - H_M);
+    s_geo.handle[1] = area(xr_box, top + H_TOP, H_W, H_H);
+    s_geo.handle[0] = area(xl_box, top + H_TOP, H_W, H_H);
+
+    /* icons: 24 u glyph, resting 25 u from the box's inner edge, on the centre line */
+    int cxr = xr_box + IC_REST;                    /* the inner edge of the right handle is its left edge */
+    int cxl = xl_box + H_W - IC_REST;              /* the inner edge of the left handle is its right edge */
+    img(parent, &tc_dock_img_icon_moon, cxr - IC_BOX / 2, top + DOCK_CY - IC_BOX / 2);
+    img(parent, &tc_dock_img_icon_bell, cxl - IC_BOX / 2, top + DOCK_CY - IC_BOX / 2);
+    s_geo.icon[1] = area(cxr - 12, top + DOCK_CY - 12, 24, 24);
+    s_geo.icon[0] = area(cxl - 12, top + DOCK_CY - 12, 24, 24);
 }
 
-void tc_dock_mock_set_progress(int permille)
-{
-    if (!s_arc) return;
-    if (permille <= 0) { lv_obj_add_flag(s_arc, LV_OBJ_FLAG_HIDDEN); return; }
-    lv_arc_set_value(s_arc, permille);
-    lv_obj_remove_flag(s_arc, LV_OBJ_FLAG_HIDDEN);
-}
-
-void tc_dock_mock_go_center(int *x, int *y)
-{
-    *x = TC_SCREEN_W / 2;
-    *y = GO_CY;
-}
+void tc_dock_mock_geometry(tc_dock_geo_t *g) { *g = s_geo; }

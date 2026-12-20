@@ -312,9 +312,7 @@ void tc_ui_create(lv_obj_t *screen, tc_app_t *app, const tc_ui_cfg_t *cfg)
     tc_ui_morse_build(UI.pane[TC_SEC_MORSE]);
 
     if (cfg->dock_mock) {                       /* MOCK of the host Dock, see tc_dock_mock.h */
-        (void)tc_dock_mock_bg(screen);
-        tc_dock_cbs_t cbs = { NULL, NULL, NULL };
-        tc_dock_mock_controls(screen, &cbs);
+        tc_dock_mock_create(screen);
     }
     static lv_timer_t *timer;
     if (timer) lv_timer_delete(timer);
