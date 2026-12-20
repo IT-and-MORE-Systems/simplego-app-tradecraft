@@ -60,8 +60,9 @@ def main():
             for t in l['phrases'].values():
                 chars.update(t)
         chars.discard('\n')
-        if script == 'Arabic':
-            chars.update(chr(c) for c in list(range(0xFE70, 0xFF00)) + list(range(0xFB50, 0xFC00)))
+        if script == 'Arabic':      # LVGL shapes first: only the shaped characters are drawn
+            with open(os.path.join(ROOT, 'data', 'arabic_forms.txt'), encoding='utf-8') as ff:
+                chars = set(chr(int(x, 16)) for x in ff.read().splitlines() if x and not x.startswith('#')) | set(' .?!,')
         measured = ''
         bitmap = glyphs = None
         if script in fonts:

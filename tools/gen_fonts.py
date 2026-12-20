@@ -40,9 +40,15 @@ GROUPS = {
     'hebrew': dict(font=('noto', 'NotoSansHebrew-Bold.ttf'), scripts={'Hebrew'}),
     'japanese': dict(font=('noto', 'NotoSansJP-Bold.otf'), scripts={'Japanese'}),
 }
-# presentation forms the Arabic shaping of LVGL produces (Forms-B, and the
-# Persian letters of Forms-A), plus the Arabic question mark
-ARABIC_FORMS = list(range(0xFE70, 0xFF00)) + list(range(0xFB50, 0xFC00)) + [0x061F, 0x200C]
+# the characters LVGL really draws for Arabic and Persian: data/arabic_forms.txt, made by
+# `tc_render --arabic-forms data/arabic_forms.txt` (it runs the shaper of LVGL over every phrase)
+def arabic_forms():
+    out = []
+    with open(os.path.join(ROOT, 'data', 'arabic_forms.txt'), encoding='utf-8') as f:
+        for ln in f:
+            if ln.strip() and not ln.startswith('#'):
+                out.append(int(ln.strip(), 16))
+    return out
 
 
 def run(conv, args):
@@ -72,7 +78,8 @@ def symbols_for(group, names_only=False):
                     chars.update(t)
             chars.update(lang['name_native'])
     if 'Arabic' in group['scripts']:
-        chars.update(chr(c) for c in ARABIC_FORMS)
+        # LVGL shapes the text before it draws: only the shaped characters are needed
+        chars = set(chr(c) for c in arabic_forms()) | set(' .?!,')
     chars.discard('\n')
     return ''.join(sorted(chars))
 
