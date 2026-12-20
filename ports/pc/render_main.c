@@ -191,7 +191,7 @@ static void dock_checks(void)
 {
     char path[512], b[64];
     snprintf(path, sizeof path, "%s/dock-check.md", g_dir);
-    g_dockmd = fopen(path, "w");
+    g_dockmd = fopen(path, "wb");
     if (g_dockmd) fputs("| Value | Reference (u = px) | Ours | Result |\n|---|---|---|---|\n", g_dockmd);
     lv_refr_now(NULL);
     tc_dock_geo_t g;
@@ -488,7 +488,7 @@ static int arabic_forms(const char *out_path)
     for (int a = 0; a < n; a++)
         for (int b = a + 1; b < n; b++)
             if (set[b] < set[a]) { uint32_t t = set[a]; set[a] = set[b]; set[b] = t; }
-    FILE *f = fopen(out_path, "w");
+    FILE *f = fopen(out_path, "wb");
     if (!f) return 1;
     fprintf(f, "# Code points that LVGL 9.6.0 draws for Arabic and Persian (after its shaping of every phrase\n"
                "# and language name). Made by: tc_render --arabic-forms FILE. Used by tools/gen_fonts.py.\n");
