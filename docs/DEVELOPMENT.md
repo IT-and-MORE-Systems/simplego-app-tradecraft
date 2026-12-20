@@ -14,12 +14,13 @@ Core only, without LVGL and without the renderer: `cmake -S . -B build -G Ninja 
 
 Platforms: Windows with MinGW-w64 GCC and Ninja, and Ubuntu 24.04 with GCC 13. Both are built in CI.
 
-Two tests run:
+Three tests run:
 
 | ctest entry | Program | What it does |
 |---|---|---|
 | `core` | `tc_tests` | UTF-8 reading and writing, hex board encode, decode and sender, tap code, Morse table and timing, the Morse practice quiz and key classifier, the alpine timer, the flash rate of every flashing view, every table against the hand-typed vectors, the phrase table, the texts and the App controller. All clocks are injected. `--table FILE` writes every checked row as a markdown table (expected, ours, result) |
-| `ui_scenario` | `tc_render` | renders the screens in English and German to PNG, drives the real widgets with synthetic touches, and checks that the gestures do what the design says. It exits non-zero if the UI does not behave |
+| `ui_scenario` | `tc_render` | renders the screens in English and German to PNG, drives the real widgets with synthetic touches, and checks that the gestures do what the design says. It also checks every value of the Dock reference against the drawn Dock (`dock-check.md`) and that every character of every phrase has a glyph in its font. It exits non-zero if the UI does not behave |
+| `arabic_forms_current` | `tc_render --arabic-forms` | the list of Arabic characters in `data/arabic_forms.txt` (what the fonts are trimmed to) is what LVGL's shaper really produces for the phrases today |
 
 The test vectors are in `tests/vectors/`. They are typed by hand from the sources, never generated from our code (see [SOURCES.md](SOURCES.md)).
 
@@ -50,6 +51,9 @@ python tools/gen_assets.py                 # ui/images/*.c from the PNGs
 npm install lv_font_conv@1.5.3
 python tools/gen_fonts.py INTER_DIR NOTO_DIR LV_FONT_CONV   # ui/fonts/*.c
 python tools/font_cost.py LV_FONT_CONV OUTPUT_MD [SCRIPT=FONT_FILE ...]
+
+python tools/gen_dock.py SPACE_GROTESK_VARIABLE_TTF   # the images of the Dock mock (assets/dock/*.png), then gen_assets.py
+build/ports/pc/tc_render --arabic-forms data/arabic_forms.txt   # which Arabic characters LVGL really draws; then gen_fonts.py
 ```
 
 `gen_fonts.py` arguments:

@@ -29,6 +29,7 @@ The tables state facts taken from public standards, regulations, manuals and lea
 | LVGL | 9.6.0 | MIT | fetched at build time, not in the repository | graphics library for the screens and the PC renderer (the version the Phone firmware locks) | https://github.com/lvgl/lvgl |
 | lodepng | bundled in LVGL 9.6.0 | zlib | inside LVGL | PNG encoding for the screenshots | https://github.com/lvandeve/lodepng |
 | Inter | the files the Phone firmware uses | SIL Open Font License 1.1 | `ui/fonts/` (glyph data compiled to C arrays), licence in `ui/fonts/OFL-Inter.txt` | the App's typeface | https://github.com/rsms/inter |
+| Space Grotesk (the word "GO" in the Dock mock) | the variable font file named in `tools/gen_dock.py` | SIL Open Font License 1.1 | only the rendered word as a picture in `assets/dock/go_label.png` (compiled to `ui/images/tc_dock_img_go_label.c`), licence in `assets/dock/OFL-SpaceGrotesk.txt` | the Dock mock only; not part of the App on a device | https://github.com/floriankarsten/space-grotesk |
 | Noto Sans Arabic, Noto Sans Hebrew, Noto Sans JP (subsets) | the files named in `tools/gen_fonts.py` | SIL Open Font License 1.1 | `ui/fonts/` (only the glyphs the phrases use, compiled to C arrays), licence and copyright lines (The Noto Project Authors; Adobe Systems Incorporated for Noto Sans JP) in `ui/fonts/OFL-Noto.txt` | the phrase fonts for Arabic and Persian, Hebrew, and Japanese | https://github.com/notofonts |
 
 ## Tools only (not distributed)

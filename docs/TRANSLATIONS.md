@@ -8,7 +8,7 @@ The emergency phrases (section 7) are 15 phrases in 30 languages: help, doctor, 
 
 - The App never shows an unchecked translation as verified. A language is shown as "Not yet checked by a native speaker" until its entry in `data/phrases.json` says otherwise.
 - The status changes only with a named reviewer and a date recorded in `data/phrases.json`. A pull request that sets `native_speaker_checked` without them is not accepted. The phrase test currently expects that no language is marked as checked, so it is updated together with the status.
-- A script that has no font in the build is shown with a note ("This script is not in this build") instead of empty boxes.
+- A script that has no font in the build is shown with a note ("This script is not available yet") instead of empty boxes.
 - Our confidence (high, medium, low) is our own estimate of how standard the wording is. It is not a check and does not change the status.
 - The phrases are a way to point at what you need in an emergency. They do not replace a call to an emergency service or an interpreter.
 

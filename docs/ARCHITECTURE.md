@@ -20,7 +20,7 @@ This repository holds the App core, its data, its screens and a PC renderer, bui
 | Texts | `core/src/tc_texts.c`, `tc_i18n.c` | GENERATED from `data/ui_texts.json`: the English and German texts of the screens |
 | App controller | `core/src/tc_app.c` | which page is open, the tab of each section, the language, the hex pace, the chosen phrase language; the chevron rule (a section goes back to the start page, the start page closes the App) |
 | Screens | `ui/` | LVGL 9.6.0 screens for the sections, 480x800 portrait, black with a gold accent; the custom drawn objects (the Morse pattern row, the ground symbols and the body figures) are in `ui/tc_draw.c` |
-| Dock mock | `ui/tc_dock_mock.c` | a static copy of the host's Dock so that the PC pictures show a whole screen. It is a mock of the host part, not part of the App, and it is not built on a device |
+| Dock mock | `ui/tc_dock_mock.c`, images from `tools/gen_dock.py` | a copy of the host's Dock (starry sky, GO with its chevrons, the two side handles) built from the Dock reference of template release 1, so that the PC pictures show the whole screen as the real Phone draws it. It is a mock of the host part, not part of the App. The scenario checks every value of the reference (`dock-check.md` next to the pictures) |
 | PC renderer | `ports/pc/` | `tc_render`: renders the screens in English and German to PNG with LVGL, drives the real widgets with synthetic touches and fails if a gesture does not do what the design says |
 | Tools | `tools/` | the generators for the tables, icons, images and fonts, and a font cost measurement |
 
@@ -87,4 +87,4 @@ A wrong table in a signal book is worse than none, so correctness is built into 
 4. **Structure checks.** The tests also check what a vector cannot: both languages present for every text, drawings inside their box, no duplicate id, a symbol from a single source is not shown, 30 languages in the planned order, none of them marked as checked.
 5. **Round trips.** Hex and tap code encode and decode back to the text, with the UTF-8 edge cases (overlong forms, surrogates, truncated sequences, multi-byte characters).
 6. **Honest status.** Facts that are uncertain stay marked as uncertain in the data and in the screens: the field-manual symbols are labelled as not ICAO, the body signal angles as approximate, every translation as not checked by a native speaker.
-7. **Two tests run in CI** on Ubuntu 24.04 and on Windows (MinGW): `core` (`tc_tests`) and `ui_scenario` (`tc_render`).
+7. **Three tests run in CI** on Ubuntu 24.04 and on Windows (MinGW): `core` (`tc_tests`), `ui_scenario` (`tc_render`) and `arabic_forms_current`.
