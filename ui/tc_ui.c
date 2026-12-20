@@ -288,6 +288,10 @@ void tc_ui_create(lv_obj_t *screen, tc_app_t *app, const tc_ui_cfg_t *cfg)
     lv_obj_set_style_bg_color(screen, TC_COL(TC_C_BACKGROUND), 0);
     lv_obj_set_style_bg_opa(screen, LV_OPA_COVER, 0);
     lv_obj_remove_flag(screen, LV_OBJ_FLAG_SCROLLABLE);
+    /* right-to-left text (Arabic, Persian, Hebrew): the direction of a text is the one of its first
+     * strong letter, for every label below. Without this every label is left to right and the words,
+     * the final ! ? . and the gap "..." of a right-to-left phrase stand on the wrong side. */
+    lv_obj_set_style_base_dir(screen, LV_BASE_DIR_AUTO, 0);
 
     UI.area = mk_box(screen, 0, 0, TC_SCREEN_W, TC_AREA_H);
     build_header();
