@@ -83,6 +83,6 @@ It writes the Inter fonts for the screens, the big fonts of the hex board, and o
 
 For a new phrase language, add it to `data/phrases.json` with `native_speaker_checked` set to `false`, then follow [TRANSLATIONS.md](TRANSLATIONS.md).
 
-## On the device (later)
+## On the Phone
 
-The host will build `core/` and `ui/` (without `ui/tc_dock_mock.c`) as a component, draw its own Dock and give the App its clock and its touches. LVGL 9.6.0 is the version the Phone locks.
+The root `CMakeLists.txt` hands over to `phone/component.cmake` when ESP-IDF builds it (`ESP_PLATFORM`): `core/`, `ui/` without the Dock mock, the App's images and fonts, and `phone/`. The Phone (`main/idf_component.yml`) takes the repository as a component pinned to a commit; its `CONFIG_SIMPLEGO_APP_TRADECRAFT` leaves it out of a build. The host may offer its own fonts in place of the App's copies (build property `SG_APP_HOST_FONTS`, the same Inter files, sizes, characters and converter options). The Phone builds LVGL with right-to-left text and Arabic shaping (`CONFIG_LV_USE_BIDI`, `CONFIG_LV_USE_ARABIC_PERSIAN_CHARS`), which the phrase section needs. LVGL 9.6.0 is the version the Phone locks.

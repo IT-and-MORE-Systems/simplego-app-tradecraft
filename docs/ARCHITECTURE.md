@@ -2,7 +2,7 @@
 
 SimpleGo Tradecraft (`simplego.tradecraft`) is an offline signal book: eight sections of tables, signs, practice and phrases that need no network, no radio and no account. It is meant to run on every SimpleGo device that supports it.
 
-This repository holds the App core, its data, its screens and a PC renderer, built and tested on a PC. It is not yet on a device.
+This repository holds the App core, its data, its screens and a PC renderer, built and tested on a PC, and in `phone/` the adapter that makes it an App of the SimpleGo Phone.
 
 ## Parts
 
@@ -67,15 +67,19 @@ The Morse key classifier measures what the user does with a key; it does not pro
 ## Trust boundaries
 
 - **No network.** There is no network code in this repository. Nothing is sent.
-- **No storage.** The App keeps nothing between runs: no history, no texts, no settings file. Nothing leaves the device and nothing is written to it.
+- **Little storage.** No history and no texts. On the Phone the App keeps the hex board's pace and repeat and the phrase chosen with its language, sealed with the profile; Remove deletes them. Nothing leaves the device.
 - **No secret.** There is no key, no account and no identifier in the App.
 - **Untrusted input** is what the user types or taps: a text for the hex board, the tap code or Morse (checked as UTF-8, limited to 64, each character looked up, a refusal carries the offset and the code point), a list of received hex characters (a value above 15 is refused, an odd count is reported, invalid UTF-8 is marked) and a stream of key presses (more signals than any character has is flagged as an overflow, not dropped).
 - **Compiled-in data** (the tables, the texts, the phrases) is trusted only because it is generated from `data/` and checked against sources by the tests. It is read-only.
-- **The host** (a future SimpleGo device) will draw the Dock and pass touches and the clock to the App. The App asks nothing of it that changes the device.
+- **The host** draws the Dock and passes touches and the clock to the App. On the Phone the App asks one thing that changes the device: while a signal flashes, the automatic lock waits, and falls due when the signal ends.
 
 ## Morse and SOS Light
 
 Section 8 offers the Morse table and two practice modes inside Tradecraft. It is separate from SOS Light, the light signal App. No button opens SOS Light from the Morse section yet, because SOS Light does not exist as a host App yet and a switch without a backend is not shown.
+
+## On the SimpleGo Phone
+
+`phone/tc_phone.c` is the App's descriptor for the Phone's App host: its page (480 x 708 above the Dock), the on-screen keyboard for the three text fields, the settings it keeps, the host's way back (the same as the chevron) and the button "Open SOS Light" on the Morse table, shown only while SOS Light is installed and active. GO's hold stays the host's (the security centre). A lock closes the page at once and what was typed is overwritten.
 
 ## How correctness is enforced
 

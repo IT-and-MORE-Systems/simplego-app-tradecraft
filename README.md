@@ -13,7 +13,7 @@
 
 ## State
 
-**App core and UI on the PC, not yet on a device.** The core and the LVGL screens build and are tested on a PC. Nothing here has run on a device yet. The App is meant to run on every SimpleGo device that supports it. Its id is `simplego.tradecraft`.
+**The core and the screens are tested on a PC; the SimpleGo Phone builds them as an App.** The folder `phone/` connects the App to the Phone's App host, and the Phone firmware takes this repository as an ESP-IDF component. The App is meant to run on every SimpleGo device that supports it. Its id is `simplego.tradecraft`.
 
 ## What it is
 
