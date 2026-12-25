@@ -136,15 +136,23 @@ static void type_text(lv_obj_t *ta, const char *s)
 }
 
 static void close_cb(void *ctx) { (void)ctx; g_closed++; }
+/* the host's SOS Light, installed and active or not */
+static bool g_sos_offered;
+static int g_sos_opened;
+static bool sos_offered_cb(void *ctx) { (void)ctx; return g_sos_offered; }
+static void sos_open_cb(void *ctx) { (void)ctx; g_sos_opened++; }
 
 static void build(tc_lang_t lang)
 {
     g_closed = 0;
+    g_sos_offered = false;
+    g_sos_opened = 0;
     tc_ui_shutdown();
     tc_app_init(&g_app, lang);
     lv_obj_t *scr = lv_screen_active();
     lv_obj_clean(scr);
-    tc_ui_cfg_t uc = { .on_close = close_cb, .dock_mock = true, .now = clock_cb, .now_ctx = NULL };
+    tc_ui_cfg_t uc = { .on_close = close_cb, .dock_mock = true, .now = clock_cb, .now_ctx = NULL,
+                       .sos_offered = sos_offered_cb, .sos_open = sos_open_cb };
     tc_ui_create(scr, &g_app, &uc);
     step(100);
 }
@@ -463,6 +471,19 @@ static void scenario(tc_lang_t lang)
     shot("morse-name");
     tap_obj(tc_ui_obj((tc_ui_obj_t)(TC_UI_OBJ_MO_CHOICE0 + (tc_ui_morse_quiz_correct() + 1) % 4)));
     shot("morse-name-wrong");
+    /* "Open SOS Light" only where the host offers it */
+    tab(0);
+    lv_obj_t *sos = tc_ui_obj(TC_UI_OBJ_MO_SOS);
+    check(lv_obj_has_flag(sos, LV_OBJ_FLAG_HIDDEN), "no SOS Light: no button");
+    g_sos_offered = true;
+    tc_ui_refresh();
+    step(50);
+    check(!lv_obj_has_flag(sos, LV_OBJ_FLAG_HIDDEN), "SOS Light offered: the button shows");
+    shot("morse-table-sos");
+    tap_obj(sos);
+    check(g_sos_opened == 1, "the button opens SOS Light");
+    g_sos_offered = false;
+    tc_ui_refresh();
     back();
     check(g_app.page == TC_PAGE_START, "back from Morse");
     back();
