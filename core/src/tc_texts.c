@@ -127,6 +127,7 @@ const tc_text_row_t tc_text_rows[TC_T_COUNT] = {
     [TC_T_MO_TABLE] = {"mo_table", "Table", "Tabelle"},
     [TC_T_MO_KEY] = {"mo_key", "Key it", "Tasten"},
     [TC_T_MO_NAME] = {"mo_name", "Name it", "Benennen"},
+    [TC_T_MO_OPEN_SOS] = {"mo_open_sos", "Open SOS Light", "SOS Light \303\266ffnen"},
     [TC_T_MO_TABLE_NOTE] = {"mo_table_note", "ITU-R M.1677-1. Tap a character to see it flash.", "ITU-R M.1677-1. Zeichen antippen und blinken sehen."},
     [TC_T_MO_RULES] = {"mo_rules", "Dot 1, dash 3, gaps 1, 3 and 7 units", "Punkt 1, Strich 3, Pausen 1, 3 und 7 Einheiten"},
     [TC_T_MO_KEY_Q] = {"mo_key_q", "Key this character", "Taste dieses Zeichen"},

@@ -127,6 +127,7 @@ typedef enum {
     TC_T_MO_TABLE,
     TC_T_MO_KEY,
     TC_T_MO_NAME,
+    TC_T_MO_OPEN_SOS,
     TC_T_MO_TABLE_NOTE,
     TC_T_MO_RULES,
     TC_T_MO_KEY_Q,

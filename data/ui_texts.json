@@ -617,6 +617,11 @@
    "de": "Benennen"
   },
   {
+   "key": "mo_open_sos",
+   "en": "Open SOS Light",
+   "de": "SOS Light öffnen"
+  },
+  {
    "key": "mo_table_note",
    "en": "ITU-R M.1677-1. Tap a character to see it flash.",
    "de": "ITU-R M.1677-1. Zeichen antippen und blinken sehen."
