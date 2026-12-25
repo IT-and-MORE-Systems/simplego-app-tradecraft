@@ -2,22 +2,22 @@
  * Copyright (c) 2026 IT and More Systems (SimpleGo)
  *
  * Section 8: Morse. Tabs: the ITU table (tap a character to see it flash),
- * key a character, name a pattern. A button that opens SOS Light with the
- * typed text is NOT here: SOS Light does not exist as a host App yet, and a
- * button without a working target would be a switch without a backend.
+ * key a character, name a pattern. Where the host offers SOS Light (installed
+ * and active), the table has "Open SOS Light" below it; otherwise nothing.
  */
 #include "tc_morse.h"
 #include "tc_ui_priv.h"
 
 #define TILE_W  140
 #define TILE_H  42
+#define TILE_H_SOS  38              /* room for "Open SOS Light" below */
 
 static lv_obj_t *tile[TC_MORSE_PRACTICE_COUNT], *tile_pat[TC_MORSE_PRACTICE_COUNT];
-static lv_obj_t *t_note, *t_rules;
+static lv_obj_t *t_note, *t_rules, *t_sos;
 static lv_obj_t *k_q, *k_big, *k_pat, *k_dot, *k_key, *k_res, *k_hint, *k_show, *k_next, *k_unit;
 static lv_obj_t *n_pat, *n_q, *n_choice[4], *n_res, *n_next;
 
-static tc_seq_t seq;
+static tc_seq_t *seq;                 /* while the App's page lives */
 static tc_seqplay_t player;
 static int flash_tile = -1;           /* table: the tile that flashes   */
 static bool flash_dot;                /* key tab: the "show me" dot     */
@@ -42,8 +42,8 @@ static void play_char(uint32_t cp)
 {
     char s[2];
     ch_str(cp, s);
-    if (tc_morse_build(&seq, s, false) != TC_MORSE_OK) return;
-    tc_seqplay_start(&player, &seq, TC_UNIT_MS, false);
+    if (tc_morse_build(seq, s, false) != TC_MORSE_OK) return;
+    tc_seqplay_start(&player, seq, TC_UNIT_MS, false);
     playing = true;
 }
 
@@ -55,6 +55,24 @@ static void tile_click(lv_event_t *e)
     flash_tile = i;
     play_char(tc_morse_practice_char((unsigned)i));
     tc_ui_refresh();
+}
+
+static void sos_click(lv_event_t *e)
+{
+    (void)e;
+    if (UI.cfg.sos_open) UI.cfg.sos_open(UI.cfg.ctx);
+}
+
+/* the tiles, smaller while the button below them shows */
+static void layout_tiles(bool sos)
+{
+    int h = sos ? TILE_H_SOS : TILE_H, up = (TILE_H - h) / 2;
+    for (int i = 0; i < (int)TC_MORSE_PRACTICE_COUNT; i++) {
+        lv_obj_set_pos(tile[i], TC_MARGIN + i % 3 * (TILE_W + 5), 38 + i / 3 * (h + 1));
+        lv_obj_set_height(tile[i], h);
+        lv_obj_set_y(lv_obj_get_child(tile[i], 0), (TILE_H - lh(&tc_font_inter_600_20)) / 2 - 1 - up);
+        lv_obj_set_y(tile_pat[i], -up);
+    }
 }
 
 static void build_table(lv_obj_t *p)
@@ -82,6 +100,10 @@ static void build_table(lv_obj_t *p)
         tile_pat[i] = pb;
         UI.obj[TC_UI_OBJ_MO_TILE0 + (int)i] = t;
     }
+    t_sos = mk_button(p, TC_MARGIN, 514, CONTENT_W, 50, false);
+    lv_obj_add_event_cb(t_sos, sos_click, LV_EVENT_CLICKED, NULL);
+    UI.obj[TC_UI_OBJ_MO_SOS] = t_sos;
+    show(t_sos, false);
 }
 
 static void tile_style(int i, bool on)
@@ -99,6 +121,10 @@ static void refresh_table(void)
     at_left(t_note, TC_MARGIN, 8);
     lv_label_set_text(t_rules, tr(TC_T_MO_RULES));
     at_left(t_rules, TC_MARGIN, 26);
+    bool sos = UI.cfg.sos_offered && UI.cfg.sos_offered(UI.cfg.ctx);
+    layout_tiles(sos);
+    show(t_sos, sos);
+    if (sos) button_set_text(t_sos, tr(TC_T_MO_OPEN_SOS));
     bool on = false;
     if (playing) {
         tc_seqview_t v = tc_seqplay_poll(&player);
@@ -302,6 +328,7 @@ static void refresh_name(void)
 
 void tc_ui_morse_build(lv_obj_t *pane[])
 {
+    if (!seq) seq = lv_malloc_zeroed(sizeof *seq);
     tc_seqplay_init(&player, clk, NULL);
     tc_key_init(&key, clk, NULL, key_unit);
     tc_rng_seed(&rng, 1969u);
@@ -337,6 +364,15 @@ void tc_ui_morse_tick(void)
 
 uint32_t tc_ui_morse_target(void) { return k_target; }
 int tc_ui_morse_quiz_correct(void) { return quiz.correct; }
+
+bool tc_ui_morse_playing(void) { return playing; }
+
+void tc_ui_morse_wipe(void)
+{
+    lv_free(seq);
+    seq = NULL;
+    memset(&player, 0, sizeof player);
+}
 
 void tc_ui_morse_leave(void)
 {

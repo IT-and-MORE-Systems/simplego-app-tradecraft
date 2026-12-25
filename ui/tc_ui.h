@@ -21,12 +21,24 @@ typedef struct {
     bool dock_mock;                /* draw the static copy of the host Dock (PC only) */
     tc_now_fn now;                 /* clock for the players; NULL: lv_tick_get */
     void *now_ctx;
+    /* SOS Light, if the host offers it now (installed and active): the Morse
+     * section shows "Open SOS Light". NULL: no host, no button. */
+    bool (*sos_offered)(void *ctx);
+    void (*sos_open)(void *ctx);
 } tc_ui_cfg_t;
 
 void tc_ui_create(lv_obj_t *screen, tc_app_t *app, const tc_ui_cfg_t *cfg);
 void tc_ui_refresh(void);          /* re-read the controller, redraw every text */
 void tc_ui_tick(void);
 void tc_ui_shutdown(void);         /* call before the screen is deleted: events are ignored from then on */             /* poll the players (also called by an LVGL timer) */
+/* The UI goes: the players stop, what was typed and received is overwritten
+ * and the timer is deleted. The host deletes the screen afterwards. */
+void tc_ui_destroy(void);
+/* The open section flashes a signal now (hex board, tap code, Morse, alpine) */
+bool tc_ui_signalling(void);
+/* The host's way back, the same as the chevron: from a section to the start
+ * page. False on the start page (the host then closes the App). */
+bool tc_ui_back(void);
 
 /* ---- hooks for the PC scenario (they only look, or send a click) --------- */
 typedef enum {
@@ -48,7 +60,8 @@ typedef enum {
     TC_UI_OBJ_TILE0 = TC_UI_OBJ_PH_SHEET_ROW0 + 30,                          /* generic grid tiles + 40 */
     TC_UI_OBJ_DETAIL_CLOSE = TC_UI_OBJ_TILE0 + 40, TC_UI_OBJ_FLAG_DETAIL_CLOSE,
     TC_UI_OBJ_SEMA0, TC_UI_OBJ_FLAGT0 = TC_UI_OBJ_SEMA0 + 30,      /* semaphore tiles (26 + 3 special), flag tiles (26) */
-    TC_UI_OBJ_COUNT = TC_UI_OBJ_FLAGT0 + 30
+    TC_UI_OBJ_MO_SOS = TC_UI_OBJ_FLAGT0 + 30,                    /* "Open SOS Light" */
+    TC_UI_OBJ_COUNT
 } tc_ui_obj_t;
 lv_obj_t *tc_ui_obj(tc_ui_obj_t which);
 lv_obj_t *tc_ui_hex_ta(void);

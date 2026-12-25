@@ -401,4 +401,13 @@ void tc_ui_hex_leave(void)
     if (play.running) stop_play();
 }
 
+bool tc_ui_hex_playing(void) { return play.running; }
+
+void tc_ui_hex_wipe(void)
+{
+    memset(rx, 0, sizeof rx);
+    rx_n = 0;
+    memset(&play, 0, sizeof play);      /* the player holds the text's bytes */
+}
+
 lv_obj_t *tc_ui_hex_ta(void) { return tx_ta; }

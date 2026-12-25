@@ -117,3 +117,4 @@ void tc_ui_alpine_tick(void)
 }
 
 void tc_ui_alpine_leave(void) { tc_alpine_stop(&timer); }
+bool tc_ui_alpine_playing(void) { return timer.running; }

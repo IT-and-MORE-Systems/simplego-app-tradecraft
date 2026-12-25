@@ -3,12 +3,71 @@
  */
 #include "tc_ui_priv.h"
 
+#ifndef TC_NO_DOCK_MOCK
 #include "tc_dock_mock.h"
+#endif
 
 tc_ui_t UI;
 static bool s_alive;
 
+static lv_timer_t *s_timer;
+
 void tc_ui_shutdown(void) { s_alive = false; }
+
+static void leave_sections(void)
+{
+    tc_ui_hex_leave();
+    tc_ui_tap_leave();
+    tc_ui_alpine_leave();
+    tc_ui_morse_leave();
+}
+
+/* what was typed is overwritten where it stands */
+static void wipe_field(lv_obj_t *ta)
+{
+    if (!ta) return;
+    char *t = (char *)lv_textarea_get_text(ta);
+    if (t[0]) memset(t, ' ', strlen(t));
+    lv_textarea_set_text(ta, "");
+}
+
+void tc_ui_destroy(void)
+{
+    if (!UI.app) return;
+    s_alive = false;
+    leave_sections();
+    wipe_field(tc_ui_hex_ta());
+    wipe_field(tc_ui_tap_ta());
+    wipe_field(tc_ui_spell_ta());
+    tc_ui_hex_wipe();
+    tc_ui_tap_wipe();
+    tc_ui_morse_wipe();
+    if (s_timer) lv_timer_delete(s_timer);
+    s_timer = NULL;
+    memset(&UI, 0, sizeof(UI));
+}
+
+bool tc_ui_signalling(void)
+{
+    if (!s_alive) return false;
+    switch (UI.app->page) {
+    case TC_SEC_HEX: return tc_ui_hex_playing();
+    case TC_SEC_TAP: return tc_ui_tap_playing();
+    case TC_SEC_ALPINE: return tc_ui_alpine_playing();
+    case TC_SEC_MORSE: return tc_ui_morse_playing();
+    default: return false;
+    }
+}
+
+bool tc_ui_back(void)
+{
+    if (!s_alive) return false;
+    if (UI.app->page == TC_PAGE_START) return false;
+    leave_sections();
+    tc_app_back(UI.app);
+    tc_ui_refresh();
+    return true;
+}
 
 uint32_t tc_ui_now(void)
 {
@@ -191,6 +250,7 @@ static const tc_text_id_t k_tab_text[TC_SEC_COUNT][TC_TABS_MAX] = {
 static void back_click(lv_event_t *e)
 {
     (void)e;
+    if (tc_ui_back()) return;
     bool closed = tc_app_back(UI.app);
     tc_ui_refresh();
     if (closed && UI.cfg.on_close) UI.cfg.on_close(UI.cfg.ctx);
@@ -315,12 +375,13 @@ void tc_ui_create(lv_obj_t *screen, tc_app_t *app, const tc_ui_cfg_t *cfg)
     tc_ui_phrases_build(UI.pane[TC_SEC_PHRASES]);
     tc_ui_morse_build(UI.pane[TC_SEC_MORSE]);
 
+#ifndef TC_NO_DOCK_MOCK
     if (cfg->dock_mock) {                       /* MOCK of the host Dock, see tc_dock_mock.h */
         tc_dock_mock_create(screen);
     }
-    static lv_timer_t *timer;
-    if (timer) lv_timer_delete(timer);
-    timer = lv_timer_create((lv_timer_cb_t)tc_ui_tick, 20, NULL);
+#endif
+    if (s_timer) lv_timer_delete(s_timer);
+    s_timer = lv_timer_create((lv_timer_cb_t)tc_ui_tick, 20, NULL);
     s_alive = true;
     tc_ui_refresh();
 }

@@ -29,9 +29,10 @@ static lv_obj_t *tr_hint, *tr_dot, *tr_play, *tr_next, *tr_result;
 
 static tc_tapcode_t code;
 static tc_tap_status_t code_status = TC_TAP_EMPTY;
-static tc_seq_t seq;
+/* the large buffers live while the App's page does (tc_ui_tap_wipe) */
+static tc_seq_t *seq;
 static tc_seqplay_t player;
-static unsigned seg_letter[TC_SEQ_MAX_SEGS];
+static unsigned *seg_letter;               /* TC_SEQ_MAX_SEGS */
 static bool playing;
 /* receive */
 static uint8_t rx_r[TC_TAP_MAX_CHARS], rx_c[TC_TAP_MAX_CHARS];
@@ -143,7 +144,7 @@ static void rebuild_code(void)
     code_status = tc_tap_encode(&code, lv_textarea_get_text(tx_ta));
     tc_seqplay_stop(&player);
     playing = false;
-    if (code_status == TC_TAP_OK && tc_tap_seq_build(&seq, &code)) {
+    if (code_status == TC_TAP_OK && tc_tap_seq_build(seq, &code)) {
         /* which letter each segment belongs to */
         unsigned s = 0, letter = 0;
         bool first = true;
@@ -165,7 +166,7 @@ static void play_click(lv_event_t *e)
     (void)e;
     if (playing) { tc_seqplay_stop(&player); playing = false; tc_ui_refresh(); return; }
     if (code_status != TC_TAP_OK) return;
-    tc_seqplay_start(&player, &seq, TC_UNIT_MS, false);
+    tc_seqplay_start(&player, seq, TC_UNIT_MS, false);
     playing = true;
     tc_ui_refresh();
 }
@@ -200,7 +201,7 @@ static void refresh_send(void)
         tc_seqview_t v = tc_seqplay_poll(&player);
         if (v.running) {
             on = v.on;
-            unsigned li = v.seg < seq.n ? seg_letter[v.seg] : 0;
+            unsigned li = v.seg < seq->n ? seg_letter[v.seg] : 0;
             if (li < code.n && code.row[li]) {
                 hi_r = code.row[li];
                 hi_c = code.col[li];
@@ -335,8 +336,8 @@ static void tr_new_letter(void)
     tr_row = (int)(v / 5u) + 1;
     tr_col = (int)(v % 5u) + 1;
     tr_state = 1;
-    tc_tap_seq_cell(&seq, (unsigned)tr_row, (unsigned)tr_col);
-    tc_seqplay_start(&player, &seq, TC_UNIT_MS, false);
+    tc_tap_seq_cell(seq, (unsigned)tr_row, (unsigned)tr_col);
+    tc_seqplay_start(&player, seq, TC_UNIT_MS, false);
     playing = true;
 }
 
@@ -345,8 +346,8 @@ static void tr_play_click(lv_event_t *e)
     (void)e;
     if (tr_state == 0 || tr_state >= 2) tr_new_letter();
     else {                                          /* play the same taps again */
-        tc_tap_seq_cell(&seq, (unsigned)tr_row, (unsigned)tr_col);
-        tc_seqplay_start(&player, &seq, TC_UNIT_MS, false);
+        tc_tap_seq_cell(seq, (unsigned)tr_row, (unsigned)tr_col);
+        tc_seqplay_start(&player, seq, TC_UNIT_MS, false);
         playing = true;
     }
     tc_ui_refresh();
@@ -412,6 +413,8 @@ static void refresh_trainer(void)
 
 void tc_ui_tap_build(lv_obj_t *pane[])
 {
+    if (!seq) seq = lv_malloc_zeroed(sizeof *seq);
+    if (!seg_letter) seg_letter = lv_malloc_zeroed(TC_SEQ_MAX_SEGS * sizeof *seg_letter);
     tc_seqplay_init(&player, clk, NULL);
     tc_rng_seed(&rng, 20261219u);
     rx_n = 0; rx_pending_row = 0; tr_state = 0; playing = false;
@@ -448,6 +451,22 @@ void tc_ui_tap_leave(void)
 {
     tc_seqplay_stop(&player);
     playing = false;
+}
+
+bool tc_ui_tap_playing(void) { return playing; }
+
+void tc_ui_tap_wipe(void)
+{
+    memset(rx_r, 0, sizeof rx_r);
+    memset(rx_c, 0, sizeof rx_c);
+    rx_n = 0;
+    rx_pending_row = 0;
+    memset(&code, 0, sizeof code);
+    if (seq) memset(seq, 0, sizeof *seq);
+    lv_free(seq);
+    lv_free(seg_letter);
+    seq = NULL;
+    seg_letter = NULL;
 }
 
 lv_obj_t *tc_ui_tap_ta(void) { return tx_ta; }
