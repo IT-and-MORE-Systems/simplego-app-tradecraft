@@ -77,6 +77,22 @@ The Morse key classifier measures what the user does with a key; it does not pro
 
 Section 8 offers the Morse table and two practice modes inside Tradecraft. It is separate from SOS Light, the light signal App. No button opens SOS Light from the Morse section yet, because SOS Light does not exist as a host App yet and a switch without a backend is not shown.
 
+## Movements
+
+Nothing on the page changes from one frame to the next (`ui/tc_slide.c`):
+
+| Change | Movement |
+|---|---|
+| a section opens from the start page | from the right over the start page, which gives way a little, 760 ms |
+| back to the start page | away to the right, 680 ms |
+| a section of a page (the names under the title) | side by side on one strip, 760 ms; it also follows the finger (640 ms after it), and gives way like rubber at the ends |
+| the line under the names | goes along: its front edge runs ahead, its back edge follows; the names blend |
+| a detail card, the list of languages | from below, 760 ms, and down again, 680 ms |
+| another phrase, another question in the practices, the other alpine signal | the old one out to the left, the new one in, 420 ms |
+| a choice (a button of a group) | its colours blend, 280 ms |
+
+What goes and what comes are taken as pictures, and the pictures slide: a page of 26 drawings is not drawn again in every frame. Whatever takes time happens before the first frame, while the old page stands. A section is built (10 to 540 ms on the Phone) one at a time while the start page stands untouched, or else right before it slides in. While the page moves it takes no touch and no signal plays; a finger that moves the page presses nothing. Without memory for the pictures the change shows at once.
+
 ## On the SimpleGo Phone
 
 `phone/tc_phone.c` is the App's descriptor for the Phone's App host: its page (480 x 708 above the Dock), the on-screen keyboard for the three text fields, the settings it keeps, the host's way back (the same as the chevron) and the button "Open SOS Light" on the Morse table, shown only while SOS Light is installed and active. GO's hold stays the host's (the security centre). A lock closes the page at once and what was typed is overwritten.

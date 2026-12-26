@@ -40,7 +40,7 @@ Every table is a data file in `data/`. The C tables are generated from them, and
 
 ## Screens
 
-English and German screenshots of the screens are in [docs/screens/](docs/screens/). The Dock in them is a mock of the host's Dock, drawn only for the PC pictures.
+English and German screenshots of the screens are in [docs/screens/](docs/screens/). The pictures `move-*` show pages, sections and cards on their way: nothing on the page jumps. The Dock in them is a mock of the host's Dock, drawn only for the PC pictures.
 
 ## Getting started
 
