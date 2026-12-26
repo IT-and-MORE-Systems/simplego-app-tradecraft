@@ -1,9 +1,9 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # Copyright (c) 2026 IT and More Systems (SimpleGo)
 #
-# Tradecraft as a component of the SimpleGo Phone. The host says which of its
-# own fonts the App may use in place of its copies (the same Inter, sizes and
-# characters): build property SG_APP_HOST_FONTS, "inter_400_13;...".
+# Tradecraft as a component of the SimpleGo Phone. It brings all its fonts.
+# The Phone's Inter fonts of the same sizes carry fewer kerning pairs: with
+# them a hint on the semaphore page wrapped under the pictures.
 
 set(_root "${CMAKE_CURRENT_LIST_DIR}/..")
 get_filename_component(_root "${_root}" ABSOLUTE)
@@ -21,14 +21,6 @@ file(GLOB _images "${_root}/ui/images/tc_img_*.c")
 file(GLOB _fonts "${_root}/ui/fonts/tc_font_*.c")
 
 set(_defs TC_NO_DOCK_MOCK)
-idf_build_get_property(_host_fonts SG_APP_HOST_FONTS)
-foreach(_f IN LISTS _host_fonts)
-    set(_own "${_root}/ui/fonts/tc_font_${_f}.c")
-    if(_own IN_LIST _fonts)
-        list(REMOVE_ITEM _fonts "${_own}")
-        list(APPEND _defs "tc_font_${_f}=ui_font_${_f}")
-    endif()
-endforeach()
 
 set(_all ${_srcs} ${_images} ${_fonts})
 # the Phone may be built without this App (CONFIG_SIMPLEGO_APP_TRADECRAFT)
