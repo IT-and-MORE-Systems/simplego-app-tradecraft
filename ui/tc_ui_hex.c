@@ -408,6 +408,7 @@ void tc_ui_hex_wipe(void)
     memset(rx, 0, sizeof rx);
     rx_n = 0;
     memset(&play, 0, sizeof play);      /* the player holds the text's bytes */
+    tx_ta = NULL;                       /* the field goes with the page */
 }
 
 lv_obj_t *tc_ui_hex_ta(void) { return tx_ta; }

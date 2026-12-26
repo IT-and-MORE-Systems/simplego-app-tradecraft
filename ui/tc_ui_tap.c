@@ -466,6 +466,7 @@ void tc_ui_tap_wipe(void)
     lv_free(seq);
     lv_free(seg_letter);
     seq = NULL;
+    tx_ta = NULL;                       /* the field goes with the page */
     seg_letter = NULL;
 }
 

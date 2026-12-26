@@ -9,6 +9,7 @@
 
 tc_ui_t UI;
 static bool s_alive;
+static bool s_building;     /* a builder's own refresh waits for the outer one */
 
 static lv_timer_t *s_timer;
 
@@ -42,6 +43,7 @@ void tc_ui_destroy(void)
     tc_ui_hex_wipe();
     tc_ui_tap_wipe();
     tc_ui_morse_wipe();
+    tc_ui_spell_wipe();
     if (s_timer) lv_timer_delete(s_timer);
     s_timer = NULL;
     memset(&UI, 0, sizeof(UI));
@@ -343,6 +345,11 @@ void tc_ui_create(lv_obj_t *screen, tc_app_t *app, const tc_ui_cfg_t *cfg)
     UI.app = app;
     UI.cfg = *cfg;
     UI.screen = screen;
+    /* nothing of an earlier screen is kept: the sections are built later */
+    tc_ui_hex_wipe();
+    tc_ui_tap_wipe();
+    tc_ui_morse_wipe();
+    tc_ui_spell_wipe();
 
     lv_obj_remove_style_all(screen);
     lv_obj_set_style_bg_color(screen, TC_COL(TC_C_BACKGROUND), 0);
@@ -366,15 +373,6 @@ void tc_ui_create(lv_obj_t *screen, tc_app_t *app, const tc_ui_cfg_t *cfg)
             UI.pane[s][t] = nt > 1 ? mk_box(UI.page[s], 0, Y_CONTENT, TC_SCREEN_W, PANE_H)
                                    : mk_box(UI.page[s], 0, Y_CONTENT_1, TC_SCREEN_W, PANE1_H);
     }
-    tc_ui_hex_build(UI.pane[TC_SEC_HEX]);
-    tc_ui_tap_build(UI.pane[TC_SEC_TAP]);
-    tc_ui_ground_build(UI.pane[TC_SEC_GROUND]);
-    tc_ui_alpine_build(UI.pane[TC_SEC_ALPINE]);
-    tc_ui_spell_build(UI.pane[TC_SEC_SPELL]);
-    tc_ui_flags_build(UI.pane[TC_SEC_FLAGS]);
-    tc_ui_phrases_build(UI.pane[TC_SEC_PHRASES]);
-    tc_ui_morse_build(UI.pane[TC_SEC_MORSE]);
-
 #ifndef TC_NO_DOCK_MOCK
     if (cfg->dock_mock) {                       /* MOCK of the host Dock, see tc_dock_mock.h */
         tc_dock_mock_create(screen);
@@ -384,6 +382,29 @@ void tc_ui_create(lv_obj_t *screen, tc_app_t *app, const tc_ui_cfg_t *cfg)
     s_timer = lv_timer_create((lv_timer_cb_t)tc_ui_tick, 20, NULL);
     s_alive = true;
     tc_ui_refresh();
+}
+
+/* ---- the sections, each built when it first shows ----------------------------- */
+
+/* all eight at once took over a second on the ESP32-P4 at every opening */
+static void build_section(int s)
+{
+    lv_obj_t *ta = NULL;
+    s_building = true;
+    UI.built[s] = true;
+    switch (s) {
+    case TC_SEC_HEX: tc_ui_hex_build(UI.pane[s]); ta = tc_ui_hex_ta(); break;
+    case TC_SEC_TAP: tc_ui_tap_build(UI.pane[s]); ta = tc_ui_tap_ta(); break;
+    case TC_SEC_GROUND: tc_ui_ground_build(UI.pane[s]); break;
+    case TC_SEC_ALPINE: tc_ui_alpine_build(UI.pane[s]); break;
+    case TC_SEC_SPELL: tc_ui_spell_build(UI.pane[s]); ta = tc_ui_spell_ta(); break;
+    case TC_SEC_FLAGS: tc_ui_flags_build(UI.pane[s]); break;
+    case TC_SEC_PHRASES: tc_ui_phrases_build(UI.pane[s]); break;
+    case TC_SEC_MORSE: tc_ui_morse_build(UI.pane[s]); break;
+    default: break;
+    }
+    s_building = false;
+    if (ta && UI.cfg.text_field) UI.cfg.text_field(UI.cfg.ctx, ta);
 }
 
 /* ---- refresh ------------------------------------------------------------------ */
@@ -441,9 +462,10 @@ static void refresh_tabs(void)
 
 void tc_ui_refresh(void)
 {
-    if (!s_alive) return;
+    if (!s_alive || s_building) return;
     int page = UI.app->page;
     bool start = page == TC_PAGE_START;
+    if (!start && page >= 0 && page < TC_SEC_COUNT && !UI.built[page]) build_section(page);
     show(UI.start, start);
     for (int s = 0; s < TC_SEC_COUNT; s++) show(UI.page[s], s == page);
     if (UI.detail) show(UI.detail, false);

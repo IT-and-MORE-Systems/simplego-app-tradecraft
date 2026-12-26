@@ -42,6 +42,7 @@ typedef struct {
     lv_obj_t *tab[TC_TABS_MAX], *tab_ul;
     lv_obj_t *tab_hit[TC_TABS_MAX];
     lv_obj_t *detail;                    /* overlay of the ground section */
+    bool built[TC_SEC_COUNT];             /* sections built so far */
     lv_obj_t *flag_detail;               /* overlay of the flags section */
     lv_obj_t *obj[TC_UI_OBJ_COUNT];
 } tc_ui_t;
@@ -98,6 +99,7 @@ void tc_ui_alpine_leave(void);
 bool tc_ui_alpine_playing(void);
 void tc_ui_spell_build(lv_obj_t *pane[]);
 void tc_ui_spell_refresh(void);
+void tc_ui_spell_wipe(void);
 void tc_ui_flags_build(lv_obj_t *pane[]);
 void tc_ui_flags_refresh(void);
 void tc_ui_phrases_build(lv_obj_t *pane[]);

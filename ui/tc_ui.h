@@ -25,6 +25,8 @@ typedef struct {
      * section shows "Open SOS Light". NULL: no host, no button. */
     bool (*sos_offered)(void *ctx);
     void (*sos_open)(void *ctx);
+    /* a text field was built (a section is built when it first shows) */
+    void (*text_field)(void *ctx, lv_obj_t *ta);
 } tc_ui_cfg_t;
 
 void tc_ui_create(lv_obj_t *screen, tc_app_t *app, const tc_ui_cfg_t *cfg);

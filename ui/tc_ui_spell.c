@@ -162,3 +162,6 @@ void tc_ui_spell_refresh(void)
 }
 
 lv_obj_t *tc_ui_spell_ta(void) { return ta; }
+
+/* the field goes with the page */
+void tc_ui_spell_wipe(void) { ta = NULL; }

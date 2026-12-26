@@ -100,6 +100,11 @@ static void ta_keyboard(lv_event_t *e)
     p->h->keyboard(p->h->ctx, lv_event_get_target_obj(e));
 }
 
+static void text_field(void *ctx, lv_obj_t *ta)
+{
+    lv_obj_add_event_cb(ta, ta_keyboard, LV_EVENT_CLICKED, ctx);
+}
+
 static void *page_open(struct _lv_obj_t *parent, const sg_app_page_host_t *host, void *ctx)
 {
     (void)ctx;
@@ -111,15 +116,12 @@ static void *page_open(struct _lv_obj_t *parent, const sg_app_page_host_t *host,
     load(p);
     const tc_ui_cfg_t uc = {
         .on_close = chevron, .ctx = p, .now = now_ms, .now_ctx = p,
-        .sos_offered = sos_offered, .sos_open = sos_open,
+        .sos_offered = sos_offered, .sos_open = sos_open, .text_field = text_field,
     };
     tc_ui_create(p->scr, &p->app, &uc);
     /* the UI cleared the screen's style, its place and size with it */
     lv_obj_set_pos(p->scr, 0, 0);
     lv_obj_set_size(p->scr, SG_APP_PAGE_W, SG_APP_PAGE_H);
-    lv_obj_add_event_cb(tc_ui_hex_ta(), ta_keyboard, LV_EVENT_CLICKED, p);
-    lv_obj_add_event_cb(tc_ui_tap_ta(), ta_keyboard, LV_EVENT_CLICKED, p);
-    lv_obj_add_event_cb(tc_ui_spell_ta(), ta_keyboard, LV_EVENT_CLICKED, p);
     p->tick = lv_timer_create(signal_tick, SIGNAL_TICK_MS, p);
     return p;
 }
