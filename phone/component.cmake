@@ -33,7 +33,8 @@ idf_component_register(
     INCLUDE_DIRS "${_root}/phone/include"
     PRIV_INCLUDE_DIRS "${_root}/core/include" "${_root}/ui/fonts" "${_root}/ui/images"
     REQUIRES sg_app_sdk
-    PRIV_REQUIRES lvgl__lvgl heap)
+    PRIV_REQUIRES lvgl__lvgl heap
+    LDFRAGMENTS "${_root}/phone/linker.lf")
 
 if(_all)
     target_compile_definitions(${COMPONENT_LIB} PRIVATE ${_defs})

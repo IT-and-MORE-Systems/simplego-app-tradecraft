@@ -1,0 +1,18 @@
+# Tradecraft's variables go to external RAM where the host allows it
+# (CONFIG_SPIRAM_ALLOW_BSS_SEG_EXTERNAL_MEMORY): about 5.5 KB that would
+# otherwise sit in the internal RAM of the host from its start on. Nothing of
+# it is used from an interrupt or while the flash is written. The scheme is
+# its own: ESP-IDF's "extram_bss" comes with esp_wifi, which not every host
+# builds.
+[scheme:tradecraft_extram]
+entries:
+    bss -> extern_ram
+    common -> extern_ram
+
+[mapping:tradecraft_app]
+archive: libsimplego-app-tradecraft.a
+entries:
+    if ESP_ALLOW_BSS_SEG_EXTERNAL_MEMORY = y:
+        * (tradecraft_extram)
+    else:
+        * (default)
