@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: AGPL-3.0-only
  * Copyright (c) 2026 IT and More Systems (SimpleGo)
  */
+#include "tc_slide.h"
 #include "tc_ui_priv.h"
 
 #ifndef TC_NO_DOCK_MOCK
@@ -12,6 +13,13 @@ static bool s_alive;
 static bool s_building;     /* a builder's own refresh waits for the outer one */
 
 static lv_timer_t *s_timer;
+static uint32_t s_quiet;    /* since when nothing was touched and nothing moved */
+
+/* the sections that are not built yet are built one by one while the page
+ * stands, so that the first visit slides at once */
+#define AHEAD_MS    700
+
+static void build_section(int s);
 
 void tc_ui_shutdown(void) { s_alive = false; }
 
@@ -44,6 +52,7 @@ void tc_ui_destroy(void)
     tc_ui_tap_wipe();
     tc_ui_morse_wipe();
     tc_ui_spell_wipe();
+    tc_slide_done();
     if (s_timer) lv_timer_delete(s_timer);
     s_timer = NULL;
     memset(&UI, 0, sizeof(UI));
@@ -61,13 +70,22 @@ bool tc_ui_signalling(void)
     }
 }
 
-bool tc_ui_back(void)
+static void to_start(int arg)
 {
-    if (!s_alive) return false;
-    if (UI.app->page == TC_PAGE_START) return false;
+    (void)arg;
     leave_sections();
     tc_app_back(UI.app);
     tc_ui_refresh();
+}
+
+/* an open card or list first, then the section */
+bool tc_ui_back(void)
+{
+    if (!s_alive) return false;
+    if (tc_slide_busy()) return true;
+    if (tc_ui_ground_card_close() || tc_ui_flags_card_close() || tc_ui_phrases_list_close()) return true;
+    if (UI.app->page == TC_PAGE_START) return false;
+    tc_slide(TC_SLIDE_POP, NULL, to_start, 0);
     return true;
 }
 
@@ -201,12 +219,25 @@ void button_set_text(lv_obj_t *btn, const char *text)
     lv_obj_center(t);
 }
 
-void button_set_active(lv_obj_t *btn, bool active)
+static void button_paint(lv_obj_t *btn, int v)
 {
-    lv_obj_t *t = lv_obj_get_child(btn, 0);
-    lv_obj_set_style_border_color(btn, TC_COL(active ? TC_C_GOLD : TC_C_TILE_BORDER), 0);
-    lv_obj_set_style_bg_color(btn, TC_COL(active ? TC_C_GOLD_FILL : TC_C_SURFACE), 0);
-    lv_obj_set_style_text_color(t, TC_COL(active ? TC_C_GOLD_TOP : TC_C_TEXT), 0);
+    lv_obj_set_style_border_color(btn, TC_COL(tc_mix(TC_C_TILE_BORDER, TC_C_GOLD, v)), 0);
+    lv_obj_set_style_bg_color(btn, TC_COL(tc_mix(TC_C_SURFACE, TC_C_GOLD_FILL, v)), 0);
+    lv_obj_set_style_text_color(lv_obj_get_child(btn, 0), TC_COL(tc_mix(TC_C_TEXT, TC_C_GOLD_TOP, v)), 0);
+}
+
+/* the choice changes its colours, it does not jump */
+void button_set_active(lv_obj_t *btn, bool active) { tc_tint(btn, active, button_paint); }
+
+/* a wrong answer: amber frame and text; off: as an answer that is not chosen */
+void button_set_wrong(lv_obj_t *btn, bool wrong)
+{
+    if (!wrong) {
+        button_paint(btn, 0);
+        return;
+    }
+    lv_obj_set_style_border_color(btn, TC_COL(TC_C_WARNING), 0);
+    lv_obj_set_style_text_color(lv_obj_get_child(btn, 0), TC_COL(TC_C_WARNING), 0);
 }
 
 lv_obj_t *mk_textfield(lv_obj_t *parent, int x, int y, int w, int h, lv_obj_t **ta_out)
@@ -252,28 +283,66 @@ static const tc_text_id_t k_tab_text[TC_SEC_COUNT][TC_TABS_MAX] = {
 static void back_click(lv_event_t *e)
 {
     (void)e;
-    if (tc_ui_back()) return;
+    if (tc_slide_busy() || tc_ui_back()) return;
     bool closed = tc_app_back(UI.app);
     tc_ui_refresh();
     if (closed && UI.cfg.on_close) UI.cfg.on_close(UI.cfg.ctx);
 }
 
-static void row_click(lv_event_t *e)
+static void to_section(int s)
 {
-    int s = (int)(intptr_t)lv_event_get_user_data(e);
     tc_app_open(UI.app, s);
     tc_ui_refresh();
 }
 
+static void row_click(lv_event_t *e)
+{
+    if (tc_slide_busy()) return;
+    int s = (int)(intptr_t)lv_event_get_user_data(e);
+    if (!UI.built[s]) build_section(s);         /* while the start page stands */
+    tc_slide(TC_SLIDE_PUSH, NULL, to_section, s);
+}
+
+/* ---- the sections of a page: one strip ---------------------------------------- */
+
+static lv_obj_t *strip_part(int t) { return UI.pane[UI.app->page][t]; }
+
+/* section t with its content, alone; nothing plays while the page moves */
+static lv_obj_t *strip_take(int t)
+{
+    if (UI.app->tab[UI.app->page] != t || tc_ui_signalling()) {
+        leave_sections();
+        tc_app_set_tab(UI.app, (unsigned)t);
+        tc_ui_refresh();
+    }
+    return strip_part(t);
+}
+
+static void strip_settle(int t) { (void)strip_take(t); }
+
+/* the names and the line under them for a place between two sections */
+static void strip_moved(int v)
+{
+    int n = UI.n_tabs;
+    if (n < 2) return;
+    int i = LV_CLAMP(0, v, (n - 1) * 1024 - 1) / 1024, f = v - i * 1024;
+    /* its front edge runs ahead, its back edge follows */
+    int lead = LV_MIN(1024, f * 135 / 100), lag = LV_MAX(0, (f - 266) * 100 / 74);
+    int l0 = UI.tab_cx[i] - UI.tab_w[i] / 2, l1 = UI.tab_cx[i + 1] - UI.tab_w[i + 1] / 2;
+    int r0 = l0 + UI.tab_w[i], r1 = l1 + UI.tab_w[i + 1];
+    int l = l0 + (l1 - l0) * lag / 1024, r = r0 + (r1 - r0) * lead / 1024;
+    lv_obj_set_x(UI.tab_ul, l);
+    lv_obj_set_width(UI.tab_ul, LV_MAX(r - l, 2));
+    for (int k = 0; k < n; k++) {
+        int on = 1024 - LV_MIN(1024, LV_ABS(v - k * 1024));
+        lv_obj_set_style_text_opa(UI.tab_on[k], (lv_opa_t)(on * 255 / 1024), 0);
+        lv_obj_set_style_text_opa(UI.tab[k], (lv_opa_t)(255 - on * 255 / 1024), 0);
+    }
+}
+
 static void tab_click(lv_event_t *e)
 {
-    int t = (int)(intptr_t)lv_event_get_user_data(e);
-    tc_ui_hex_leave();
-    tc_ui_tap_leave();
-    tc_ui_alpine_leave();
-    tc_ui_morse_leave();
-    tc_app_set_tab(UI.app, (unsigned)t);
-    tc_ui_refresh();
+    tc_strip_go((int)(intptr_t)lv_event_get_user_data(e));
 }
 
 static void build_header(void)
@@ -300,7 +369,8 @@ static void build_tabs(void)
 {
     lv_obj_t *a = UI.area;
     for (int i = 0; i < TC_TABS_MAX; i++) {
-        UI.tab[i] = mk_label(a, &tc_font_inter_600_20, TC_C_TEXT);
+        UI.tab[i] = mk_label(a, &tc_font_inter_500_20, TC_C_TEXT_SECOND);
+        UI.tab_on[i] = mk_label(a, &tc_font_inter_600_20, TC_C_TEXT);
         UI.tab_hit[i] = mk_box(a, 0, Y_TAB_CY - 24, 100, 48);
         lv_obj_add_flag(UI.tab_hit[i], LV_OBJ_FLAG_CLICKABLE);
         lv_obj_add_event_cb(UI.tab_hit[i], tab_click, LV_EVENT_CLICKED, (void *)(intptr_t)i);
@@ -361,6 +431,9 @@ void tc_ui_create(lv_obj_t *screen, tc_app_t *app, const tc_ui_cfg_t *cfg)
     lv_obj_set_style_base_dir(screen, LV_BASE_DIR_AUTO, 0);
 
     UI.area = mk_box(screen, 0, 0, TC_SCREEN_W, TC_AREA_H);
+    lv_obj_set_style_bg_color(UI.area, TC_COL(TC_C_BACKGROUND), 0);
+    lv_obj_set_style_bg_opa(UI.area, LV_OPA_COVER, 0);
+    tc_slide_init(UI.area, cfg->every_frame, cfg->ctx);
     build_header();
     build_tabs();
     build_start();
@@ -369,9 +442,13 @@ void tc_ui_create(lv_obj_t *screen, tc_app_t *app, const tc_ui_cfg_t *cfg)
         UI.page[s] = mk_box(UI.area, 0, 0, TC_SCREEN_W, TC_AREA_H);
         lv_obj_add_flag(UI.page[s], LV_OBJ_FLAG_HIDDEN);
         unsigned nt = tc_section_tab_count((tc_section_t)s);
-        for (unsigned t = 0; t < nt; t++)
+        for (unsigned t = 0; t < nt; t++) {
             UI.pane[s][t] = nt > 1 ? mk_box(UI.page[s], 0, Y_CONTENT, TC_SCREEN_W, PANE_H)
                                    : mk_box(UI.page[s], 0, Y_CONTENT_1, TC_SCREEN_W, PANE1_H);
+            /* a ground of its own: it is taken as a picture when it slides */
+            lv_obj_set_style_bg_color(UI.pane[s][t], TC_COL(TC_C_BACKGROUND), 0);
+            lv_obj_set_style_bg_opa(UI.pane[s][t], LV_OPA_COVER, 0);
+        }
     }
 #ifndef TC_NO_DOCK_MOCK
     if (cfg->dock_mock) {                       /* MOCK of the host Dock, see tc_dock_mock.h */
@@ -381,12 +458,14 @@ void tc_ui_create(lv_obj_t *screen, tc_app_t *app, const tc_ui_cfg_t *cfg)
     if (s_timer) lv_timer_delete(s_timer);
     s_timer = lv_timer_create((lv_timer_cb_t)tc_ui_tick, 20, NULL);
     s_alive = true;
+    s_quiet = tc_ui_now();
     tc_ui_refresh();
 }
 
 /* ---- the sections, each built when it first shows ----------------------------- */
 
-/* all eight at once took over a second on the ESP32-P4 at every opening */
+/* all eight at once took over a second on the ESP32-P4 at every opening: one
+ * after the other while the page stands, or right before it is shown */
 static void build_section(int s)
 {
     lv_obj_t *ta = NULL;
@@ -438,26 +517,28 @@ static void refresh_tabs(void)
     for (int i = 0; i < TC_TABS_MAX; i++) {
         bool on = bar && (unsigned)i < n;
         show(UI.tab[i], on);
+        show(UI.tab_on[i], on);
         show(UI.tab_hit[i], on);
         if (!on) continue;
-        bool act = UI.app->tab[page] == i;
-        const lv_font_t *f = n == 3 ? (act ? &tc_font_inter_600_17 : &tc_font_inter_500_17)
-                                    : (act ? &tc_font_inter_600_20 : &tc_font_inter_500_20);
         lv_label_set_text(UI.tab[i], tr(k_tab_text[page][i]));
-        lv_obj_set_style_text_font(UI.tab[i], f, 0);
-        lv_obj_set_style_text_color(UI.tab[i], TC_COL(act ? TC_C_TEXT : TC_C_TEXT_SECOND), 0);
+        lv_label_set_text(UI.tab_on[i], tr(k_tab_text[page][i]));
+        lv_obj_set_style_text_font(UI.tab[i], n == 3 ? &tc_font_inter_500_17 : &tc_font_inter_500_20, 0);
+        lv_obj_set_style_text_font(UI.tab_on[i], n == 3 ? &tc_font_inter_600_17 : &tc_font_inter_600_20, 0);
         int slot = CONTENT_W / (int)n;
-        int cx = TC_MARGIN + slot * i + slot / 2;
-        at_center(UI.tab[i], cx, Y_TAB_CY);
-        lv_obj_set_pos(UI.tab_hit[i], cx - slot / 2, Y_TAB_CY - 24);
+        UI.tab_cx[i] = TC_MARGIN + slot * i + slot / 2;
+        at_center(UI.tab[i], UI.tab_cx[i], Y_TAB_CY);
+        at_center(UI.tab_on[i], UI.tab_cx[i], Y_TAB_CY);
+        UI.tab_w[i] = lv_obj_get_width(UI.tab_on[i]) + 28;
+        lv_obj_set_pos(UI.tab_hit[i], UI.tab_cx[i] - slot / 2, Y_TAB_CY - 24);
         lv_obj_set_size(UI.tab_hit[i], slot, 48);
-        if (act) {
-            int w = lv_obj_get_width(UI.tab[i]) + 28;
-            lv_obj_set_width(UI.tab_ul, w);
-            lv_obj_set_x(UI.tab_ul, cx - w / 2);
-        }
     }
     show(UI.tab_ul, bar);
+    UI.n_tabs = bar ? (int)n : 0;
+    if (UI.strip_page == page + 1) return;          /* the strip knows where it is */
+    UI.strip_page = page + 1;
+    const tc_strip_t st = { .n = UI.n_tabs, .now = bar ? UI.app->tab[page] : 0, .part = strip_part, .take = strip_take,
+                            .settle = strip_settle, .moved = strip_moved };
+    tc_strip_set(bar ? &st : NULL);
 }
 
 void tc_ui_refresh(void)
@@ -468,8 +549,6 @@ void tc_ui_refresh(void)
     if (!start && page >= 0 && page < TC_SEC_COUNT && !UI.built[page]) build_section(page);
     show(UI.start, start);
     for (int s = 0; s < TC_SEC_COUNT; s++) show(UI.page[s], s == page);
-    if (UI.detail) show(UI.detail, false);
-    if (UI.flag_detail) show(UI.flag_detail, false);
 
     refresh_header();
     refresh_tabs();
@@ -509,6 +588,21 @@ void tc_ui_refresh(void)
 void tc_ui_tick(void)
 {
     if (!s_alive) return;
+    /* a finger that moves the page; not one in a text field or on the Morse key */
+    const lv_obj_t *but[] = { tc_ui_hex_ta(), tc_ui_tap_ta(), tc_ui_spell_ta(), UI.obj[TC_UI_OBJ_MO_KEY] };
+    if (UI.app->page != TC_PAGE_START) tc_strip_finger(but, 4);
+    lv_indev_t *in = lv_indev_get_next(NULL);
+    if (tc_slide_busy() || (in && lv_indev_get_state(in) == LV_INDEV_STATE_PRESSED)) {
+        s_quiet = tc_ui_now();
+        if (tc_slide_busy()) return;                /* nothing plays while the page moves */
+    } else if (UI.app->page == TC_PAGE_START && tc_ui_now() - s_quiet >= AHEAD_MS) {
+        for (int s = 0; s < TC_SEC_COUNT; s++)
+            if (!UI.built[s]) {
+                build_section(s);
+                break;
+            }
+        s_quiet = tc_ui_now() - AHEAD_MS / 2;       /* a breath, then the next one */
+    }
     switch (UI.app->page) {
     case TC_SEC_HEX: tc_ui_hex_tick(); break;
     case TC_SEC_TAP: tc_ui_tap_tick(); break;
@@ -522,3 +616,5 @@ lv_obj_t *tc_ui_obj(tc_ui_obj_t which)
 {
     return (unsigned)which < TC_UI_OBJ_COUNT ? UI.obj[which] : NULL;
 }
+
+bool tc_ui_moving(void) { return tc_slide_busy(); }

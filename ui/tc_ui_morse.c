@@ -6,6 +6,7 @@
  * and active), the table has "Open SOS Light" below it; otherwise nothing.
  */
 #include "tc_morse.h"
+#include "tc_slide.h"
 #include "tc_ui_priv.h"
 
 #define TILE_W  140
@@ -162,7 +163,13 @@ static void show_click(lv_event_t *e)
     tc_ui_refresh();
 }
 
-static void knext_click(lv_event_t *e) { (void)e; k_new(); tc_ui_refresh(); }
+static void k_other(int arg) { (void)arg; k_new(); tc_ui_refresh(); }
+
+static void knext_click(lv_event_t *e)
+{
+    (void)e;
+    if (!tc_slide_busy()) tc_slide(TC_SLIDE_NEXT, UI.pane[TC_SEC_MORSE][1], k_other, 0);
+}
 
 static void build_key(lv_obj_t *p)
 {
@@ -278,7 +285,13 @@ static void choice_click(lv_event_t *e)
     tc_ui_refresh();
 }
 
-static void nnext_click(lv_event_t *e) { (void)e; n_new(); tc_ui_refresh(); }
+static void n_other(int arg) { (void)arg; n_new(); tc_ui_refresh(); }
+
+static void nnext_click(lv_event_t *e)
+{
+    (void)e;
+    if (!tc_slide_busy()) tc_slide(TC_SLIDE_NEXT, UI.pane[TC_SEC_MORSE][2], n_other, 0);
+}
 
 static void build_name(lv_obj_t *p)
 {
@@ -308,12 +321,9 @@ static void refresh_name(void)
         ch_str(quiz.choice[i], s);
         button_set_text(n_choice[i], s);
         bool is_ok = (i == quiz.correct), picked = (i == n_picked);
-        button_set_active(n_choice[i], false);
-        if (n_state != 0 && is_ok) button_set_active(n_choice[i], true);
-        if (n_state == 2 && picked) {
-            lv_obj_set_style_border_color(n_choice[i], TC_COL(TC_C_WARNING), 0);
-            lv_obj_set_style_text_color(lv_obj_get_child(n_choice[i], 0), TC_COL(TC_C_WARNING), 0);
-        }
+        button_set_active(n_choice[i], n_state != 0 && is_ok);
+        if (n_state == 2 && picked) button_set_wrong(n_choice[i], true);
+        else if (n_state == 0) button_set_wrong(n_choice[i], false);
     }
     char r[96] = "";
     uint32_t col = TC_C_TEXT;

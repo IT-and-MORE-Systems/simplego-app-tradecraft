@@ -8,12 +8,13 @@
 #ifndef LV_CONF_H
 #define LV_CONF_H
 
-#define LV_COLOR_FORMAT_DEFAULT LV_COLOR_FORMAT_XRGB8888
+/* the Phone's format */
+#define LV_COLOR_FORMAT_DEFAULT LV_COLOR_FORMAT_RGB888
 
 #define LV_USE_STDLIB_MALLOC    LV_STDLIB_BUILTIN
 #define LV_USE_STDLIB_STRING    LV_STDLIB_BUILTIN
 #define LV_USE_STDLIB_SPRINTF   LV_STDLIB_BUILTIN
-#define LV_MEM_SIZE             (8 * 1024 * 1024)
+#define LV_MEM_SIZE             (24 * 1024 * 1024)
 
 #define LV_USE_OS               LV_OS_NONE
 #define LV_USE_LOG              0
@@ -23,6 +24,9 @@
 /* the drawing the App uses: rectangles, images, text, gradients, shadows */
 #define LV_DRAW_SW_COMPLEX      1
 #define LV_USE_DRAW_SW          1
+
+/* the pages slide as pictures of themselves */
+#define LV_USE_SNAPSHOT         1
 
 /* PNG writing for the screenshots (the bundled lodepng) */
 #define LV_USE_LODEPNG          1

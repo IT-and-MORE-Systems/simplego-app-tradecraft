@@ -4,6 +4,7 @@
  * Section 6: flag semaphore and the International Code of Signals flags. Our
  * own drawings; a tap on a tile opens a detail card.
  */
+#include "tc_slide.h"
 #include "tc_ui_priv.h"
 
 static lv_obj_t *sema_note, *flag_note, *spec_head;
@@ -26,7 +27,16 @@ static void layout_detail(void)
     lv_obj_set_pos(d_close, TC_MARGIN, TC_AREA_H - Y_DIV1 - 1 - 50 - 14);
 }
 
-static void detail_close(lv_event_t *e) { (void)e; show(UI.flag_detail, false); }
+static void card_gone(int arg) { (void)arg; show(UI.flag_detail, false); }
+
+bool tc_ui_flags_card_close(void)
+{
+    if (!UI.flag_detail || lv_obj_has_flag(UI.flag_detail, LV_OBJ_FLAG_HIDDEN)) return false;
+    tc_slide(TC_SLIDE_SINK, UI.flag_detail, card_gone, 0);
+    return true;
+}
+
+static void detail_close(lv_event_t *e) { (void)e; (void)tc_ui_flags_card_close(); }
 
 static void open_sema(int idx)
 {
@@ -86,14 +96,22 @@ static void open_flag(int idx)
     }
 }
 
-static void sema_click(lv_event_t *e)
+static void sema_card(int idx)
 {
     lv_obj_set_size(d_fig, 200, 200);
     lv_obj_set_pos(d_fig, TC_SCREEN_W / 2 - 100, 14);
-    open_sema((int)(intptr_t)lv_event_get_user_data(e));
+    open_sema(idx);
 }
 
-static void flag_click(lv_event_t *e) { open_flag((int)(intptr_t)lv_event_get_user_data(e)); }
+static void sema_click(lv_event_t *e)
+{
+    if (!tc_slide_busy()) tc_slide(TC_SLIDE_RISE, UI.flag_detail, sema_card, (int)(intptr_t)lv_event_get_user_data(e));
+}
+
+static void flag_click(lv_event_t *e)
+{
+    if (!tc_slide_busy()) tc_slide(TC_SLIDE_RISE, UI.flag_detail, open_flag, (int)(intptr_t)lv_event_get_user_data(e));
+}
 
 static lv_obj_t *mk_tile(lv_obj_t *p, int x, int y, int w, int h, lv_event_cb_t cb, int idx, int objslot)
 {
@@ -168,7 +186,6 @@ void tc_ui_flags_build(lv_obj_t *pane[])
 
 void tc_ui_flags_refresh(void)
 {
-    show(UI.flag_detail, false);
     lv_label_set_text(sema_note, tr(TC_T_FL_SEMA_NOTE));
     lv_label_set_text(flag_note, tr(TC_T_FL_FLAGS_NOTE));
     lv_label_set_text(spec_head, tr(TC_T_FL_SPECIAL));

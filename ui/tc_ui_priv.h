@@ -39,7 +39,9 @@ typedef struct {
     lv_obj_t *row[TC_SEC_COUNT];
     lv_obj_t *page[TC_SEC_COUNT];
     lv_obj_t *pane[TC_SEC_COUNT][TC_TABS_MAX];
-    lv_obj_t *tab[TC_TABS_MAX], *tab_ul;
+    lv_obj_t *tab[TC_TABS_MAX], *tab_on[TC_TABS_MAX], *tab_ul;      /* a name at rest, and chosen */
+    int tab_cx[TC_TABS_MAX], tab_w[TC_TABS_MAX], n_tabs;
+    int strip_page;                       /* the page the strip was set up for, + 1 */
     lv_obj_t *tab_hit[TC_TABS_MAX];
     lv_obj_t *detail;                    /* overlay of the ground section */
     bool built[TC_SEC_COUNT];             /* sections built so far */
@@ -61,7 +63,8 @@ lv_obj_t *mk_card(lv_obj_t *parent, int x, int y, int w, int h);
 /* a button: label centred. primary = gold frame on dark gold, else grey frame */
 lv_obj_t *mk_button(lv_obj_t *parent, int x, int y, int w, int h, bool primary);
 void button_set_text(lv_obj_t *btn, const char *text);
-void button_set_active(lv_obj_t *btn, bool active);    /* gold text and frame */
+void button_set_active(lv_obj_t *btn, bool active);    /* gold text and frame, blended */
+void button_set_wrong(lv_obj_t *btn, bool wrong);
 lv_obj_t *mk_textfield(lv_obj_t *parent, int x, int y, int w, int h, lv_obj_t **ta_out);
 int lh(const lv_font_t *f);
 void at_left(lv_obj_t *l, int x, int cy);
@@ -92,6 +95,7 @@ bool tc_ui_tap_playing(void);
 void tc_ui_tap_wipe(void);
 void tc_ui_ground_build(lv_obj_t *pane[]);
 void tc_ui_ground_refresh(void);
+bool tc_ui_ground_card_close(void);         /* the open card goes; false: none was open */
 void tc_ui_alpine_build(lv_obj_t *pane[]);
 void tc_ui_alpine_refresh(void);
 void tc_ui_alpine_tick(void);
@@ -102,8 +106,10 @@ void tc_ui_spell_refresh(void);
 void tc_ui_spell_wipe(void);
 void tc_ui_flags_build(lv_obj_t *pane[]);
 void tc_ui_flags_refresh(void);
+bool tc_ui_flags_card_close(void);
 void tc_ui_phrases_build(lv_obj_t *pane[]);
 void tc_ui_phrases_refresh(void);
+bool tc_ui_phrases_list_close(void);
 void tc_ui_morse_build(lv_obj_t *pane[]);
 void tc_ui_morse_refresh(void);
 void tc_ui_morse_tick(void);

@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: AGPL-3.0-only
  * Copyright (c) 2026 IT and More Systems (SimpleGo)
  *
- * Tradecraft on the SimpleGo Phone (sg_app.h, SDK 2): the page and what the
+ * Tradecraft on the SimpleGo Phone (sg_app.h, SDK 2 or later): the page and what the
  * App keeps. It uses no network; while one of its signals flashes, the
  * automatic lock waits.
  */
@@ -105,6 +105,14 @@ static void text_field(void *ctx, lv_obj_t *ta)
     lv_obj_add_event_cb(ta, ta_keyboard, LV_EVENT_CLICKED, ctx);
 }
 
+#if SG_APP_SDK_VERSION >= 3
+static void every_frame(void *ctx, bool on)
+{
+    page_t *p = ctx;
+    p->h->every_frame(p->h->ctx, on);
+}
+#endif
+
 static void *page_open(struct _lv_obj_t *parent, const sg_app_page_host_t *host, void *ctx)
 {
     (void)ctx;
@@ -117,6 +125,9 @@ static void *page_open(struct _lv_obj_t *parent, const sg_app_page_host_t *host,
     const tc_ui_cfg_t uc = {
         .on_close = chevron, .ctx = p, .now = now_ms, .now_ctx = p,
         .sos_offered = sos_offered, .sos_open = sos_open, .text_field = text_field,
+#if SG_APP_SDK_VERSION >= 3
+        .every_frame = every_frame,
+#endif
     };
     tc_ui_create(p->scr, &p->app, &uc);
     /* the UI cleared the screen's style, its place and size with it */

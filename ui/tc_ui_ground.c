@@ -5,6 +5,7 @@
  * symbols, more symbols (field manuals and symbols rescuers lay), body
  * signals. A tap on a tile opens a detail card.
  */
+#include "tc_slide.h"
 #include "tc_ui_priv.h"
 
 #define MAXT 40
@@ -20,7 +21,16 @@ static void layout_detail(void);
 
 static const char *lang_str(const char *en, const char *de) { return UI.app->lang == TC_LANG_DE ? de : en; }
 
-static void detail_close(lv_event_t *e) { (void)e; show(UI.detail, false); }
+static void card_gone(int arg) { (void)arg; show(UI.detail, false); }
+
+bool tc_ui_ground_card_close(void)
+{
+    if (!UI.detail || lv_obj_has_flag(UI.detail, LV_OBJ_FLAG_HIDDEN)) return false;
+    tc_slide(TC_SLIDE_SINK, UI.detail, card_gone, 0);
+    return true;
+}
+
+static void detail_close(lv_event_t *e) { (void)e; (void)tc_ui_ground_card_close(); }
 
 static void detail_open_ground(const tc_ground_t *g)
 {
@@ -60,12 +70,16 @@ static void detail_open_body(const tc_body_t *b)
     layout_detail();
 }
 
-static void tile_click(lv_event_t *e)
+static void card_open(int k)
 {
-    int k = (int)(intptr_t)lv_event_get_user_data(e);
     int it = tile_item[k];
     if (it >= 0) detail_open_ground(&tc_ground[it]);
     else detail_open_body(&tc_body[-2 - it]);
+}
+
+static void tile_click(lv_event_t *e)
+{
+    if (!tc_slide_busy()) tc_slide(TC_SLIDE_RISE, UI.detail, card_open, (int)(intptr_t)lv_event_get_user_data(e));
 }
 
 static lv_obj_t *mk_tile(lv_obj_t *p, int x, int y, int w, int h, int item)

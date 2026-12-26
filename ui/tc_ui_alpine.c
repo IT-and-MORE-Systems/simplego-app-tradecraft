@@ -4,6 +4,7 @@
  * Section 4: the alpine distress signal. A large flash gives the rhythm.
  */
 #include "tc_alpine.h"
+#include "tc_slide.h"
 #include "tc_ui_priv.h"
 
 #define CIRCLE_D   240
@@ -15,11 +16,20 @@ static int mode;                                /* 0 distress, 1 answer */
 
 static uint32_t clk(void *ctx) { (void)ctx; return tc_ui_now(); }
 
-static void mode_click(lv_event_t *e)
+static void mode_take(int m)
 {
-    mode = (int)(intptr_t)lv_event_get_user_data(e);
+    mode = m;
     tc_alpine_stop(&timer);
     tc_ui_refresh();
+}
+
+/* the rule below changes with it */
+static void mode_click(lv_event_t *e)
+{
+    int m = (int)(intptr_t)lv_event_get_user_data(e);
+    if (tc_slide_busy()) return;
+    if (m != mode) tc_slide(TC_SLIDE_NEXT, rule, mode_take, m);
+    else mode_take(m);
 }
 
 static void start_click(lv_event_t *e)

@@ -7,6 +7,7 @@
  * glyphs. Every language shows its check status.
  */
 #include "tc_phrases.h"
+#include "tc_slide.h"
 #include "tc_ui_priv.h"
 
 typedef struct { const lv_font_t *big, *name; bool built_in; } script_font_t;
@@ -34,24 +35,56 @@ static lv_obj_t *card, *big, *roman, *own, *status_dot, *status, *hint, *nofont;
 static lv_obj_t *chip[TC_PHRASE_COUNT];
 static lv_obj_t *sheet, *sheet_title, *sheet_list, *row[30], *row_native[30], *row_name[30], *row_mark[30];
 
-static void sheet_show(bool on) { show(sheet, on); }
+static void list_open(int arg)
+{
+    (void)arg;
+    show(sheet, true);
+    tc_ui_refresh();
+}
 
-static void lang_click(lv_event_t *e) { (void)e; sheet_show(true); tc_ui_refresh(); }
+/* lang < 0: the list goes without a choice */
+static void list_gone(int lang)
+{
+    if (lang >= 0) tc_app_set_phrase_lang(UI.app, lang);
+    show(sheet, false);
+    tc_ui_refresh();
+}
+
+static void lang_click(lv_event_t *e)
+{
+    (void)e;
+    if (!tc_slide_busy()) tc_slide(TC_SLIDE_RISE, sheet, list_open, 0);
+}
+
+static void phrase_take(int i)
+{
+    tc_app_set_phrase(UI.app, i);
+    tc_ui_refresh();
+}
 
 static void chip_click(lv_event_t *e)
 {
-    tc_app_set_phrase(UI.app, (int)(intptr_t)lv_event_get_user_data(e));
-    tc_ui_refresh();
+    int i = (int)(intptr_t)lv_event_get_user_data(e);
+    if (!tc_slide_busy() && UI.app->phrase != i) tc_slide(TC_SLIDE_NEXT, card, phrase_take, i);
 }
 
 static void row_click(lv_event_t *e)
 {
-    tc_app_set_phrase_lang(UI.app, (int)(intptr_t)lv_event_get_user_data(e));
-    sheet_show(false);
-    tc_ui_refresh();
+    if (!tc_slide_busy()) tc_slide(TC_SLIDE_SINK, sheet, list_gone, (int)(intptr_t)lv_event_get_user_data(e));
 }
 
-static void sheet_dim_click(lv_event_t *e) { (void)e; sheet_show(false); tc_ui_refresh(); }
+bool tc_ui_phrases_list_close(void)
+{
+    if (!sheet || UI.app->page != TC_SEC_PHRASES || lv_obj_has_flag(sheet, LV_OBJ_FLAG_HIDDEN)) return false;
+    tc_slide(TC_SLIDE_SINK, sheet, list_gone, -1);
+    return true;
+}
+
+static void sheet_dim_click(lv_event_t *e)
+{
+    (void)e;
+    if (!tc_slide_busy()) (void)tc_ui_phrases_list_close();
+}
 
 void tc_ui_phrases_build(lv_obj_t *pane[])
 {

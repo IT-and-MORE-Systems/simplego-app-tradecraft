@@ -21,7 +21,7 @@ file(GLOB TC_FONT_SOURCES CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/fonts/*.
 file(GLOB TC_IMAGE_SOURCES CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/images/*.c)
 
 set(TC_UI_SOURCES
-    tc_ui.c tc_ui_hex.c tc_ui_tap.c tc_ui_morse.c tc_ui_alpine.c tc_ui_phrases.c tc_ui_ground.c tc_ui_spell.c tc_ui_flags.c tc_draw.c tc_dock_mock.c)
+    tc_ui.c tc_slide.c tc_ui_hex.c tc_ui_tap.c tc_ui_morse.c tc_ui_alpine.c tc_ui_phrases.c tc_ui_ground.c tc_ui_spell.c tc_ui_flags.c tc_draw.c tc_dock_mock.c)
 
 add_library(tc_ui STATIC
     ${TC_UI_SOURCES}

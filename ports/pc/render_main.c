@@ -36,7 +36,7 @@
 #define H TC_SCREEN_H
 
 static uint32_t g_ms = 1000;
-static uint8_t *g_buf;                 /* XRGB8888, W x H */
+static uint8_t *g_buf;                 /* RGB888 as LVGL has it, W x H */
 static lv_display_t *g_disp;
 static struct { int x, y; bool down; } g_ptr;
 static int g_fails, g_checks, g_shots, g_seq;
@@ -80,9 +80,9 @@ static void shot(const char *name)
     lv_refr_now(NULL);
     static uint8_t rgba[W * H * 4];
     for (int i = 0; i < W * H; i++) {
-        rgba[i * 4 + 0] = g_buf[i * 4 + 2];
-        rgba[i * 4 + 1] = g_buf[i * 4 + 1];
-        rgba[i * 4 + 2] = g_buf[i * 4 + 0];
+        rgba[i * 4 + 0] = g_buf[i * 3 + 2];
+        rgba[i * 4 + 1] = g_buf[i * 3 + 1];
+        rgba[i * 4 + 2] = g_buf[i * 3 + 0];
         rgba[i * 4 + 3] = 255;
     }
     snprintf(path, sizeof path, "%s/%s-%02d-%s.png", g_dir, g_prefix, ++g_seq, name);
@@ -99,7 +99,14 @@ static void shot(const char *name)
 }
 
 static void press(int x, int y) { g_ptr.x = x; g_ptr.y = y; g_ptr.down = true; step(60); }
-static void release(void) { g_ptr.down = false; step(60); }
+/* let go, and wait until nothing moves any more */
+static void release(void)
+{
+    g_ptr.down = false;
+    step(60);
+    for (int i = 0; i < 400 && tc_ui_moving(); i++) step(5);
+    if (!tc_ui_signalling()) step(300);     /* a choice's colours */
+}
 
 /* tap the middle of a real widget: this also proves it is reachable */
 static void tap_obj(lv_obj_t *o)
@@ -136,6 +143,8 @@ static void type_text(lv_obj_t *ta, const char *s)
 }
 
 static void close_cb(void *ctx) { (void)ctx; g_closed++; }
+static int g_every;                     /* the host was asked for a frame at each refresh */
+static void every_cb(void *ctx, bool on) { (void)ctx; g_every += on ? 1 : -1; }
 /* the host's SOS Light, installed and active or not */
 static bool g_sos_offered;
 static int g_sos_opened;
@@ -152,7 +161,8 @@ static void build(tc_lang_t lang)
     lv_obj_t *scr = lv_screen_active();
     lv_obj_clean(scr);
     tc_ui_cfg_t uc = { .on_close = close_cb, .dock_mock = true, .now = clock_cb, .now_ctx = NULL,
-                       .sos_offered = sos_offered_cb, .sos_open = sos_open_cb };
+                       .sos_offered = sos_offered_cb, .sos_open = sos_open_cb,
+                       .every_frame = every_cb };
     tc_ui_create(scr, &g_app, &uc);
     step(100);
 }
@@ -176,7 +186,7 @@ static FILE *g_dockmd;
 
 static uint32_t px(int x, int y)
 {
-    const uint8_t *p = g_buf + ((size_t)y * W + (size_t)x) * 4;
+    const uint8_t *p = g_buf + ((size_t)y * W + (size_t)x) * 3;
     return ((uint32_t)p[2] << 16) | ((uint32_t)p[1] << 8) | p[0];
 }
 
@@ -531,6 +541,134 @@ static int arabic_forms(const char *out_path)
 }
 
 /* every character of every phrase and language name that the build can show must have a glyph */
+/* ---- the movements ------------------------------------------------------------ */
+
+static void tap_only(lv_obj_t *o)
+{
+    lv_area_t a;
+    lv_obj_get_coords(o, &a);
+    press((a.x1 + a.x2) / 2, (a.y1 + a.y2) / 2);
+    g_ptr.down = false;
+    step(40);                   /* LVGL reads the pointer every 33 ms here */
+}
+
+static int g_timers;                    /* before the App was there */
+
+static void movements(void)
+{
+    g_prefix = "move";
+    g_seq = 0;
+    g_every = 0;
+    printf("== movements\n");
+    build(TC_LANG_EN);
+
+    tap_only(tc_ui_obj((tc_ui_obj_t)(TC_UI_OBJ_ROW0 + TC_SEC_GROUND)));
+    check(tc_ui_moving() && g_every == 1, "a section comes as a slide, at the display's rate");
+    step(220);
+    shot("page-from-the-right");
+    step(700);
+    check(!tc_ui_moving() && g_every == 0 && g_app.page == TC_SEC_GROUND, "  it stands after 760 ms");
+
+    tap_only(tc_ui_obj(TC_UI_OBJ_TAB1));
+    step(130);
+    shot("sections-side-by-side");
+    check(tc_ui_moving(), "a tap on a name slides the sections");
+    step(700);
+    check(!tc_ui_moving() && g_app.tab[TC_SEC_GROUND] == 1, "  it is there after 760 ms");
+
+    /* the finger, from a tile */
+    press(400, 300);
+    for (int x = 400; x >= 100; x -= 10) { g_ptr.x = x; step(20); }
+    shot("sections-under-the-finger");
+    step(400);
+    check(tc_ui_moving(), "the sections follow the finger");
+    release();
+    check(g_app.tab[TC_SEC_GROUND] == 2, "let go past the middle: the next section");
+    press(400, 300);
+    for (int x = 400; x >= 100; x -= 10) { g_ptr.x = x; step(20); }
+    release();
+    check(g_app.tab[TC_SEC_GROUND] == 2, "at the end it gives way and comes back");
+    press(200, 300);
+    for (int x = 200; x <= 320; x += 20) { g_ptr.x = x; step(20); }
+    release();
+    check(g_app.tab[TC_SEC_GROUND] == 1, "a quick move goes on in its direction");
+    press(100, 300);
+    for (int x = 100; x <= 200; x += 10) { g_ptr.x = x; step(40); }
+    step(400);
+    release();
+    check(g_app.tab[TC_SEC_GROUND] == 1, "a slow short one comes back");
+    check(lv_obj_has_flag(lv_obj_get_parent(tc_ui_obj(TC_UI_OBJ_DETAIL_CLOSE)), LV_OBJ_FLAG_HIDDEN),
+          "no tile was pressed by a finger that moved the page");
+    press(240, 200);
+    for (int y = 200; y <= 420; y += 20) { g_ptr.y = y; step(20); }
+    check(!tc_ui_moving(), "a finger that moves down moves no section");
+    release();
+    lv_obj_t *kb = lv_obj_create(lv_screen_active());       /* as the host's keyboard: over the page, not on it */
+    lv_obj_set_pos(kb, 0, 240);
+    lv_obj_set_size(kb, 480, 300);
+    press(400, 300);
+    for (int x = 400; x >= 200; x -= 10) { g_ptr.x = x; step(20); }
+    check(!tc_ui_moving(), "a finger on the host's keyboard moves no section");
+    release();
+    lv_obj_delete(kb);
+
+    /* a card */
+    tap_only(tc_ui_obj((tc_ui_obj_t)(TC_UI_OBJ_TILE0 + 6)));
+    step(200);
+    shot("card-from-below");
+    step(700);
+    check(!tc_ui_moving(), "a card stands after 760 ms");
+    check(tc_ui_back() && tc_ui_moving(), "the way back closes the card first");
+    step(200);
+    shot("card-going-down");
+    step(600);
+    check(!tc_ui_moving() && g_app.page == TC_SEC_GROUND, "  the section is still there");
+    check(tc_ui_back() && tc_ui_moving(), "then the section");
+    step(200);
+    shot("page-away-to-the-right");
+    step(600);
+    check(g_app.page == TC_PAGE_START, "  the start page");
+
+    /* a phrase */
+    tap_obj(tc_ui_obj((tc_ui_obj_t)(TC_UI_OBJ_ROW0 + TC_SEC_PHRASES)));
+    tap_only(tc_ui_obj((tc_ui_obj_t)(TC_UI_OBJ_PH_CHIP0 + 3)));
+    step(60);
+    shot("next-phrase");
+    release();
+    check(g_app.phrase == 3, "the phrase slides in");
+
+    /* a signal: it stops while the page moves */
+    tap_obj(tc_ui_obj(TC_UI_OBJ_CHEVRON));
+    tap_obj(tc_ui_obj((tc_ui_obj_t)(TC_UI_OBJ_ROW0 + TC_SEC_MORSE)));
+    tap_only(tc_ui_obj((tc_ui_obj_t)(TC_UI_OBJ_MO_TILE0 + 27)));
+    check(tc_ui_signalling(), "a character flashes");
+    press(400, 300);
+    for (int x = 400; x >= 300; x -= 10) { g_ptr.x = x; step(10); }
+    check(tc_ui_moving() && !tc_ui_signalling(), "  not while the page moves");
+    release();
+
+    /* the Morse key is held, it does not move the page */
+    if (g_app.tab[TC_SEC_MORSE] != 1) tap_obj(tc_ui_obj(TC_UI_OBJ_TAB1));
+    lv_area_t k;
+    lv_obj_get_coords(tc_ui_obj(TC_UI_OBJ_MO_KEY), &k);
+    press((k.x1 + k.x2) / 2, (k.y1 + k.y2) / 2);
+    for (int i = 0; i < 6; i++) { g_ptr.x -= 8; step(20); }
+    check(!tc_ui_moving(), "a finger that slips on the Morse key does not move the page");
+    release();
+
+    /* the page goes in the middle of a slide */
+    tap_only(tc_ui_obj(TC_UI_OBJ_TAB2));
+    check(tc_ui_moving(), "moving");
+    tc_ui_destroy();
+    check(g_every == 0, "a page that goes in the middle of a slide leaves nothing behind");
+    step(1000);
+    lv_obj_clean(lv_screen_active());
+    int timers = 0;
+    for (lv_timer_t *t = lv_timer_get_next(NULL); t; t = lv_timer_get_next(t)) timers++;
+    check(timers == g_timers, "and no timer");
+    g_prefix = "";
+}
+
 static void font_coverage(void)
 {
     g_prefix = "fonts";
@@ -588,7 +726,7 @@ static void rtl_sheet(const char *dir)
             lv_refr_now(NULL);
             for (int y = 0; y < ch; y++)
                 for (int x = 0; x < cw; x++) {
-                    const uint8_t *p = g_buf + ((size_t)(152 + y) * W + (size_t)(30 + x)) * 4;
+                    const uint8_t *p = g_buf + ((size_t)(152 + y) * W + (size_t)(30 + x)) * 3;
                     sheet[((size_t)((k / 3) * ch + y)) * (size_t)(cw * 3) + (size_t)((k % 3) * cw + x)] =
                         0xFF000000u | ((uint32_t)p[0] << 16) | ((uint32_t)p[1] << 8) | p[2];
                 }
@@ -678,7 +816,7 @@ static void grab_ink(const lv_font_t *f, const char *text, int *x0, int *x1)
     *x0 = IW; *x1 = -1;
     for (int y = 0; y < IH; y++)
         for (int x = 0; x < IW; x++) {
-            const uint8_t *p = g_buf + ((size_t)(100 + y) * W + (size_t)(20 + x)) * 4;
+            const uint8_t *p = g_buf + ((size_t)(100 + y) * W + (size_t)(20 + x)) * 3;
             g_ink[y][x] = (p[0] + p[1] + p[2]) > 270;
             if (g_ink[y][x]) { if (x < *x0) *x0 = x; if (x > *x1) *x1 = x; }
         }
@@ -746,17 +884,19 @@ int main(int argc, char **argv)
 
     g_buf = calloc((size_t)W * H, 4);
     g_disp = lv_display_create(W, H);
-    lv_display_set_color_format(g_disp, LV_COLOR_FORMAT_XRGB8888);
-    lv_display_set_buffers(g_disp, g_buf, NULL, (uint32_t)W * H * 4, LV_DISPLAY_RENDER_MODE_FULL);
+    lv_display_set_color_format(g_disp, LV_COLOR_FORMAT_RGB888);
+    lv_display_set_buffers(g_disp, g_buf, NULL, (uint32_t)W * H * 3, LV_DISPLAY_RENDER_MODE_FULL);
     lv_display_set_flush_cb(g_disp, flush_cb);
 
     lv_indev_t *in = lv_indev_create();
     lv_indev_set_type(in, LV_INDEV_TYPE_POINTER);
     lv_indev_set_read_cb(in, ptr_read);
 
+    for (lv_timer_t *t = lv_timer_get_next(NULL); t; t = lv_timer_get_next(t)) g_timers++;
     if (want_rtl) { rtl_sheet(argv[2]); return 0; }
     scenario(TC_LANG_EN);
     scenario(TC_LANG_DE);
+    movements();
 
     font_coverage();
     rtl_punctuation();

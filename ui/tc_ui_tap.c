@@ -7,6 +7,7 @@
  */
 #include "tc_morse.h"
 #include "tc_tap.h"
+#include "tc_slide.h"
 #include "tc_ui_priv.h"
 #include "tc_utf8.h"
 
@@ -43,6 +44,7 @@ static tc_rng_t rng;
 static int tr_row, tr_col;               /* the letter played, 1..5 */
 static int tr_state;                     /* 0 idle, 1 asked, 2 right, 3 wrong */
 static int tr_answer_row, tr_answer_col;
+static bool tr_due;                     /* the new letter's taps wait for the page to stand */
 
 static uint32_t clk(void *ctx) { (void)ctx; return tc_ui_now(); }
 
@@ -336,24 +338,43 @@ static void tr_new_letter(void)
     tr_row = (int)(v / 5u) + 1;
     tr_col = (int)(v % 5u) + 1;
     tr_state = 1;
+    tr_due = true;                                  /* its taps begin when the page stands */
+}
+
+static void tr_taps(void)
+{
+    tr_due = false;
     tc_tap_seq_cell(seq, (unsigned)tr_row, (unsigned)tr_col);
     tc_seqplay_start(&player, seq, TC_UNIT_MS, false);
     playing = true;
 }
 
-static void tr_play_click(lv_event_t *e)
+static void tr_other(int arg)
 {
-    (void)e;
-    if (tr_state == 0 || tr_state >= 2) tr_new_letter();
-    else {                                          /* play the same taps again */
-        tc_tap_seq_cell(seq, (unsigned)tr_row, (unsigned)tr_col);
-        tc_seqplay_start(&player, seq, TC_UNIT_MS, false);
-        playing = true;
-    }
+    (void)arg;
+    playing = false;
+    tr_new_letter();
     tc_ui_refresh();
 }
 
-static void tr_next_click(lv_event_t *e) { (void)e; tr_new_letter(); tc_ui_refresh(); }
+static void tr_play_click(lv_event_t *e)
+{
+    (void)e;
+    if (tc_slide_busy()) return;
+    if (tr_state >= 2) {
+        tc_slide(TC_SLIDE_NEXT, UI.pane[TC_SEC_TAP][2], tr_other, 0);
+        return;
+    }
+    if (tr_state == 0) tr_new_letter();
+    tr_taps();                                      /* or the same taps again */
+    tc_ui_refresh();
+}
+
+static void tr_next_click(lv_event_t *e)
+{
+    (void)e;
+    if (!tc_slide_busy()) tc_slide(TC_SLIDE_NEXT, UI.pane[TC_SEC_TAP][2], tr_other, 0);
+}
 
 static void tr_cell_click(lv_event_t *e)
 {
@@ -436,6 +457,10 @@ void tc_ui_tap_refresh(void)
 
 void tc_ui_tap_tick(void)
 {
+    if (tr_due) {
+        tr_taps();
+        tc_ui_refresh();
+    }
     if (!playing) return;
     static bool last_on = false;
     static unsigned last_seg = (unsigned)-1;
@@ -451,6 +476,7 @@ void tc_ui_tap_leave(void)
 {
     tc_seqplay_stop(&player);
     playing = false;
+    tr_due = false;
 }
 
 bool tc_ui_tap_playing(void) { return playing; }

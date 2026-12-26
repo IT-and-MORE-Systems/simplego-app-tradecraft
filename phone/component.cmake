@@ -12,7 +12,7 @@ set(_srcs "${_root}/phone/tc_phone.c")
 foreach(_c tc_utf8 tc_seq tc_hex tc_tap tc_morse tc_alpine tc_tables tc_texts tc_i18n tc_phrases tc_flags tc_app)
     list(APPEND _srcs "${_root}/core/src/${_c}.c")
 endforeach()
-foreach(_u tc_ui tc_ui_hex tc_ui_tap tc_ui_morse tc_ui_alpine tc_ui_phrases tc_ui_ground tc_ui_spell tc_ui_flags tc_draw)
+foreach(_u tc_ui tc_slide tc_ui_hex tc_ui_tap tc_ui_morse tc_ui_alpine tc_ui_phrases tc_ui_ground tc_ui_spell tc_ui_flags tc_draw)
     list(APPEND _srcs "${_root}/ui/${_u}.c")
 endforeach()
 

@@ -27,6 +27,8 @@ typedef struct {
     void (*sos_open)(void *ctx);
     /* a text field was built (a section is built when it first shows) */
     void (*text_field)(void *ctx, lv_obj_t *ta);
+    /* something moves: frames at the display's rate (NULL: as it is) */
+    void (*every_frame)(void *ctx, bool on);
 } tc_ui_cfg_t;
 
 void tc_ui_create(lv_obj_t *screen, tc_app_t *app, const tc_ui_cfg_t *cfg);
@@ -41,6 +43,9 @@ bool tc_ui_signalling(void);
 /* The host's way back, the same as the chevron: from a section to the start
  * page. False on the start page (the host then closes the App). */
 bool tc_ui_back(void);
+
+/* the page moves now: it takes no touch until it stands */
+bool tc_ui_moving(void);
 
 /* ---- hooks for the PC scenario (they only look, or send a click) --------- */
 typedef enum {
