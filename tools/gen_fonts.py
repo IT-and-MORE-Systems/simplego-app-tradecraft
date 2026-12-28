@@ -15,7 +15,7 @@ LV_FONT_CONV is the lv_font_conv executable.
 
 Three groups:
   ui      Inter 400/500/600 for the screens (Latin, as in the other SimpleGo Apps)
-  big     Inter 600 with only 0-9, A-F and a few signs, for the hex board and the timer
+  big     Inter 600 with only 0-9 and A-Z, for the hex board and the timer
   phrases one subset font per script, holding exactly the characters that the
           phrases of data/phrases.json use, at the large size they are shown in
 """
@@ -27,9 +27,9 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'ui', 'fonts')
 RANGES = '0x20-0x7E,0xA0-0x17F,0x2013,0x2018-0x201E,0x2022,0x2026,0x20AC'
-UI = {'400': [13, 14, 15, 17, 18, 20], '500': [14, 15, 17, 20, 21, 28], '600': [14, 17, 20, 21, 28]}
+UI = {'400': [13, 15, 17], '500': [14, 15, 17, 20, 21], '600': [14, 17, 20, 21, 28]}
 INTER = {'400': 'Inter-Regular.ttf', '500': 'Inter-Medium.ttf', '600': 'Inter-SemiBold.ttf'}
-BIG = [(72, '0123456789:'), (96, '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ')]
+BIG = [(96, '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ')]
 PHRASE_SIZE = 44
 NAME_SIZE = 22                   # the native names of the languages in the picker
 
