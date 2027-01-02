@@ -69,6 +69,20 @@ ctest --test-dir build --output-on-failure
 | [SECURITY.md](SECURITY.md) | how to report a vulnerability |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | how to contribute |
 
+## Contact
+
+| News channel | Group | Founder and support |
+|:---:|:---:|:---:|
+| [<img src="docs/contact/simplex-kanal.svg" width="180" height="180" alt="QR code: the SimpleGo news channel">][sg-news] | [<img src="docs/contact/simplex-gruppe.svg" width="180" height="180" alt="QR code: the SimpleGo group">][sg-group] | [<img src="docs/contact/simplex-support.svg" width="180" height="180" alt="QR code: the support address of SimpleGo">][sg-support] |
+| `#simplego.simplex` | &nbsp; | `@simplego.simplex` |
+| [Open the channel][sg-news] | [Join the group][sg-group] | [Write to us][sg-support] |
+
+Scan a code with your SimpleX app, or tap it on your phone.
+
+[sg-news]: https://smp4.simplexonflux.com/c#k-5ZDtZWNKbvOpMvRNLEGkws84DUOHPcvNyI-VXyUI8
+[sg-group]: https://simplex.chat/contact#/?v=6-7&smp=smp%3A%2F%2F0YuTwO05YJWS8rkjn9eLJDjQhFKvIYd8d4xG8X1blIU%3D%40smp8.simplex.im%2FPxFYWd6gAHWedV55Px57s4bqMCQJ2yaY%23%2F%3Fv%3D1-4%26dh%3DMCowBQYDK2VuAyEAz5Z0guqZA91GW24I5PMDsZ7XLE7EyJvWqz6vEfb43jE%253D%26q%3Dc%26srv%3Dbeccx4yfxxbvyhqypaavemqurytl6hozr47wfc7uuecacjqdvwpw2xid.onion&data=%7B%22groupLinkId%22%3A%22NheijkfEMCzqWf2RqcZMnQ%3D%3D%22%7D
+[sg-support]: https://smp2.simplexonflux.com/a#VhqppgHfOMLuyUmXNxm6S3wk5WRm5_8fFKM5YBoyD7w
+
 ## Licence
 
 | Part | Licence |
